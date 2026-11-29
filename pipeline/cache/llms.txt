@@ -4,7 +4,7 @@
 
 ## Notes
 
-- [Impact of GitHub Copilot on junior technical hiring](https://lstehlik2809.github.io/people-analytics-second-brain/posts/github-copilot-and-junior-technical-hiring): An interesting paper on how AI affects hiring for junior technical folks, with a believable causal identification strategy.
+- [Impact of GitHub Copilot on junior technical hiring](https://lstehlik2809.github.io/people-analytics-second-brain/posts/github-copilot-and-junior-technical-hiring): About an interesting paper on how AI affects hiring for junior technical folks, with a pretty credible causal identification strategy.
 - [Wow, even mindfulness might have some “contraindications” 😯](https://lstehlik2809.github.io/people-analytics-second-brain/posts/mindfulness-and-machiavellianism): ...at least when it’s used at work…
 - [Tabular Foundation Models in People Analytics?](https://lstehlik2809.github.io/people-analytics-second-brain/posts/tabular-foundation-models-in-people-analytics): Exploring whether TFMs can make predictive People Analytics easier - with a small browser app to try them out.
 - [Personality in motion: body language and the Big Five](https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-and-body-language): An interactive field guide to the facial, body and voice cues that a meta-analysis of 65 studies links to the Big Five traits - and to how small those links are.

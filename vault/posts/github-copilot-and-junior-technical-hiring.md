@@ -1,6 +1,6 @@
 ---
 title: Impact of GitHub Copilot on junior technical hiring
-description: An interesting paper on how AI affects hiring for junior technical folks, with a believable causal identification strategy.
+description: About an interesting paper on how AI affects hiring for junior technical folks, with a pretty credible causal identification strategy.
 date: '2026-11-29'
 tags:
 - ai-at-work
@@ -34,8 +34,8 @@ Figure from Raymond &amp; Dillon (2026), <cite>AI-Assisted Programming and Labor
 ## Related notes
 - [[genai-and-disrupt-of-labor-market-signalling|Making talk cheap: How GenAI may disrupt labor-market signalling]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
-- [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
+- [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 <!-- RELATED:END -->
 
