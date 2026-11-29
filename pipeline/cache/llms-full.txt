@@ -48,13 +48,12 @@ A few potential advantages stood out:
 
 - **No new model to train for each dataset.** With in-context TFMs, you provide rows where you already know the outcome, and the pretrained model uses those examples to predict outcomes for new rows without changing its weights.
 - **Strong performance on small and medium-sized tables.** TabPFN’s [Nature paper](https://www.nature.com/articles/s41586-024-08328-6?utm_source=chatgpt.com) reported better results overall than tuned ML baselines on its benchmarks. That’s the scale I had in mind, though [newer versions](https://priorlabs.ai/technical-reports/tabpfn-3) have been tested on much bigger tables too.
+- **Can help when labeled examples are scarce.** TFMs are pretrained on many prediction tasks, often using synthetic tables. The assumptions behind those tasks give the model a starting point for making predictions on a new dataset.
 - **Less hyperparameter tuning to get started.** Models such as TabPFN can perform well with their default settings.
 - **Less manual data preparation.** Some TFMs handle categorical columns directly, so you can leave job role and department as they are.
 - **Nonlinear relationships and interactions.** The model can pick these up without you having to specify them up front.
 
 Some of these advantages are shared with other ML methods, but what caught my attention was the combination of **good predictions from a modest HR dataset and less model-specific setup.**
-
-TFMs are pretrained on lots of prediction tasks, often using synthetic tables. The assumptions behind those tasks form a prior, which can help when you have few labeled examples.
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
