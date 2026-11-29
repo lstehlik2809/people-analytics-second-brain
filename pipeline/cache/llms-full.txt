@@ -56,8 +56,6 @@ Some of these advantages are shared with other ML methods, but what caught my at
 
 TFMs are pretrained on lots of prediction tasks, often using synthetic tables. The assumptions behind those tasks form a prior, which can help when you have few labeled examples.
 
-Say you have a reasonably clean table with a few thousand employee records, and you’re curious whether overtime helps predict attrition. You could start with job role, department, and tenure, then add overtime and run the comparison again. Do the predictions get any better on the same test rows?
-
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
 ![Animated walkthrough of the browser app, showing how to choose predictors and compare models on the same test rows.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)
