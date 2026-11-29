@@ -28,7 +28,7 @@ However, when searching for information about this method, we found that it is n
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 <!-- RELATED:END -->
 
 ---
