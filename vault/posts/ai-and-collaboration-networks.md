@@ -51,7 +51,7 @@ Has anyone checked what happened to their collaboration networks after an AI rol
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
-- [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
+- [[github-copilot-and-junior-technical-hiring|Impact of GitHub Copilot on junior technical hiring]]
 <!-- RELATED:END -->
 
 ---
