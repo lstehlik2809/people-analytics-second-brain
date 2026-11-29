@@ -52,7 +52,7 @@ A few potential advantages stood out:
 - **Less manual data preparation.** Some TFMs handle categorical columns directly, so you can leave job role and department as they are.
 - **Nonlinear relationships and interactions.** The model can pick these up without you having to specify them up front.
 
-Some of these advantages are shared with other ML methods. What interested me was the combination: **good predictions from a modest HR dataset with less model-specific setup.**
+Some of these advantages are shared with other ML methods, but what caught my attention was the combination of **good predictions from a modest HR dataset and less model-specific setup.**
 
 TFMs are pretrained on lots of prediction tasks, often using synthetic tables. The assumptions behind those tasks form a prior, which can help when you have few labeled examples.
 
