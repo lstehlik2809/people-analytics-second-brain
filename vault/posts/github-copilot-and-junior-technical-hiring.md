@@ -1,6 +1,6 @@
 ---
 title: Impact of GitHub Copilot on junior technical hiring
-description: About an interesting paper on how AI affects hiring for junior technical folks, with a pretty credible causal identification strategy.
+description: About an interesting paper on how AI affects hiring for junior technical folks, using what I'd consider a pretty credible causal identification strategy.
 date: '2026-11-29'
 tags:
 - ai-at-work
