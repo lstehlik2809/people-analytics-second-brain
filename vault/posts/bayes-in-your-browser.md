@@ -35,8 +35,8 @@ Feel free to [give it a try here](https://lstehlik2809.github.io/bayes-in-your-b
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
-- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 - [[job-comparator|A bet on a new job]]
+- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
 <!-- RELATED:END -->

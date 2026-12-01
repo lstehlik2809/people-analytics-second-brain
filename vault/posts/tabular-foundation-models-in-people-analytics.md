@@ -26,7 +26,7 @@ A few potential advantages stood out:
 
 Some of these advantages are shared with other ML methods, but what caught my attention was the combination of **good predictions from a modest HR dataset and less model-specific setup.**
 
-This could make predictive People Analytics more accessible without removing the need for careful problem framing, predictor selection, checking for data leakage, and proper out-of-sample evaluation.
+Of course, making the modeling part easier doesn’t remove the need for careful problem framing, predictor selection, checking for data leakage, and proper out-of-sample evaluation. Still, I wondered whether TFMs could lower the technical barrier to getting a useful first predictive model.
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
