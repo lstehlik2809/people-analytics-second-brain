@@ -158,7 +158,7 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 - [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 <!-- RELATED:END -->
 
 ---

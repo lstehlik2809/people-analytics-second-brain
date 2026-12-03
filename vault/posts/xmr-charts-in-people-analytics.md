@@ -34,11 +34,11 @@ P.S. The attached charts were created with [Xmrit, a free online tool](https://c
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[9-box-grid-dataviz-over-time|Tracking talent moves in the (in)famous 9-box grid over time]]
 - [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[visual-diff-in-diff|Causal insights with no code?]]
 <!-- RELATED:END -->
 
 ---

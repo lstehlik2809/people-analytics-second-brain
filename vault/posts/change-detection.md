@@ -26,10 +26,10 @@ What other methods do you find useful in identifying values or changes that migh
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
 - [[org-chart-and-collaboration|Org chart and collaboration]]
-- [[beyond-the-correlation|What might we miss when assessment scores and job ratings are strongly correlated?]]
 <!-- RELATED:END -->
 
 ---

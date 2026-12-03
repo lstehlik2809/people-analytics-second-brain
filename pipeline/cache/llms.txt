@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 240 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 241 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [Most HR dashboards shouldn't be built.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/most-hr-dashboards-shouldnt-be-built): That's roughly where Andrew Marritt lands in his recent three-part series on dashboards in People Analytics, and he makes a convincing case.
 - [Impact of GitHub Copilot on junior technical hiring](https://lstehlik2809.github.io/people-analytics-second-brain/posts/github-copilot-and-junior-technical-hiring): About an interesting paper on how AI affects hiring for junior technical folks, using what I'd consider a pretty credible causal identification strategy.
 - [Wow, even mindfulness might have some “contraindications” 😯](https://lstehlik2809.github.io/people-analytics-second-brain/posts/mindfulness-and-machiavellianism): ...at least when it’s used at work…
 - [Tabular Foundation Models in People Analytics?](https://lstehlik2809.github.io/people-analytics-second-brain/posts/tabular-foundation-models-in-people-analytics): Exploring whether TFMs can make predictive People Analytics easier - with a small browser app to try them out.

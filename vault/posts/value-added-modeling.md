@@ -39,7 +39,7 @@ Question for the PA folks here: Are you using "above expected" style models in P
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
-- [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 <!-- RELATED:END -->
 
 ---
