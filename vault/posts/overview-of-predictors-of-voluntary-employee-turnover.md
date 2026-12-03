@@ -37,7 +37,7 @@ And here is the original research paper on which the shiny app is based.
 - [[resources-on-retention-and-downsizing|Some resources on staff retention and downsizing]]
 - [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
 - [[job-comparator|A bet on a new job]]
-- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
 <!-- RELATED:END -->
 
 ---

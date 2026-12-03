@@ -961,7 +961,7 @@ P.P.S. The project also included Czech pilot localizations of five psychometric 
 # Nothing changed. The dashboard disagrees.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/turnover-signal-and-noise
 Date: 2026-09-28
-Tags: web-apps, employee-turnover, hr-metrics, statistics, time-series, simulation
+Tags: web-apps, employee-turnover, hr-metrics, statistics, time-series, simulation, dashboards
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-28-turnover-signal-and-noise/
 
 The question sounded simple: is it OK to show monthly TR annualized, next to the annual number, and react when it jumps? To make the answer tangible, I built a small interactive app. It simulates a company of 1,000 people with a true turnover of 10% that never changes, and then measures it annually, quarterly and monthly (the latter two annualized).
@@ -10266,7 +10266,7 @@ To learn more about the methodology behind the tool, check out [this site](https
 # Do you use XmR charts for People Analytics use cases?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/xmr-charts-in-people-analytics
 Date: 2024-10-30
-Tags: web-apps, time-series, statistics, data-visualization
+Tags: web-apps, time-series, statistics, data-visualization, dashboards
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-10-30-xmr-charts-in-people-analytics/
 
 I'm curious if anyone in People Analytics space has experience - good, bad, or a bit of both - using XmR charts for tracking and interpreting HR-related metrics and guiding follow-up process improvements, especially among non-technical end users.
@@ -14137,7 +14137,7 @@ dml_plr_xgb.confint()
 # Embedding R (or Python) ML models in Power BI dashboards
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/r-and-power-bi
 Date: 2023-08-22
-Tags: data-visualization, r, python, machine-learning
+Tags: data-visualization, r, python, machine-learning, dashboards
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-08-22-r-and-power-bi/
 
 Note to start: Although the example presented in this post is demonstrated in R, it could be analogously implemented in Python as well.
@@ -17904,7 +17904,7 @@ That sounds a lot like the description of our last family trip. `r emoji::emoji(
 # How to quickly navigate dashboard users to what they need to know?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/change-detection
 Date: 2022-12-02
-Tags: data-visualization, time-series, python
+Tags: data-visualization, time-series, python, dashboards
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-02-change-detection/
 
 Since the beginning of our efforts at [Time is Ltd.](https://www.timeisltd.com/) to develop a comprehensive collaboration analytics platform, we have created several hundred collaboration metrics. As you can probably imagine, with such a huge amount of metrics, it was quite difficult for users to get something useful out of the platform.
@@ -21958,7 +21958,7 @@ In conclusion, we can say that there is some evidence that the COVID-19 pandemic
 # HR analytika a odchodovost zaměstnanců
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hr-analytika-a-odchodovost-zamstnanc
 Date: 2018-10-14
-Tags: web-apps, employee-turnover, evidence-based-management, shiny-app
+Tags: web-apps, employee-turnover, evidence-based-management, shiny-app, dashboards
 Original post: https://blog-about-people-analytics.netlify.app/posts/2018-10-14-hr-analytika-a-odchodovost-zamstnanc/
 
 ```r

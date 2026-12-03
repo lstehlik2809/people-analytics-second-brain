@@ -7,6 +7,7 @@ tags:
 - employee-turnover
 - evidence-based-management
 - shiny-app
+- dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2018-10-14-hr-analytika-a-odchodovost-zamstnanc/
 ---
 
@@ -157,8 +158,8 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
-- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 
 ---

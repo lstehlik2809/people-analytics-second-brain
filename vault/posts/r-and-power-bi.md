@@ -7,6 +7,7 @@ tags:
 - r
 - python
 - machine-learning
+- dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2023-08-22-r-and-power-bi/
 ---
 
@@ -152,7 +153,7 @@ data_test %>%
 
 ```
 
-Now we can move on to PBI. We use the testing data as a new dataset that we will score by the trained model and show stakeholders how the predicted flight risk varies by department, job role, and gender. 
+Now we can move on to PBI. We use the testing data as a new dataset that we will score by the trained model and show stakeholders how the predicted flight risk varies by department, job role, and gender.
 
 First, we should check in the PBI settings that PBI has access to our R (or Python) instance (`File` -> `Options and setting` -> `GLOBAL/R scripting/Python scripting`). If so, we can upload new data using the `Get data` dialog and go to the `Transform` tab in the Query editor. Here, we should first check that the data types match those in R when preparing the model, and then we can load and run our scoring algorithm using the `Run R script` dialog. The following script will do the job.
 
@@ -180,7 +181,7 @@ prediction <- cbind(dataset, prediction)
 
 ```
 
-After running the script, our original data will be enriched with the generated predictions. We can apply this transformation, save it and exit the Query editor using the `Close & Apply` button. We will then have flight risk predictions that we can visualize along with the original data, allowing us to see how predicted flight risk varies by department, job role, and gender, among other things. Again, we could use R or Python for this purpose, as PBI does not offer some types of data visualization by default, especially those related to visualizing data variability. For example, to create the raincloud plots below, I used the `ggplot2` and `ggdist` packages in R. Below is a script used within the R visual that implements one of the plots. To fine-tune them, I recommend using RStudio (if you have it on your computer), which is accessible directly from the R visual editor in PBI. 
+After running the script, our original data will be enriched with the generated predictions. We can apply this transformation, save it and exit the Query editor using the `Close & Apply` button. We will then have flight risk predictions that we can visualize along with the original data, allowing us to see how predicted flight risk varies by department, job role, and gender, among other things. Again, we could use R or Python for this purpose, as PBI does not offer some types of data visualization by default, especially those related to visualizing data variability. For example, to create the raincloud plots below, I used the `ggplot2` and `ggdist` packages in R. Below is a script used within the R visual that implements one of the plots. To fine-tune them, I recommend using RStudio (if you have it on your computer), which is accessible directly from the R visual editor in PBI.
 
 ```r
 # 'dataset' holds the input data for this script
@@ -327,8 +328,8 @@ This completed the work on our local computer. You can download the final dashbo
 ## Related notes
 - [[interpretable-ml|Interpretable machine learning with modelStudio]]
 - [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
-- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 <!-- RELATED:END -->
 

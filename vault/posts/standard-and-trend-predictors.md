@@ -34,8 +34,8 @@ Do you have a similar experience with or just a strong hunch about other metrics
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
-- [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
 - [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 
 ---

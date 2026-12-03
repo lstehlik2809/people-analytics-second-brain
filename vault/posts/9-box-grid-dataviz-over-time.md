@@ -178,9 +178,9 @@ Would be super grateful for any tips or suggestions on dataviz tools or approach
 ## Related notes
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[org-chart-and-collaboration|Org chart and collaboration]]
-- [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
-- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
 <!-- RELATED:END -->
 
 ---

@@ -179,7 +179,7 @@ Although this mechanism seems to provide a plausible answer to the reader's ques
 - [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 <!-- RELATED:END -->
 
 ---

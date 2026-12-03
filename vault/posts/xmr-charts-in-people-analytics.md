@@ -7,6 +7,7 @@ tags:
 - time-series
 - statistics
 - data-visualization
+- dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2024-10-30-xmr-charts-in-people-analytics/
 ---
 

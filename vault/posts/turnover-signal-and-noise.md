@@ -9,6 +9,7 @@ tags:
 - statistics
 - time-series
 - simulation
+- dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-28-turnover-signal-and-noise/
 ---
 
@@ -45,8 +46,8 @@ P.S. The first part of the app builds on a neat Monte Carlo illustration credite
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
+- [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
 <!-- RELATED:END -->
