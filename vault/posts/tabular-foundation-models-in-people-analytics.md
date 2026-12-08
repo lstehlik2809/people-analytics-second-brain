@@ -41,10 +41,10 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[bayes-in-your-browser|Bayes in your browser]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
-- [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
 <!-- RELATED:END -->
 
 ---

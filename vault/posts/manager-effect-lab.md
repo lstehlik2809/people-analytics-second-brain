@@ -46,11 +46,11 @@ If you give it a go, I'd love to hear whether the feedback felt fair and where t
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
-- [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 <!-- RELATED:END -->
 
 ---

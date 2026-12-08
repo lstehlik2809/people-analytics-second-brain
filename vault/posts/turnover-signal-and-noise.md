@@ -49,7 +49,7 @@ P.S. The first part of the app builds on a neat Monte Carlo illustration credite
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
 - [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
-- [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

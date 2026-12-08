@@ -34,10 +34,10 @@ P.S. I focused on the survey design here, but it struck me that the operators wh
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 <!-- RELATED:END -->
 
 ---

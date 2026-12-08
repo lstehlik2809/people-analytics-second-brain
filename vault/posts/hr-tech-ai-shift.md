@@ -38,8 +38,8 @@ P.S. This was also a nice test of current agentic tools (Google [Antigravity](ht
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 <!-- RELATED:END -->
 
 ---

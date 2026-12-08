@@ -42,11 +42,11 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
 - [[job-comparator|A bet on a new job]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 <!-- RELATED:END -->
 
 ---

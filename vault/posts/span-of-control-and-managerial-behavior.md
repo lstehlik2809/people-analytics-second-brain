@@ -294,7 +294,7 @@ if __name__ == "__main__":
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[good-manager|Signals of a good manager]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

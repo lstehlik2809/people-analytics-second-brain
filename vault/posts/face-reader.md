@@ -35,7 +35,7 @@ Have fun!
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 - [[ona-and-face-similarity|When facial similarity meets Network Science]]
-- [[manager-effect-lab|Good manager or lucky team?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

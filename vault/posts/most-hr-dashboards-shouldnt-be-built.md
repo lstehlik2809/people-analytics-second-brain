@@ -49,9 +49,9 @@ P.S. Thanks, Andrew, for writing (again) a great and very educative series. It c
 ## Related notes
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
-- [[decision-tree-foldback|What probability would change your mind about Sam?]]
 <!-- RELATED:END -->
 
 ---
