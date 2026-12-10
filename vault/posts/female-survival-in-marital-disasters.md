@@ -1195,10 +1195,10 @@ sessionInfo()
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
-- [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 <!-- RELATED:END -->
 
 ---

@@ -34,8 +34,8 @@ Note on how this was made: I used Claude Code (Opus 5.5) to turn my dissertation
 ## Related notes
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
+- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[garden-of-forking-paths-redo|Refactoring the "Garden of Forking Paths"]]
 <!-- RELATED:END -->
 
