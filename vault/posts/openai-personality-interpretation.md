@@ -32,7 +32,7 @@ I am well aware that there are clear risks associated with using a generic GPT f
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---

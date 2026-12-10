@@ -143,7 +143,7 @@ The possible takeaway? With full awareness of the obvious limitations of this sm
 - [[manager-effect-lab|Good manager or lucky team?]]
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
-- [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---

@@ -50,7 +50,7 @@ If you give it a go, I'd love to hear whether the feedback felt fair and where t
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---

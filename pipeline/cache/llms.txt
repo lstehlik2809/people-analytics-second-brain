@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 242 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 243 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [I asked AI if a paper was solid. Then I asked it to run the numbers.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-agent-personality-pairing): A human–AI personality study, 29,925 ratings, and a one-off experiment in handing the follow-up to an agent.
 - [People Analytics that comes to you](https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-that-comes-to-you): You’re managing a fictional team for a quarter. An AI agent sends you five briefs. Which ones would you act on?
 - [Most HR dashboards shouldn't be built.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/most-hr-dashboards-shouldnt-be-built): That's roughly where Andrew Marritt lands in his recent three-part series on dashboards in People Analytics, and he makes a convincing case.
 - [Impact of GitHub Copilot on junior technical hiring](https://lstehlik2809.github.io/people-analytics-second-brain/posts/github-copilot-and-junior-technical-hiring): About an interesting paper on how AI affects hiring for junior technical folks, using what I'd consider a pretty credible causal identification strategy.

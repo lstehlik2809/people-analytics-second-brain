@@ -39,10 +39,10 @@ That consistency could be useful when translating fuzzy words into numbers, but 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[probability-words|How do we perceive probability words?]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
-- [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 <!-- RELATED:END -->
 
 ---
