@@ -19,7 +19,7 @@ original: https://blog-about-people-analytics.netlify.app/posts/2026-12-14-payin
 
 Recently I came across a <a href="https://davidnavratil.substack.com/p/proc-v-supermarketu-sledujeme-vedlejsi" target="_blank" rel="noopener noreferrer">paywalled Substack article</a> by Czech economist David Navrátil about why we keep watching the neighboring checkout line at the supermarket even when we can no longer switch, and what this tells us about the value we place on information.
 
-I don't follow his newsletter regularly and didn't particularly want to buy a subscription just to read one article. So I tried a small experiment with GenAI. I pasted the freely available part into an AI model. For the experiment, I assumed this was about a third of the full article and asked the model to generate a possible continuation for the remaining two-thirds in the author's style, drawing on the behavioral science literature referenced in the preview. (Predicting what comes next from a long stretch of text is, after all, pretty much an LLM's job description.)
+I don't follow his newsletter regularly and didn't particularly want to buy a subscription just to read one article. So I tried a small experiment with GenAI. I pasted the freely available part into an AI model. For the experiment, I assumed this was about a third of the full article and asked the model to generate a possible continuation for the remaining two-thirds in the author's style, drawing on the behavioral science literature referenced in the preview. Predicting what comes next from a long stretch of text is, after all, pretty much an LLM's job description ;)
 
 I still don't know what Navrátil actually wrote behind the paywall or how closely the generated text resembles it. What follows is a hypothetical continuation based on the opening.
 
@@ -335,9 +335,9 @@ Paní v červeném kabátě už mezitím odešla z obchodu.
 ## Related notes
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
+- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
-- [[trust-errors-learning-reflection|When to forgive, when to close the book]]
+- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 <!-- RELATED:END -->
 
 ---
