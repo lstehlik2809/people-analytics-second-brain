@@ -10,6 +10,7 @@ tags:
 - employee-experience
 - evidence-based-management
 - human-ai-interaction
+- ai-ethics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-08-people-analytics-that-comes-to-you/
 ---
 

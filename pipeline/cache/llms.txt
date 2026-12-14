@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 243 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 244 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [Paying to peek behind a paywall](https://lstehlik2809.github.io/people-analytics-second-brain/posts/paying-to-peek-behind-a-paywall): I asked GenAI to write a hypothetical continuation from a paywalled article’s free preview. Then I had second thoughts 🤔
 - [I asked AI if a paper was solid. Then I asked it to run the numbers.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-agent-personality-pairing): A human–AI personality study, 29,925 ratings, and a one-off experiment in handing the follow-up to an agent.
 - [People Analytics that comes to you](https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-that-comes-to-you): You’re managing a fictional team for a quarter. An AI agent sends you five briefs. Which ones would you act on?
 - [Most HR dashboards shouldn't be built.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/most-hr-dashboards-shouldnt-be-built): That's roughly where Andrew Marritt lands in his recent three-part series on dashboards in People Analytics, and he makes a convincing case.

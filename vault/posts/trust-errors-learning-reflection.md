@@ -25,9 +25,9 @@ P.S. This rant-ish post was prompted by my recent reading on causal inference, w
 ## Related notes
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
+- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[ols-vs-logistic-regression|The statistical "sin" as best / common practice?]]
 <!-- RELATED:END -->
 
 ---

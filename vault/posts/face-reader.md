@@ -8,6 +8,7 @@ tags:
 - fun-with-data
 - validity
 - computer-vision
+- ai-ethics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-11-face-reader/
 ---
 

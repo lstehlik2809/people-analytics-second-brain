@@ -39,10 +39,10 @@ Not sure if you’ll be interested in using this updated version of the image - 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[doppelganger-for-career-pathing|Using Doppelgänger for career pathing?]]
+- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[exploration-vs-exploitation-tradeoff|Exploration vs. Exploitation trade-off in our calendars]]
 - [[matthew-effect-and-success-stories|Luck, cutoffs, and the stories we tell about success]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
 <!-- RELATED:END -->
 
 ---

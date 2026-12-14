@@ -83,7 +83,7 @@ Read the <a href="https://blog-about-people-analytics.netlify.app/posts/2026-12-
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
+- [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 <!-- RELATED:END -->
 
 ---
