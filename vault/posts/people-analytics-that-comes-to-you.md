@@ -50,7 +50,7 @@ P.S. Some company networks block new websites like this one. If signing up fails
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[night-shift|Night Shift: A People Analytics Escape Room]]
 <!-- RELATED:END -->
 
 ---

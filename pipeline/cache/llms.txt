@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 244 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 245 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [Night Shift: A People Analytics Escape Room](https://lstehlik2809.github.io/people-analytics-second-brain/posts/night-shift): Eight names are missing from the roster. You have £24,000 to spend and a train to catch. How many people actually quit?
 - [Paying to peek behind a paywall](https://lstehlik2809.github.io/people-analytics-second-brain/posts/paying-to-peek-behind-a-paywall): I asked GenAI to write a hypothetical continuation from a paywalled article’s free preview. Then I had second thoughts 🤔
 - [I asked AI if a paper was solid. Then I asked it to run the numbers.](https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-agent-personality-pairing): A human–AI personality study, 29,925 ratings, and a one-off experiment in handing the follow-up to an agent.
 - [People Analytics that comes to you](https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-that-comes-to-you): You’re managing a fictional team for a quarter. An AI agent sends you five briefs. Which ones would you act on?
