@@ -1,5 +1,6 @@
 @use "./variables.scss" as *;
 
+body[data-slug='posts/paygap'],
 body[data-slug='posts/linkedin-connections-analysis'] {
   @media (max-width: 800px) {
     .explorer-content { max-width: calc(100vw - 2rem); }
