@@ -22573,14 +22573,26 @@ S pomocí <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/"
 
 Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace, které při svém rozhodování mohou využít **nejen HR manažeři, ale také HR business partneři nebo přímo team-leadeři a linioví manažeři** jednotlivých týmů či oddělení. Kromě toho dashboard obsahuje také řadu technických detailů o použitém predikčním modelu a samotná data, které stojí v pozadí všech prezentovaných vizualizací a analýz. S jejich pomocí tak **HR/Business analytik** může např. hledat optimální způsob, jak nastavit skórovací algoritmus, aby se maximalizoval pozitivní efekt pro-retenčních opatření, nebo může v dostupných datech sám hledat nějaké další užitečné informace. Více viz již <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">samotný dashboard</a>, z něhož můžete níže vidět několik screenshotů.
 
-*Screenshot části dashboardu, která obsahuje různé řezy odchodovostí zaměstnanců, a dává tak dobrý přehled o tom, které skupiny zaměstnanců jsou odchodovostí nejvíce ohrožené.*
+<figure style="margin-inline: 0; text-align: center;">
+
 <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Odchodovost podle pracovní pozice a počty odchodů v jednotlivých skupinách.](./hr-analytika-a-odchodovost-zamstnanc/DSHB1.png)</a>
+<figcaption style="font-size: 0.85rem; line-height: 1.5; margin-top: 0.5rem;">Screenshot části dashboardu, která obsahuje různé řezy odchodovostí zaměstnanců, a dává tak dobrý přehled o tom, které skupiny zaměstnanců jsou odchodovostí nejvíce ohrožené.</figcaption>
 
-*Screenshot části dashboardu, která obsahuje informace o pravděpodobnosti odchodu jednotlivých zaměstnanců společně s dalšími informacemi, které mohou posloužit jako podklad pro individuální intervence s cílem předejít nežádoucím odchodům zaměstnanců.*
+</figure>
+
+<figure style="margin-inline: 0; text-align: center;">
+
 <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Karta zaměstnance s odhadem rizika odchodu a šesti nejvýznamnějšími příspěvky ke skóre.](./hr-analytika-a-odchodovost-zamstnanc/DSHB2.png)</a>
+<figcaption style="font-size: 0.85rem; line-height: 1.5; margin-top: 0.5rem;">Screenshot části dashboardu, která obsahuje informace o pravděpodobnosti odchodu jednotlivých zaměstnanců společně s dalšími informacemi, které mohou posloužit jako podklad pro individuální intervence s cílem předejít nežádoucím odchodům zaměstnanců.</figcaption>
 
-*Screenshot části dashboardu, která obsahuje informace o výkonu/kvalitě statistického modelu použitého k identifikaci významných prediktorů odchodovosti zaměstnanců a k odhadu pravděpodobnosti odchodu jednotlivých zaměstnanců.*
+</figure>
+
+<figure style="margin-inline: 0; text-align: center;">
+
 <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Výkon predikčního modelu na testovacích datech, křivka ROC a graf liftu.](./hr-analytika-a-odchodovost-zamstnanc/DSHB3.png)</a>
+<figcaption style="font-size: 0.85rem; line-height: 1.5; margin-top: 0.5rem;">Screenshot části dashboardu, která obsahuje informace o výkonu/kvalitě statistického modelu použitého k identifikaci významných prediktorů odchodovosti zaměstnanců a k odhadu pravděpodobnosti odchodu jednotlivých zaměstnanců.</figcaption>
+
+</figure>
 
 ## Figures
 
