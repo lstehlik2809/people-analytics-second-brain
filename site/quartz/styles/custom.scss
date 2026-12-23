@@ -1,3 +1,14 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+body[data-slug='posts/linkedin-connections-analysis'] {
+  @media (max-width: 800px) {
+    .explorer-content { max-width: calc(100vw - 2rem); }
+    .note-properties-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .note-properties-separator { display: none; }
+    .note-properties-tags a { width: fit-content; flex: none; }
+  }
+  @media (max-width: 480px) {
+    .page-title { font-size: 1.15rem; flex: 1 1 70%; }
+    .sidebar.left { flex-wrap: wrap; row-gap: .65rem; }
+  }
+}
