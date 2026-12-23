@@ -26,8 +26,8 @@ Has anyone experimented with ChatGPT on similar kinds of HR data?
 ## Related notes
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
+- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 <!-- RELATED:END -->
 
