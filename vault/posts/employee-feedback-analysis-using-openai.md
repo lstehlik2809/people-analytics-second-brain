@@ -25,9 +25,11 @@ To address these limitations, I experimented with another approach that includes
 5. Interactive exploration of specific topics clustered by their semantic similarity based on their respective embeddings and visualized with the help of t-SNE dimensionality reduction technique.
 6. Creating a filterable table with identified topics and all original and extracted information that may be useful for further exploration of the feedback and for checking the precision of the topic identification.
 
-I had to experiment a bit with the prompts and include some data-munging inter-steps to get useful outputs, however, it now works relatively smoothly and provides pretty good results. To test the plausibility of this approach, I tried it on publicly available feedback from more than 300 current and former employees of an unnamed company published on Glassdoor and shared on [Kaggle](https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews/code). You can check the results of the analysis yourself in [this simple dashboard](https://aanalytics.shinyapps.io/employeeFeedback/).
+I had to experiment a bit with the prompts and include some data-munging inter-steps to get useful outputs, however, it now works relatively smoothly and provides pretty good results. To test the plausibility of this approach, I tried it on publicly available feedback from more than 300 current and former employees of an unnamed company published on Glassdoor and shared on [Kaggle](https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews/code). You can check the results of the analysis yourself in [this interactive dashboard](https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/).
 
-![](./employee-feedback-analysis-using-openai/Screenshot.png)
+Take the two most frequently mentioned categories, for example. Of the 171 mentions of career growth and development, 99 were negative. For company culture and values, 98 of the 168 mentions were positive. Try selecting either category in the chart and clicking on a few dots to see what people actually wrote.
+
+<a href="https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/" target="_blank" rel="noopener">![Employee feedback dashboard showing the topic map for company culture and values, with 98 positive, 59 negative and 11 neutral mentions.](./employee-feedback-analysis-using-openai/Screenshot.png)</a>
 
 In my opinion, it works quite well and could represent a very time- and cost-effective way to gain useful insights from employee open-ended feedback at scale, with the caveat that one has to ensure the security of the processed data, for example, by using a local LLM. Let me know what you think about this approach. And if you are interested in the Python code behind the analysis so you can play with it on your own data, here's the [link to the GitHub page](https://github.com/lstehlik2809/Employee-Feedback-Analysis-Using-OpenAI) with the Python code.
 
@@ -36,8 +38,8 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 - [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
+- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 <!-- RELATED:END -->
 
 ---

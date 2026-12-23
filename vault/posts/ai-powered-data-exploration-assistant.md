@@ -48,7 +48,7 @@ P.S. If you’re interested, you can grab the code behind the app from my [GitHu
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[gai-simulation-work-habits|Does GenAI make me a better (more rational) thinker?]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---
