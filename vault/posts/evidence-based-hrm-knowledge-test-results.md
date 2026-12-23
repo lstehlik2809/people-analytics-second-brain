@@ -9,7 +9,7 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2023-01-08-evidence-based-hrm-knowledge-test-results/
 ---
 
-In one of my [previous posts](https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/), I shared an <a href="https://lstehlik2809.github.io/evidence-based-hrm-test/" target="_blank" rel="noopener" data-router-ignore="true">app</a> that tests knowledge of evidence-based HRM practices using items from [Rynes, Colbert, and Brown's 2002 study](https://psycnet.apa.org/record/2003-99255-001) on HR practitioners' beliefs about effective HR practices. The fact that more than 140 people completed the test allowed me to compare our current results with those of the participants in the original study (959 HR practitioners, mostly HR managers, with an average of 13.8 years of HR experience).
+In one of my <a href="https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/" target="_blank" rel="noopener" data-router-ignore="true">previous posts</a>, I shared an <a href="https://lstehlik2809.github.io/evidence-based-hrm-test/" target="_blank" rel="noopener" data-router-ignore="true">app</a> that tests knowledge of evidence-based HRM practices using items from <a href="https://psycnet.apa.org/record/2003-99255-001" target="_blank" rel="noopener" data-router-ignore="true">Rynes, Colbert, and Brown's 2002 study</a> on HR practitioners' beliefs about effective HR practices. The fact that more than 140 people completed the test allowed me to compare our current results with those of the participants in the original study (959 HR practitioners, mostly HR managers, with an average of 13.8 years of HR experience).
 
 **So how did we do overall?**
 
