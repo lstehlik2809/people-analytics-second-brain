@@ -30,13 +30,9 @@ I am well aware that there are clear risks associated with using a generic GPT f
 
 More than three years after publishing this post, I decided to revisit the little experiment described above.
 
-I was curious to see what would happen if, in addition to using a more capable model, I gave it some specific guidance on how to interpret the assessment results.
+I was curious to see what would happen if, in addition to using a more capable model (GPT-6.2 Sol with reasoning effort set to medium), I gave it some specific guidance on how to interpret the assessment results.
 
 The app now supports all three Hogan personality assessments (HPI, HDS, and MVPI), including their subscales. You can use them individually or in combination. Enter the scores you have, paste them in, or upload a PDF or screenshot and check what the AI has read before you ask your first question.
-
-I’ve incorporated a set of interpretation guidelines based on my experience and training in the Hogan Development Survey. For the MVPI subscales, I’ve also drawn on Hogan’s published subscale guide.
-
-What I’m particularly curious about is how well the app handles some of the more interesting combinations of scores. What would you make, for example, of someone who scores high on Ambition but low on Recognition? And what, if anything, do the subscales add to the interpretation?
 
 All the original caveats still apply, including the one about the Barnum effect. 😉
 

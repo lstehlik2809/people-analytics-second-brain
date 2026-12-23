@@ -63,8 +63,8 @@ If you give it a shot, let me know how far off it was 😉
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[face-reader|What does my face do in meetings?]]
+- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 - [[ona-and-face-similarity|When facial similarity meets Network Science]]
 <!-- RELATED:END -->

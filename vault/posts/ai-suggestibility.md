@@ -59,8 +59,8 @@ P.S. By coincidence, while working on this post I stumbled upon a much more rigo
 ## Related notes
 - [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
+- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 <!-- RELATED:END -->
 
