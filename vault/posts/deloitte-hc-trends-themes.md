@@ -33,7 +33,7 @@ The result? The analysis revealed 13 distinct themes among the 118 specific tren
 
 It's no wonder I've had dejavu feelings about some trends over the years, but that's why they are called trends, because they persist over time, right? 😉
 
-Explore [the interactive dashboard](https://lstehlik2809.github.io/deloitte-hc-trends/) to see which trends cluster together. Pick a year on the map, compare all 13 themes over time, or search the full descriptions in the table. The dashboard runs in your browser. The gap in 2022 marks a year with no entries in my dataset.
+If interested, explore [the interactive dashboard](https://lstehlik2809.github.io/deloitte-hc-trends/) to see which trends cluster together. Pick a year on the map, compare all 13 themes over time, or search the full descriptions in the table.
 
 ![Map of 118 trends in 13 themes with the description of a workforce analytics trend from 2011.](./deloitte-hc-trends-themes/dashboard.png)
 
