@@ -29,7 +29,7 @@ I had to experiment a bit with the prompts and include some data-munging inter-s
 
 Take the two most frequently mentioned categories, for example. Of the 171 mentions of career growth and development, 99 were negative. For company culture and values, 98 of the 168 mentions were positive. Try selecting either category in the chart and clicking on a few dots to see what people actually wrote.
 
-<a href="https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/" target="_blank" rel="noopener">![Employee feedback dashboard showing the topic map for company culture and values, with 98 positive, 59 negative and 11 neutral mentions.](./employee-feedback-analysis-using-openai/Screenshot.png)</a>
+<a href="https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/" target="_blank" rel="noopener" data-router-ignore="true">![Employee feedback dashboard showing the topic map for company culture and values, with 98 positive, 59 negative and 11 neutral mentions.](./employee-feedback-analysis-using-openai/Screenshot.png)</a>
 
 In my opinion, it works quite well and could represent a very time- and cost-effective way to gain useful insights from employee open-ended feedback at scale, with the caveat that one has to ensure the security of the processed data, for example, by using a local LLM. Let me know what you think about this approach. And if you are interested in the Python code behind the analysis so you can play with it on your own data, here's the [link to the GitHub page](https://github.com/lstehlik2809/Employee-Feedback-Analysis-Using-OpenAI) with the Python code.
 
