@@ -40,8 +40,8 @@ If you have at least two job offers to choose from, you may find the app as usef
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
 - [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
-- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
+- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 <!-- RELATED:END -->
 
 ---

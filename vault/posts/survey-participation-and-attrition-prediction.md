@@ -23,7 +23,7 @@ We can view it as one specific manifestation of employees’ withdrawal that is 
 
 <div style="text-align: center;">
 
-[Link to the app with the interactive plot](https://peopleanalyticsblog.shinyapps.io/voluntary_turnover_predictors/)
+[Link to the app with the interactive plot](https://lstehlik2809.github.io/voluntary-turnover-predictors/)
 
 </div>
 
