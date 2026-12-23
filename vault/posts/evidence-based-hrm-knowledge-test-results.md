@@ -9,13 +9,13 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2023-01-08-evidence-based-hrm-knowledge-test-results/
 ---
 
-In one of my [previous posts](https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/), I shared an [app](https://peopleanalyticsblog.shinyapps.io/evidence_based_hrm_test/) that tests knowledge of evidence-based HRM practices using items from [Rynes, Colbert, and Brown's 2002 study](https://psycnet.apa.org/record/2003-99255-001) on HR practitioners' beliefs about effective HR practices. The fact that more than 140 people completed the test allowed me to compare our current results with those of the participants in the original study (959 HR practitioners, mostly HR managers, with an average of 13.8 years of HR experience).
+In one of my [previous posts](https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/), I shared an <a href="https://lstehlik2809.github.io/evidence-based-hrm-test/" target="_blank" rel="noopener" data-router-ignore="true">app</a> that tests knowledge of evidence-based HRM practices using items from [Rynes, Colbert, and Brown's 2002 study](https://psycnet.apa.org/record/2003-99255-001) on HR practitioners' beliefs about effective HR practices. The fact that more than 140 people completed the test allowed me to compare our current results with those of the participants in the original study (959 HR practitioners, mostly HR managers, with an average of 13.8 years of HR experience).
 
 **So how did we do overall?**
 
 On average, we had 19.4 items out of 35 correct, i.e., we had a 55% success rate, which is very close to the results of the original study where respondents had an average 57% success rate (and also pretty close to the 50% success rate corresponding to random choice). So these results suggest that we have not progressed much as a group over the last 20 years, however, see the disclaimer at the very end of the post.
 
-![](./evidence-based-hrm-knowledge-test-results/overallResultsComparison.png) 
+![Distribution of correct answers in the original study and the replication.](./evidence-based-hrm-knowledge-test-results/overallResultsComparison.png)
 
 **In which HRM area did we have the largest & smallest knowledge gaps?**
 
