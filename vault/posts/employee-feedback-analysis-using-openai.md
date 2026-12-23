@@ -27,7 +27,7 @@ To address these limitations, I experimented with another approach that includes
 
 I had to experiment a bit with the prompts and include some data-munging inter-steps to get useful outputs, however, it now works relatively smoothly and provides pretty good results. To test the plausibility of this approach, I tried it on publicly available feedback from more than 300 current and former employees of an unnamed company published on Glassdoor and shared on [Kaggle](https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews/code). You can check the results of the analysis yourself in [this interactive dashboard](https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/).
 
-Take the two most frequently mentioned categories, for example. Of the 171 mentions of career growth and development, 99 were negative. For company culture and values, 98 of the 168 mentions were positive. Try selecting either category in the chart and clicking on a few dots to see what people actually wrote.
+Take the two most frequently mentioned categories, for example. Of the 171 mentions of career growth and development, 99 were negative. For company culture and values, 98 of the 168 mentions were positive. Try selecting either category in the chart and clicking on a few dots to see what people actually wrote. If the dots are too close together, point to the cluster you want to explore and use the mouse wheel to zoom in or out.
 
 <a href="https://lstehlik2809.github.io/Employee-Feedback-Analysis-Using-OpenAI/" target="_blank" rel="noopener" data-router-ignore="true">![Employee feedback dashboard showing the topic map for company culture and values, with 98 positive, 59 negative and 11 neutral mentions.](./employee-feedback-analysis-using-openai/Screenshot.png)</a>
 
@@ -39,7 +39,7 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 - [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
-- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
+- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 <!-- RELATED:END -->
 
 ---
