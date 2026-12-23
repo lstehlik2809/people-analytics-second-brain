@@ -4202,7 +4202,7 @@ P.S. If you would like to replicate or extend the analysis, you can find the dat
 # A nerdy way to choose your next holiday destination
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cultural-traveler
 Date: 2026-06-21
-Tags: web-apps, cross-cultural-differences, organizational-culture, work-life-balance, generative-ai
+Tags: web-apps, cross-cultural-differences, fun-with-data, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-21-cultural-traveler/
 
 My recent encounter with [Hofstede’s cultural dimensions model](https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/6d-model-of-national-culture/) in the context of the [work-from-home topic](https://blog-about-people-analytics.netlify.app/posts/2026-06-18-hofstede-wfh/) reminded me of a nerdy and probably not very practical idea I had some time ago.
@@ -7120,7 +7120,7 @@ datatable(
 # Dimensional Traits vs. Personality Types
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/dimensional-traits-vs-personality-types
 Date: 2025-09-09
-Tags: web-apps, personality, big-five, machine-learning, psychometrics
+Tags: web-apps, personality, big-five, machine-learning, psychometrics, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-dimensional-traits-vs-personality-types/
 
 For a guest lecture I’m giving on personality in the business world, I built a [simple interactive dataviz](https://lstehlik2809.github.io/personality-mapping/) that clearly demonstrates just how futile (and a bit naïve) it is to try to squeeze the huge variability of personality characteristics into a handful of types like… [insert your favorite typology 😉].
@@ -7923,7 +7923,7 @@ P.S. Thanks to my boss, Nadzeya Laurentsyeva, for pointing me to this interestin
 # An interactive demo of Computerized Adaptive Testing
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cat-and-irt-demo
 Date: 2025-06-02
-Tags: web-apps, psychometrics, bayesian-statistics, python
+Tags: web-apps, psychometrics, bayesian-statistics, adaptive-methods
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-06-02-cat-and-irt-demo/
 
 Specifically, I decided to reimplement in [Streamlit](https://streamlit.io/)<sup><a href="#streamlit-note" aria-label="Read the note about the current version" data-router-ignore="true">*</a></sup> a [Computerized Adaptive Testing (CAT)](https://en.wikipedia.org/wiki/Computerized_adaptive_testing) and [Item Response Theory (IRT)](https://en.wikipedia.org/wiki/Item_response_theory) demo I originally built years ago in good old Excel.
@@ -11715,7 +11715,7 @@ DT::datatable(
 # People may signal their exit intentions not only by their actions but also by their inactions
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/survey-participation-and-attrition-prediction
 Date: 2024-08-29
-Tags: web-apps, employee-turnover, employee-survey
+Tags: web-apps, employee-turnover, employee-survey, survey-participation, predictive-analytics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-survey-participation-and-attrition-prediction/
 
 I recently came across a LI post discussing a more or less surprising fact about the relatively high predictive power of a single item from employee surveys in relation to employee turnover. The item in question was a simple question about the employee's intention to stay with the company if they were offered the same job at another organization. An insight corresponding to my mom’s wise advice she gave me when I was a small child: If you don’t know, just ask, most people will be happy to answer 🙂
@@ -15308,7 +15308,7 @@ If you are trying to deal with this effect in your reporting practice, can you s
 # A bet on a new job
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-comparator
 Date: 2023-06-28
-Tags: web-apps, career-development, bayesian-statistics, r, shiny-app, decision-making, decision-analysis
+Tags: web-apps, career-development, bayesian-statistics, simulation, decision-making, decision-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-28-job-comparator/
 
 Being in the final phase of my new job search, I wanted to be able to aggregate the information and impressions I gathered during the hiring process, with all the uncertainties, to make the best decision possible.
@@ -15346,7 +15346,7 @@ If you have at least two job offers to choose from, you may find the app as usef
 # Themes in Deloitte's Global Human Capital Trends between 2011 and 2023
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/deloitte-hc-trends-themes
 Date: 2023-06-27
-Tags: web-apps, future-of-work, generative-ai, r, python
+Tags: web-apps, future-of-work, generative-ai, embeddings, topic-analysis, dashboards, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-27-deloitte-hc-trends-themes/
 
 Aside from satisfying a simple curiosity, it was also a good opportunity to try out a nerdy combination of various cool DS tools: openAI’s embeddings for determining trends similarity, UMAP for dimensionality reduction, DBSCAN for cluster analysis, openAI’s chat completion for cluster summarization and naming, Plotly and Shiny for the original dashboard, and Python and R for orchestrating it all.
@@ -16460,7 +16460,7 @@ P.S. I didn't test the reliability of GPT-4's responses, nor did I set its tempe
 # Employee feedback analysis using tools from OpenAI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/employee-feedback-analysis-using-openai
 Date: 2023-04-28
-Tags: web-apps, generative-ai, embeddings, employee-survey, topic-analysis, python, r, shiny-app
+Tags: web-apps, generative-ai, embeddings, feedback, topic-analysis, glassdoor, dashboards, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-28-employee-feedback-analysis-using-openai/
 
 A while ago, I posted about the [potential of using GPT for processing open-ended feedback from employees](https://blog-about-people-analytics.netlify.app/posts/2023-02-26-chatgpt-and-employee-feedback/). I simply inputted a block of text into GPT and asked for a summary of the major topics found in the feedback. Although the output was quite accurate and the information compression achieved was very useful, this approach was somewhat limited in terms of scalability and granularity of the information provided.
@@ -21131,7 +21131,7 @@ How about your perception of probability words? Is there anything in the graphs 
 # Hofstede's theory of cultural dimensions
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hofstede-theory-of-cultural-dimensions
 Date: 2022-01-03
-Tags: web-apps, cross-cultural-differences, shiny-app
+Tags: web-apps, cross-cultural-differences, teams, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-01-03-hofstede-theory-of-cultural-dimensions/
 
 One of the advantages of switching to remote working is that companies can expand the pool of talent from which they choose their employees, without being too constrained by country or even continental boundaries. However, the resulting cultural diversity can bring not only positive effects (e.g. a broader set of perspectives, a more diverse skill base, local market knowledge and insight, better creativity and innovation, etc.) but also some challenges (e.g. risk of prejudice or negative cultural stereotypes, misinterpretation of communication, conflicting work styles, different understanding of professional etiquette, etc.).
@@ -21239,7 +21239,7 @@ P.P.S. Big thanks to [Sebastian Vorac](https://www.linkedin.com/in/sebastian-vor
 # Overview of predictors of voluntary employee turnover
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/overview-of-predictors-of-voluntary-employee-turnover
 Date: 2021-12-12
-Tags: web-apps, employee-turnover, meta-analysis, shiny-app
+Tags: web-apps, employee-turnover, meta-analysis, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2021-12-12-overview-of-predictors-of-voluntary-employee-turnover/
 
 ```r

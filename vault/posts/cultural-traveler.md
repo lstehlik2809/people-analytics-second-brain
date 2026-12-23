@@ -5,9 +5,8 @@ date: '2026-06-21'
 tags:
 - web-apps
 - cross-cultural-differences
-- organizational-culture
-- work-life-balance
-- generative-ai
+- fun-with-data
+- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-21-cultural-traveler/
 ---
 
@@ -46,8 +45,8 @@ P.S. Hofstede’s country scores are broad national averages. They capture only 
 - [[hofstede-theory-of-cultural-dimensions|Hofstede's theory of cultural dimensions]]
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
 - [[expressive-differences-around-the-world|Adjusting priors on your “emotional radar” for smoother cross-cultural encounters]]
-- [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 - [[ona-and-face-similarity|When facial similarity meets Network Science]]
+- [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 <!-- RELATED:END -->
 
 ---

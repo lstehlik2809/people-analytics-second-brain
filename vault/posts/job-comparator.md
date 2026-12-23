@@ -6,8 +6,7 @@ tags:
 - web-apps
 - career-development
 - bayesian-statistics
-- r
-- shiny-app
+- simulation
 - decision-making
 - decision-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-28-job-comparator/
@@ -43,8 +42,8 @@ If you have at least two job offers to choose from, you may find the app as usef
 ## Related notes
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
 - [[bayes-in-your-browser|Bayes in your browser]]
-- [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
+- [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 <!-- RELATED:END -->
 

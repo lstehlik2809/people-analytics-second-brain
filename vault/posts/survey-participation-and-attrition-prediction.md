@@ -6,6 +6,8 @@ tags:
 - web-apps
 - employee-turnover
 - employee-survey
+- survey-participation
+- predictive-analytics
 original: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-survey-participation-and-attrition-prediction/
 ---
 

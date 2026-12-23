@@ -6,6 +6,9 @@ tags:
 - web-apps
 - future-of-work
 - generative-ai
+- embeddings
+- topic-analysis
+- dashboards
 - r
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-27-deloitte-hc-trends-themes/
@@ -39,11 +42,11 @@ If interested, explore [the interactive dashboard](https://lstehlik2809.github.i
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
+- [[big-consultancies-in-the-skills-semantic-space|Big consultancies in the skills semantic space]]
 <!-- RELATED:END -->
 
 ---

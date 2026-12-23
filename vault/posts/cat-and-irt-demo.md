@@ -6,7 +6,7 @@ tags:
 - web-apps
 - psychometrics
 - bayesian-statistics
-- python
+- adaptive-methods
 original: https://blog-about-people-analytics.netlify.app/posts/2025-06-02-cat-and-irt-demo/
 ---
 
@@ -31,11 +31,11 @@ Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testi
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[bayes-in-your-browser|Bayes in your browser]]
 - [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
+- [[bayes-in-your-browser|Bayes in your browser]]
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
+- [[dunning-kruger-effect-simulation|Making abstract ideas digestible with knobs and sliders]]
 <!-- RELATED:END -->
 
 ---

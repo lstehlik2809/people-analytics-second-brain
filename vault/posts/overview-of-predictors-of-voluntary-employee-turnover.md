@@ -6,7 +6,7 @@ tags:
 - web-apps
 - employee-turnover
 - meta-analysis
-- shiny-app
+- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2021-12-12-overview-of-predictors-of-voluntary-employee-turnover/
 ---
 

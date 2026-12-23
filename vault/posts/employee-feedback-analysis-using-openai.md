@@ -6,11 +6,11 @@ tags:
 - web-apps
 - generative-ai
 - embeddings
-- employee-survey
+- feedback
 - topic-analysis
+- glassdoor
+- dashboards
 - python
-- r
-- shiny-app
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-28-employee-feedback-analysis-using-openai/
 ---
 
@@ -38,8 +38,8 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 <!-- RELATED:END -->
 
 ---

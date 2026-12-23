@@ -8,6 +8,7 @@ tags:
 - big-five
 - machine-learning
 - psychometrics
+- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-dimensional-traits-vs-personality-types/
 ---
 

@@ -5,7 +5,8 @@ date: '2022-01-03'
 tags:
 - web-apps
 - cross-cultural-differences
-- shiny-app
+- teams
+- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2022-01-03-hofstede-theory-of-cultural-dimensions/
 open_links_in_new_tab: true
 ---
