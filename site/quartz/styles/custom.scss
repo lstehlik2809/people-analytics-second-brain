@@ -1,5 +1,7 @@
 @use "./variables.scss" as *;
 
+body[data-slug='posts/hr-analytika-a-odchodovost-zamstnanc'],
+body[data-slug='posts/resources-on-retention-and-downsizing'],
 body[data-slug='posts/paygap'],
 body[data-slug='posts/linkedin-connections-analysis'] {
   @media (max-width: 800px) {
@@ -12,4 +14,11 @@ body[data-slug='posts/linkedin-connections-analysis'] {
     .page-title { font-size: 1.15rem; flex: 1 1 70%; }
     .sidebar.left { flex-wrap: wrap; row-gap: .65rem; }
   }
+}
+
+body[data-slug='posts/hr-analytika-a-odchodovost-zamstnanc'] article figure:has(a[data-router-ignore] img) {
+  > p { margin: 0; }
+  a[data-router-ignore], img { display: block; width: 100%; margin: 0; padding: 0; }
+  img { height: auto; }
+  .external-icon { display: none; }
 }
