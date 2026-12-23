@@ -7935,7 +7935,7 @@ The app illustrates the estimation of a psychological trait of [learning agility
 * **Adaptive item selection** – items are chosen based on how informative they are given the test-taker’s current estimated trait level.
 * **Efficiency and precision** – an adaptive test can reach a given level of precision with fewer items than a fixed test. In this demo, I let you go through all 24 items so you can see how the estimate and its uncertainty change along the way.
 
-<a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testing-Demo/" target="_blank" rel="noopener" data-router-ignore="true">![After eight responses, the estimated trait level is 0.99 with a 95% credible interval from −0.34 to 2.36. The next item is Q20.](./cat-and-irt-demo/cat_irt_demo_app_screenshot.png)</a>
+<a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testing-Demo/" target="_blank" rel="noopener" data-router-ignore="true">![After eight responses, the estimated trait level is 0.99. Find probability shows a 42.1% posterior probability that θ is between 1 and 2. The graph shades this interval.](./cat-and-irt-demo/cat_irt_demo_app_screenshot.png)</a>
 
 Try a little experiment. Choose the flat prior and click “Agree” on the first item (Q21). Which item do you get next? Now reset the test, choose the same prior and click “Disagree” instead. You should get Q15 the first time and Q3 the second. What happens if you switch to the normal prior? 😉
 
