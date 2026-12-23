@@ -698,8 +698,8 @@ Skript k analýze je k dispozici ke stažení v podobě Jupyter Notebooku na mý
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
 - [[interventions-reducing-gender-pay-gap|Evidence-based interventions that help reduce the gender pay gap]]
+- [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]

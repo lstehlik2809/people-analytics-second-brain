@@ -16,7 +16,7 @@ I referred them to the following resources - maybe some of you will find them us
 * [Retaining Talent](https://www.shrm.org/hr-today/trends-and-forecasting/special-reports-and-expert-views/Documents/Retaining-Talent.pdf) guideline from the SHRM's [Science-to-Practice Series](https://www.shrm.org/hr-today/trends-and-forecasting/special-reports-and-expert-views/pages/science-to-practice.aspx).
 * Rubenstein et al.'s [meta-analysis of voluntary turnover predictors](https://onlinelibrary.wiley.com/doi/abs/10.1111/peps.12226); you can also use [this app](https://lstehlik2809.github.io/voluntary-turnover-predictors/) visually summarizing its results.
 * Speer et al.'s article [Here to stay or go? Connecting turnover research to applied attrition modeling](https://www.researchgate.net/publication/334150536_Here_to_stay_or_go_Connecting_turnover_research_to_applied_attrition_modeling).
-* [Demo dashboard](https://aanalytics.shinyapps.io/Turnover_Analytics_Dashboard_Demo/) for analysis of employee turnover.
+* <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">Demo dashboard</a> for analysis of employee turnover.
 
 Feel free to share any other resources on this topic you think might be useful to others.
 

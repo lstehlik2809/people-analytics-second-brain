@@ -1,12 +1,11 @@
 ---
 title: HR analytika a odchodovost zaměstnanců
-description: Které faktory přispívají k odchodovosti zaměstnanců a u kterých konkrétních zaměstnanců je zvýšené riziko, že firmu během několika příštích měsíců opustí? Na tyto otázky se čím dál tím více firem snaží odpovědět pomocí analýzy dat o svých vlastních zaměstnancích. V tomto článku se prostřednictvím analytického nástroje R a vizualizačního nástroje Shiny podíváme, jak může být tento druh HR analytického projektu pro firmy užitečný.
+description: Které faktory přispívají k odchodovosti zaměstnanců a u kterých konkrétních zaměstnanců je zvýšené riziko, že firmu během několika příštích měsíců opustí? Na tyto otázky se čím dál tím více firem snaží odpovědět pomocí analýzy dat o svých vlastních zaměstnancích. V tomto článku se prostřednictvím analytického nástroje R a interaktivního dashboardu podíváme, jak může být tento druh HR analytického projektu pro firmy užitečný.
 date: '2018-10-14'
 tags:
 - web-apps
 - employee-turnover
 - evidence-based-management
-- shiny-app
 - dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2018-10-14-hr-analytika-a-odchodovost-zamstnanc/
 ---
@@ -125,7 +124,7 @@ Vzhledem k palčivosti tohoto problému, který trápí nejednu firmu, není ž�
 
 ## Na důkazech založená pro-retenční opatření  
 
-S pomocí [tohoto dashboardu](https://aanalytics.shinyapps.io/turnover_analytics_dashboard/) - vytvořeného prostřednictvím [analytického nástroje R](https://www.r-project.org/) a [vizualizačního nástroje Shiny](https://shiny.rstudio.com/) a za využití [ukázkových dat od společnosti IBM](https://www.ibm.com/communities/analytics/watson-analytics-blog/hr-employee-attrition/) - si můžete sami vyzkoušet, jak užitečné by pro Vás mohly být výstupy z takového HR analytického projektu zaměřeného na odchodovost zaměstnanců. Dashboard obsahuje informace, které pomáhají (nejen) managementu zodpovědět řadu klíčových otázek, které stojí na počátku každého účinného plánu na retenci zaměstnanců, jako např.:
+S pomocí <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">tohoto dashboardu</a> - vytvořeného prostřednictvím [analytického nástroje R](https://www.r-project.org/) a za využití [ukázkových dat od společnosti IBM](https://www.ibm.com/communities/analytics/watson-analytics-blog/hr-employee-attrition/) - si můžete sami vyzkoušet, jak užitečné by pro Vás mohly být výstupy z takového HR analytického projektu zaměřeného na odchodovost zaměstnanců. Dashboard obsahuje informace, které pomáhají (nejen) managementu zodpovědět řadu klíčových otázek, které stojí na počátku každého účinného plánu na retenci zaměstnanců, jako např.:
 
 * Kolik zaměstnanců nás ročně opouští?
 * Které skupiny zaměstnanců odcházejí nejčastěji?
@@ -138,16 +137,16 @@ S pomocí [tohoto dashboardu](https://aanalytics.shinyapps.io/turnover_analytics
 * Na jaké skupiny zaměstnanců se především zaměřit z hlediska prevence jejich odchodovosti?
 * U kterých konkrétních zaměstnanců existuje zvýšené riziko, že odejdou, a na jaké konkrétní retenční faktory se u nich zaměřit v rámci pravidelného stay interview?
 
-Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace, které při svém rozhodování mohou využít **nejen HR manažeři, ale také HR business partneři nebo přímo team-leadeři a linioví manažeři** jednotlivých týmů či oddělení. Kromě toho dashboard obsahuje také řadu technických detailů o použitém predikčním modelu a samotná data, které stojí v pozadí všech prezentovaných vizualizací a analýz. S jejich pomocí tak **HR/Business analytik** může např. hledat optimální způsob, jak nastavit skórovací algoritmus, aby se maximalizoval pozitivní efekt pro-retenčních opatření, nebo může v dostupných datech sám hledat nějaké další užitečné informace. Více viz již [samotný dashboard](https://aanalytics.shinyapps.io/Turnover_Analytics_Dashboard_Demo/), z něhož můžete níže vidět několik screenshotů.
+Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace, které při svém rozhodování mohou využít **nejen HR manažeři, ale také HR business partneři nebo přímo team-leadeři a linioví manažeři** jednotlivých týmů či oddělení. Kromě toho dashboard obsahuje také řadu technických detailů o použitém predikčním modelu a samotná data, které stojí v pozadí všech prezentovaných vizualizací a analýz. S jejich pomocí tak **HR/Business analytik** může např. hledat optimální způsob, jak nastavit skórovací algoritmus, aby se maximalizoval pozitivní efekt pro-retenčních opatření, nebo může v dostupných datech sám hledat nějaké další užitečné informace. Více viz již <a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">samotný dashboard</a>, z něhož můžete níže vidět několik screenshotů.
 
 *Screenshot části dashboardu, která obsahuje různé řezy odchodovostí zaměstnanců, a dává tak dobrý přehled o tom, které skupiny zaměstnanců jsou odchodovostí nejvíce ohrožené.*  
-![](./hr-analytika-a-odchodovost-zamstnanc/DSHB1.png)
+<a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Odchodovost podle pracovní pozice a počty odchodů v jednotlivých skupinách.](./hr-analytika-a-odchodovost-zamstnanc/DSHB1.png)</a>
 
 *Screenshot části dashboardu, která obsahuje informace o pravděpodobnosti odchodu jednotlivých zaměstnanců společně s dalšími informacemi, které mohou posloužit jako podklad pro individuální intervence s cílem předejít nežádoucím odchodům zaměstnanců.*
-![](./hr-analytika-a-odchodovost-zamstnanc/DSHB2.png)
+<a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Karta zaměstnance s odhadem rizika odchodu a šesti nejvýznamnějšími příspěvky ke skóre.](./hr-analytika-a-odchodovost-zamstnanc/DSHB2.png)</a>
 
 *Screenshot části dashboardu, která obsahuje informace o výkonu/kvalitě statistického modelu použitého k identifikaci významných prediktorů odchodovosti zaměstnanců a k odhadu pravděpodobnosti odchodu jednotlivých zaměstnanců.*
-![](./hr-analytika-a-odchodovost-zamstnanc/DSHB3.png)
+<a href="https://lstehlik2809.github.io/Turnover-Analytics-Dashboard/" target="_blank" rel="noopener" data-router-ignore="true">![Výkon predikčního modelu na testovacích datech, křivka ROC a graf liftu.](./hr-analytika-a-odchodovost-zamstnanc/DSHB3.png)</a>
 
 ## Figures
 
@@ -158,8 +157,8 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
-- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 <!-- RELATED:END -->
 
 ---
