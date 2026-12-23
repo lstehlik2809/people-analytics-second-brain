@@ -21143,7 +21143,11 @@ Better knowledge and awareness of the cultural specificities of the societies fr
 
 I built a small app to explore the six scores for 65 countries and regions. I rewrote the original Shiny app to run entirely in your browser. The map uses [UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction) to put similar profiles near each other. Choose a dimension to change the size of the dots. Their positions stay fixed because the map uses all six scores.
 
-How much can a single score tell us? In this dataset, the Czech Republic and Slovakia score almost identically on indulgence (29 and 28), yet their power distance scores are 57 and 104. Try comparing up to 14 profiles, or download the scores from the table. These indices can exceed 100. A group score tells us little about any one colleague.
+Take, for instance, the Czech Republic and Slovakia. Given our shared history and the similarity of our languages, one might expect the two countries to be relatively close to each other on the cultural map. Interestingly enough, they are quite far apart. If you compare their cultural profiles, you’ll notice that while they score almost identically on indulgence (29 vs. 28), they differ considerably in terms of power distance (57 vs. 104) and masculinity (57 vs. 110).
+
+Now, imagine you’re managing a team of Czech and Slovak colleagues. Knowing nothing else about them beyond their nationality, would you expect them to feel equally comfortable openly disagreeing with you during a team meeting?
+
+Personally, I’d be very cautious about drawing conclusions about individual team members based on their nationality alone. But in the absence of any other information, I can see some value in using these cultural differences as a starting point for formulating hypotheses that I can subsequently put to the test in my day-to-day interactions with them 🤔
 
 Check it out here ➡️ [https://lstehlik2809.github.io/hofstede-cultural-dimensions/](https://lstehlik2809.github.io/hofstede-cultural-dimensions/)
 
