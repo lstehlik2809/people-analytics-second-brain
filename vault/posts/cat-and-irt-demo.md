@@ -17,23 +17,21 @@ The app illustrates the estimation of a psychological trait of [learning agility
 * **Item-level modeling** – how individuals respond to questions is modeled based on both the characteristics of each item (e.g. difficulty, discrimination) and the test-taker’s underlying trait or ability.
 * **Continuous ability estimation** – the app updates the trait estimate in a Bayesian way after each response, rather than only at the end of the test.
 * **Adaptive item selection** – items are chosen based on how informative they are given the test-taker’s current estimated trait level.
-* **Efficiency and precision** – fewer items are needed to reach a reliable estimate compared to traditional fixed-form tests.
+* **Efficiency and precision** – an adaptive test can reach a given level of precision with fewer items than a fixed test. In this demo, I let you go through all 24 items so you can see how the estimate and its uncertainty change along the way.
 
-<div style="text-align:center">
+<a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testing-Demo/" target="_blank" rel="noopener" data-router-ignore="true">![After eight responses, the estimated trait level is 0.99 with a 95% credible interval from −0.34 to 2.36. The next item is Q20.](./cat-and-irt-demo/cat_irt_demo_app_screenshot.png)</a>
 
-![](./cat-and-irt-demo/cat_irt_demo_app_screenshot.png)
+Try a little experiment. Choose the flat prior and click “Agree” on the first item (Q21). Which item do you get next? Now reset the test, choose the same prior and click “Disagree” instead. You should get Q15 the first time and Q3 the second. What happens if you switch to the normal prior? 😉
 
-</div>
-
-Here’s the [link](https://cat-irt-demo.streamlit.app/) to the app (given that the app is hosted on Streamlit Community Cloud, it doesn’t stay awake all the time regardless of traffic—so if it hasn’t been used recently, you might need to wake it up and wait a few minutes). If you’re interested, you can copy the full code from [GitHub](https://github.com/lstehlik2809/Computerized-Adaptive-Testing-Demo.git) and customize the app to better suit your needs.
+Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testing-Demo/" target="_blank" rel="noopener" data-router-ignore="true">link to the app</a>. If you’re interested, you can copy the full code from [GitHub](https://github.com/lstehlik2809/Computerized-Adaptive-Testing-Demo.git) and customize the app to better suit your needs.
 
 ⚠️ Caveat: The app isn't intended as a valid and reliable measure of learning agility - it's purely for illustration purposes!
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
-- [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 <!-- RELATED:END -->
