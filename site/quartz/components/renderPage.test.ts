@@ -1,11 +1,28 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { renderTranscludes, pageResources } from "./renderPage"
+import { applyArticleLinkTargets, renderTranscludes, pageResources } from "./renderPage"
 import { Root, Element } from "hast"
 import { FullSlug } from "../util/path"
 import { GlobalConfiguration } from "../cfg"
 import { QuartzComponentProps } from "./types"
 import { StaticResources } from "../util/resources"
+
+test("only opted-in articles open outbound and related links in a new tab", () => {
+  const links: Element[] = ["https://example.org/", "../posts/example", "#related-notes"].map(
+    (href) => ({ type: "element", tagName: "a", properties: { href, rel: ["nofollow"] }, children: [] }),
+  )
+  links[0].children.push({ type: "element", tagName: "img", properties: {}, children: [] })
+  const root: Root = { type: "root", children: links }
+  applyArticleLinkTargets(root, false)
+  assert.ok(links.every((link) => !link.properties.target))
+  applyArticleLinkTargets(root, true)
+  for (const link of links.slice(0, 2)) {
+    assert.equal(link.properties.target, "_blank")
+    assert.deepEqual(link.properties.rel, ["nofollow", "noopener"])
+    assert.equal(link.properties["data-router-ignore"], "true")
+  }
+  assert.equal(links[2].properties.target, undefined)
+})
 
 function makeTranscludeBlockquote(targetSlug: string, block?: string): Element {
   return {

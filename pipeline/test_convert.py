@@ -21,6 +21,13 @@ class SourceDateTests(unittest.TestCase):
             meta, _ = convert.split_frontmatter(note)
             return slug, meta
 
+    def test_new_tab_links_require_explicit_opt_in(self):
+        for flag, enabled in (("", False), ("false", False), ('"true"', False), ("true", True)):
+            with self.subTest(flag=flag):
+                fields = f"open_links_in_new_tab: {flag}\n" if flag else ""
+                _, meta = self.note_metadata("2022-01-03-example", fields)
+                self.assertEqual(meta.get("open_links_in_new_tab"), True if enabled else None)
+
     def test_frontmatter_date_override_keeps_slug_and_original_url(self):
         directory = "2026-11-12-retention-break-even"
         slug, meta = self.note_metadata(

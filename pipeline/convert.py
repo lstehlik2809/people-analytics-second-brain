@@ -724,6 +724,8 @@ def build_note(post_dir: Path) -> tuple[str, str] | None:
         "tags": tags,
         "original": original_url,
     }
+    if meta.get("open_links_in_new_tab") is True:
+        fm["open_links_in_new_tab"] = True
     front = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=10000).strip()
     note = (
         f"---\n{front}\n---\n\n"

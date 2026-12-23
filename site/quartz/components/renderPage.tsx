@@ -1,3 +1,4 @@
+import { visit } from "unist-util-visit"
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
@@ -297,6 +298,20 @@ export function renderTranscludes(
   walk(root)
 }
 
+/** Apply the article's link preference after Quartz has resolved related notes. */
+export function applyArticleLinkTargets(root: Root, enabled: boolean) {
+  if (!enabled) return
+  visit(root, "element", (node) => {
+    const { href, rel } = node.properties
+    if (node.tagName !== "a" || typeof href !== "string" || !href || href.startsWith("#")) return
+    const tokens = Array.isArray(rel) ? rel : String(rel ?? "").split(/\s+/).filter(Boolean)
+    node.properties.target = "_blank"
+    node.properties.rel = [...new Set([...tokens, "noopener"])]
+    // A click can originate on an image inside an anchor, bypassing the SPA's target check.
+    node.properties["data-router-ignore"] = "true"
+  })
+}
+
 export function renderPage(
   cfg: GlobalConfiguration,
   slug: FullSlug,
@@ -319,6 +334,7 @@ export function renderPage(
   }
 
   // set componentData.tree to the edited html that has transclusions rendered
+  applyArticleLinkTargets(root, componentData.fileData.frontmatter?.open_links_in_new_tab === true)
   componentData.tree = root
 
   const {
