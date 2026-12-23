@@ -9,27 +9,29 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2022-01-03-hofstede-theory-of-cultural-dimensions/
 ---
 
-One of the advantages of switch to remote working is that companies can expand the pool of talent from which they choose their employees, without being too constrained by country or even continental boundaries. However, the resulting cultural diversity can bring not only positive effects (e.g. a broader set of perspectives, a more diverse skill base, local market knowledge and insight, better creativity and innovation, etc.) but also some challenges (e.g. risk of prejudice or negative cultural stereotypes, misinterpretation of communication, conflicting work styles, different understanding of professional etiquette, etc.).
+One of the advantages of switching to remote working is that companies can expand the pool of talent from which they choose their employees, without being too constrained by country or even continental boundaries. However, the resulting cultural diversity can bring not only positive effects (e.g. a broader set of perspectives, a more diverse skill base, local market knowledge and insight, better creativity and innovation, etc.) but also some challenges (e.g. risk of prejudice or negative cultural stereotypes, misinterpretation of communication, conflicting work styles, different understanding of professional etiquette, etc.).
 
-Better knowledge and awareness of the cultural specificities of the societies from which people come is one [way of dealing with these challenges](https://en.wikipedia.org/wiki/Approaches_to_prejudice_reduction). In this respect, **[Hofstede's theory of cultural dimensions](https://en.wikipedia.org/wiki/Hofstede%27s_cultural_dimensions_theory)** may be useful to us. Just as [Big-5 theory](https://en.wikipedia.org/wiki/Big_Five_personality_traits) facilitates our understanding of other people's personalities, Hofstede's theory facilitates our understanding of their cultural background by describing their social values and releated behaviors through the following six cultural dimensions:
+Better knowledge and awareness of the cultural specificities of the societies from which people come is one [way of dealing with these challenges](https://en.wikipedia.org/wiki/Approaches_to_prejudice_reduction). In this respect, **[Hofstede's theory of cultural dimensions](https://en.wikipedia.org/wiki/Hofstede%27s_cultural_dimensions_theory)** may be useful to us. While [Big-5 theory](https://en.wikipedia.org/wiki/Big_Five_personality_traits) describes individual differences in personality, Hofstede’s model compares societies across six dimensions.
 
 [![Description of cultural dimensions](./hofstede-theory-of-cultural-dimensions/CulturalDimensionsDescription.png)](https://corporatefinanceinstitute.com/resources/knowledge/other/hofstedes-cultural-dimensions-theory/)
 *Image source:* https://corporatefinanceinstitute.com/resources/knowledge/other/hofstedes-cultural-dimensions-theory/
 
-You can easily check how countries are doing on these six dimensions on [the Hofstede Insights website](https://www.hofstede-insights.com/product/compare-countries/). To make it easier to compare cultural differences/similarities between countries, I built a simple app that projects the cultural profiles of countries into 2D space using dimensionality reduction technique called [UMAP (Uniform manifold approximation and projection)](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction). By selecting a specific cultural dimension, you can see how it is distributed across countries and continents. In addition, you can select some specific countries in the comparator and compare them across all six cultural dimensions.
+I built a small app to explore the six scores for 65 countries and regions. I rewrote the original Shiny app to run entirely in your browser. The map uses [UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction) to put similar profiles near each other. Choose a dimension to change the size of the dots. Their positions stay fixed because the map uses all six scores.
 
-Check it out here ➡️ https://peopleanalyticsblog.shinyapps.io/Hofstede_Cultural_Dimensions/
+How much can a single score tell us? In this dataset, the Czech Republic and Slovakia score almost identically on indulgence (29 and 28), yet their power distance scores are 57 and 104. Try comparing up to 14 profiles, or download the scores from the table. These indices can exceed 100. A group score tells us little about any one colleague.
 
-[![Dashbooard capture 1](./hofstede-theory-of-cultural-dimensions/Capture1.png)](https://peopleanalyticsblog.shinyapps.io/Hofstede_Cultural_Dimensions/)
+Check it out here ➡️ https://lstehlik2809.github.io/hofstede-cultural-dimensions/
 
-[![Dashbooard capture 2](./hofstede-theory-of-cultural-dimensions/Capture2.png)](https://peopleanalyticsblog.shinyapps.io/Hofstede_Cultural_Dimensions/)
+[![UMAP of 65 profiles with dot size showing power distance and the Czech Republic selected](./hofstede-theory-of-cultural-dimensions/Capture1.png)](https://lstehlik2809.github.io/hofstede-cultural-dimensions/)
+
+[![Six index scores for the United States, the Czech Republic, Sweden and Slovakia](./hofstede-theory-of-cultural-dimensions/Capture2.png)](https://lstehlik2809.github.io/hofstede-cultural-dimensions/)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
 - [[cultural-traveler|A nerdy way to choose your next holiday destination]]
-- [[culture-500|How does your company stack up in the Big Nine Cultural Values?]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
+- [[culture-500|How does your company stack up in the Big Nine Cultural Values?]]
 - [[team-maps|Experiencing and seeing team similarities and differences]]
 <!-- RELATED:END -->
 

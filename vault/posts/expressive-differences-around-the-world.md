@@ -27,8 +27,8 @@ Sure, there’s still a lot of variation within each country, and individual dif
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 - [[cultural-traveler|A nerdy way to choose your next holiday destination]]
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
-- [[hofstede-theory-of-cultural-dimensions|Hofstede's theory of cultural dimensions]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
+- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 <!-- RELATED:END -->
 
 ---

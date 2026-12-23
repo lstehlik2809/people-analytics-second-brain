@@ -43,7 +43,7 @@ Explore [the interactive dashboard](https://lstehlik2809.github.io/deloitte-hc-t
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[hofstede-theory-of-cultural-dimensions|Hofstede's theory of cultural dimensions]]
+- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
 <!-- RELATED:END -->
 
 ---
