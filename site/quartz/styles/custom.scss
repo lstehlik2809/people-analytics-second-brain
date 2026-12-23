@@ -2,6 +2,8 @@
 
 body[data-slug='posts/hr-analytika-a-odchodovost-zamstnanc'],
 body[data-slug='posts/resources-on-retention-and-downsizing'],
+body[data-slug='posts/evidence-based-hrm-knowledge-test'],
+body[data-slug='posts/evidence-based-hrm-knowledge-test-results'],
 body[data-slug='posts/paygap'],
 body[data-slug='posts/linkedin-connections-analysis'] {
   @media (max-width: 800px) {
@@ -21,4 +23,14 @@ body[data-slug='posts/hr-analytika-a-odchodovost-zamstnanc'] article figure:has(
   a[data-router-ignore], img { display: block; width: 100%; margin: 0; padding: 0; }
   img { height: auto; }
   .external-icon { display: none; }
+}
+
+body[data-slug='posts/evidence-based-hrm-knowledge-test'],
+body[data-slug='posts/evidence-based-hrm-knowledge-test-results'] {
+  article img { display: block; width: 100%; max-width: 100%; height: auto; }
+  article a[data-router-ignore]:has(img) {
+    display: block;
+    padding: 0;
+    .external-icon { display: none; }
+  }
 }
