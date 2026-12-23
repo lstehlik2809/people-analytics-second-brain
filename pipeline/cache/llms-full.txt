@@ -15351,7 +15351,7 @@ Date: 2023-06-27
 Tags: web-apps, future-of-work, generative-ai, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-27-deloitte-hc-trends-themes/
 
-Aside from satisfying a simple curiosity, it was also a good opportunity to try out a nerdy combination of various cool DS tools: openAI’s embeddings for determining trends similarity, UMAP for dimensionality reduction, DBSCAN for cluster analysis, openAI’s chat completion for cluster summarization and naming, Plotly for interactive dataviz, Shiny for dashboarding, and Python and R for orchestrating it all.
+Aside from satisfying a simple curiosity, it was also a good opportunity to try out a nerdy combination of various cool DS tools: openAI’s embeddings for determining trends similarity, UMAP for dimensionality reduction, DBSCAN for cluster analysis, openAI’s chat completion for cluster summarization and naming, Plotly and Shiny for the original dashboard, and Python and R for orchestrating it all.
 
 The result? The analysis revealed 13 distinct themes among the 118 specific trends:
 
@@ -15369,13 +15369,13 @@ The result? The analysis revealed 13 distinct themes among the 118 specific tren
 12. Diversity in Business Strategy (3)
 13. Workplace Flexibility Strategies (3)
 
-![](./deloitte-hc-trends-themes/plot.png)
+![Annual counts for all 13 themes. Global Talent Management Strategies peaked at six trends in 2013. There are no data for 2022.](./deloitte-hc-trends-themes/plot.png)
 
 It's no wonder I've had dejavu feelings about some trends over the years, but that's why they are called trends, because they persist over time, right? 😉
 
-If you would like to check the analysis output interactively and in greater detail, you can use [this simple dashboard](https://lsanalytics.shinyapps.io/trendsApp/).
+Explore [the interactive dashboard](https://lstehlik2809.github.io/deloitte-hc-trends/) to see which trends cluster together. Pick a year on the map, compare all 13 themes over time, or search the full descriptions in the table. The dashboard runs in your browser. The gap in 2022 marks a year with no entries in my dataset.
 
-![](./deloitte-hc-trends-themes/dashboard.png)
+![Map of 118 trends in 13 themes with the description of a workforce analytics trend from 2011.](./deloitte-hc-trends-themes/dashboard.png)
 
 
 ---
