@@ -32,8 +32,8 @@ If you’re thinking about where a graph could fit your own people analytics use
 - [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
 - [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
 - [[doppelganger-for-career-pathing|Using Doppelgänger for career pathing?]]
-- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 <!-- RELATED:END -->
 
 ---
