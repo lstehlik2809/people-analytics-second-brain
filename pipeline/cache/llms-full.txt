@@ -7926,7 +7926,7 @@ Date: 2025-06-02
 Tags: web-apps, psychometrics, bayesian-statistics, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-06-02-cat-and-irt-demo/
 
-Specifically, I decided to reimplement in [Streamlit](https://streamlit.io/) a [Computerized Adaptive Testing (CAT)](https://en.wikipedia.org/wiki/Computerized_adaptive_testing) and [Item Response Theory (IRT)](https://en.wikipedia.org/wiki/Item_response_theory) demo I originally built years ago in good old Excel.
+Specifically, I decided to reimplement in [Streamlit](https://streamlit.io/)<sup><a href="#streamlit-note" aria-label="Read the note about the current version" data-router-ignore="true">*</a></sup> a [Computerized Adaptive Testing (CAT)](https://en.wikipedia.org/wiki/Computerized_adaptive_testing) and [Item Response Theory (IRT)](https://en.wikipedia.org/wiki/Item_response_theory) demo I originally built years ago in good old Excel.
 
 The app illustrates the estimation of a psychological trait of [learning agility](https://psycnet.apa.org/buy/2022-19273-004) and showcases several key ideas behind CAT and IRT-based testing:
 
@@ -7942,6 +7942,8 @@ Try a little experiment. Choose the flat prior and click “Agree” on the firs
 Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testing-Demo/" target="_blank" rel="noopener" data-router-ignore="true">link to the app</a>. If you’re interested, you can copy the full code from [GitHub](https://github.com/lstehlik2809/Computerized-Adaptive-Testing-Demo.git) and customize the app to better suit your needs.
 
 ⚠️ Caveat: The app isn't intended as a valid and reliable measure of learning agility - it's purely for illustration purposes!
+
+<small id="streamlit-note" style="scroll-margin-top: 6rem;">* As part of my effort to give the web apps on this blog a more consistent look and feel, I’ve since rewritten this demo in JavaScript. I now host it on GitHub Pages.</small>
 
 
 ---
