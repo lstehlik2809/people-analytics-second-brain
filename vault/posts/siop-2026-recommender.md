@@ -84,8 +84,8 @@ htmltools::div(
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
 - [[siop-2025-conference-events|What topics might you encounter at the SIOP 2025 conference?]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---

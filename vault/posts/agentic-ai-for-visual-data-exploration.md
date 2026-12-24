@@ -48,9 +48,9 @@ P.S. You can still find the code for the original Streamlit version [here](https
 ## Related notes
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---

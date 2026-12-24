@@ -34,7 +34,7 @@ GPT-6.1 Terra answers your question using my notes on individual sections of the
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]

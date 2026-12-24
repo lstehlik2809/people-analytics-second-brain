@@ -51,8 +51,8 @@ GitHub repo
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]

@@ -40,9 +40,9 @@ Methodological note on the knowledge graph: The relationships were not inferred 
 ## Related notes
 - [[causal-inference-with-bayesian-networks|Causal Inference with Bayesian Networks]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---

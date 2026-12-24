@@ -93,7 +93,7 @@ for topic in topic_labels:
 - [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
-- [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 <!-- RELATED:END -->
 
 ---

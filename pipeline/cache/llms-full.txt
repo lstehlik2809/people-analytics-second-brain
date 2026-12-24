@@ -2669,7 +2669,7 @@ render_comparison_gif()
 
 ---
 
-# Turning 152 Directionally Correct podcast episodes into an interactive topic explorer
+# Turning 165 Directionally Correct podcast episodes into an interactive topic explorer
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/directionally-correct-podcast-topic-explorer
 Date: 2026-08-18
 Tags: web-apps, knowledge-management, topic-analysis, network-analysis, data-visualization, generative-ai, embeddings, people-analytics-practice
@@ -2681,7 +2681,7 @@ This time, I wanted to try something a bit different: a visual knowledge interfa
 
 So I needed a good knowledge source to test it on. Being a big fan of the [Directionally Correct podcast](https://www.youtube.com/@directionallycorrect), I quickly converged on its archive as a perfect test case. The episodes contain a huge amount of interesting and useful material for people analytics practitioners, but a lot of that knowledge is buried inside individual episodes and can be hard to rediscover later.
 
-The result is a webpage where you can explore 152 episodes published between April 9, 2023, and August 17, 2026. A user can…️
+The result is a webpage where you can explore 165 episodes published between April 9, 2023, and November 23, 2026. A user can…️
 
 * Explore a network of topics based on how often they appear together in the same episodes. ️
 * Select a topic to read an AI synthesis of the extracted topic-related ideas - including shared ground, divergence, tensions, and distinctive perspectives - and see its strongest connections and relevant episodes. From there, you can open an episode, read its main ideas, or follow the link to the original source.️
@@ -2689,7 +2689,7 @@ The result is a webpage where you can explore 152 episodes published between Apr
 * Browse charts to see which topics occurred most often, which were relatively niche, and how the share of episodes containing each topic changed over time.️
 * Search and filter the complete episode catalog by guest, topic, title, or summary content. Open any episode to explore its topics and main ideas, along with five semantically related episodes that can take you further through the archive.
 
-Here is a [link to the webpage](https://lstehlik2809.github.io/directionally-correct-topic-map/).
+Here is a [link to the webpage](https://lstehlik2809.github.io/directionally-correct-topic-map/) *(see the update below)*.
 
 <object
   data="./directionally-correct-podcast-topic-explorer/directionally_correct_topic_map_carousel_pdf.pdf"
@@ -2712,6 +2712,12 @@ Have a look and let me know whether it helps you get more out of the podcast - w
 P.S. To be clear: any mistakes, omissions, or rough edges in the topic assignments, summaries, methodology, recommendations, or visualizations are mine alone 🙋
 
 P.P.S. The [repo](https://github.com/lstehlik2809/directionally-correct-topic-map) for this explorer is public, with an asterisk: it contains the deployed app and browser-ready data, but not the raw transcripts or local processing code. The stack used was fairly lean: Apify for YouTube transcripts, the OpenAI API for structured idea extraction, controlled topic tagging, embeddings, and evidence-linked syntheses, and Codex for building the pipeline and interface. The explorer itself is React/TypeScript with a force-graph library, hosted on GitHub Pages. For more details, check a proper pipeline write-up in the README.
+
+---
+
+## Update (December 2026)
+
+I’ve added 13 more episodes to the [explorer](https://lstehlik2809.github.io/directionally-correct-topic-map/), which now covers 165 episodes and 308 topics.
 
 
 ---
