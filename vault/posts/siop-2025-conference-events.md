@@ -28,8 +28,8 @@ To everyone attending, enjoy the conference—and please share some summaries on
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
 - [[siop-2026-recommender|SIOP 2026 Recommender]]
 - [[siop-2026-causal-inference-workshop|No Experiment, No Problem? Causal Inference in Applied Quasi-Experimental Settings (Session ID 830)]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 <!-- RELATED:END -->
 
 ---
