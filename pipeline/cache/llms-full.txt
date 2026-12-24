@@ -15164,9 +15164,11 @@ Last but not least, a big "thank you" goes to AIHR and all the contributing auth
 
 ## Update (December 2026)
 
-I’ve updated the app and called it <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Explorer</a>. Type in a question and click on <strong>Ask AI</strong> to search for relevant passages across the collection.
+I went through all 259 links in the original app, updated the ones that had changed and removed the ones that no longer worked. I then added more recent posts from <a href="https://www.aihr.com/hr-analytics-blog/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">AIHR’s HR Analytics blog</a>, bringing the collection up to date as of December 23, 2026.
 
-If you’re just browsing, try the <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/#map" target="_blank" rel="noopener noreferrer" data-router-ignore="true">topic map</a>. Click on a dot to see which other articles cover similar ground. You can pick up to four articles from the map, your search results or both. Click on <strong>Select</strong> next to each one and then on <strong>Ask about selection</strong> to see, for instance, how different authors tackled the same problem.
+The updated app, which I’ve called <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Explorer</a>, has a few new features. You can now find related articles on an interactive <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/#map" target="_blank" rel="noopener noreferrer" data-router-ignore="true">topic map</a>, save them for later and ask questions about your own selection.
+
+To search the whole collection, type in a question and click on <strong>Ask AI</strong>. Or use <strong>Select</strong> to pick up to four articles from the map, your search results or both. Click on <strong>Ask about selection</strong> to see, for instance, how different authors tackled the same problem.
 
 GPT-6.1 Terra answers your question using my notes on individual sections of the articles. Click on a numbered reference to see the notes behind that part of the answer and, in most cases, go straight to the relevant section of the original article.
 
