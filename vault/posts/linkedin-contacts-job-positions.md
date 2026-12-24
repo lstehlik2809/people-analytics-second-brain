@@ -151,7 +151,7 @@ P.S. If interested, feel free to check out [one of my earlier apps](https://blog
 - [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[cv-job-match-career-site|Improving a company career site with AI]]
 <!-- RELATED:END -->
 
 ---

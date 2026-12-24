@@ -36,9 +36,9 @@ GPT-6.1 Terra answers your question using my notes on individual sections of the
 ## Related notes
 - [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
+- [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 <!-- RELATED:END -->
 
 ---

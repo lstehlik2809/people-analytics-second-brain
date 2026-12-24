@@ -51,7 +51,7 @@ If you want to play with it, go [here](https://lstehlik2809.github.io/work-and-a
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
-- [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
+- [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]

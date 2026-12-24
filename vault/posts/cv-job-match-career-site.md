@@ -1,6 +1,6 @@
 ---
-title: Improving a company career site with tools from OpenAI
-description: How my own experience of exploring new job opportunities gave me the idea of how the company's career site could be easily improved using OpenAI's tools.
+title: Improving a company career site with AI
+description: How my own job search gave me an idea for improving a company's career site with AI.
 date: '2023-05-04'
 tags:
 - web-apps
@@ -33,10 +33,10 @@ Let me know in the comments what you think about the flow and/or how you would i
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

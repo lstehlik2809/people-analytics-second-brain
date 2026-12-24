@@ -37,9 +37,9 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 ## Related notes
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
+- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 <!-- RELATED:END -->
 
 ---

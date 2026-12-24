@@ -16381,7 +16381,7 @@ Feel free to share your own experiences and encounters with the phenomena of reg
 
 ---
 
-# Improving a company career site with tools from OpenAI
+# Improving a company career site with AI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cv-job-match-career-site
 Date: 2023-05-04
 Tags: web-apps, recruitment, generative-ai, embeddings
