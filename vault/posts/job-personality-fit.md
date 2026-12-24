@@ -37,8 +37,8 @@ If you’d like to try the tool yourself, here’s the [link](https://apps.psych
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
 - [[collaboration-and-personality|Collaboration and personality]]
-- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[dimensional-traits-vs-personality-types|Dimensional Traits vs. Personality Types]]
+- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 <!-- RELATED:END -->
 
 ---

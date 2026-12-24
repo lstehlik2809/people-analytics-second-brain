@@ -32,7 +32,7 @@ S
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[collaboration-and-personality|Collaboration and personality]]
-- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
+- [[dimensional-traits-vs-personality-types|Dimensional Traits vs. Personality Types]]
 <!-- RELATED:END -->
 
 ---

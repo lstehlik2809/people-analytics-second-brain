@@ -334,10 +334,10 @@ Paní v červeném kabátě už mezitím odešla z obchodu.
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
-- [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
+- [[trust-errors-learning-reflection|When to forgive, when to close the book]]
 <!-- RELATED:END -->
 
 ---

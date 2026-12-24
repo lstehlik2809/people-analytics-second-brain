@@ -18,7 +18,7 @@ The dashboard uses a random sample of 10k Big Five profiles from [Johnson’s IP
 
 <div style="text-align:center">
 
-![](./dimensional-traits-vs-personality-types/interactive_dataviz.gif)
+<a href="https://lstehlik2809.github.io/personality-mapping/" target="_blank" rel="noopener" data-router-ignore="true">![Interactive 3D map of 10,000 Big Five profiles next to a chart of the selected cluster. Opens the app.](./dimensional-traits-vs-personality-types/interactive_dataviz.gif)</a>
 
 </div>
 
@@ -26,11 +26,11 @@ If you find it useful for your teaching or training, check out the dataviz [here
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[team-maps|Experiencing and seeing team similarities and differences]]
 - [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
-- [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
+- [[team-maps|Experiencing and seeing team similarities and differences]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[job-personality-fit|Do people’s personalities vary across different jobs?]]
+- [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 <!-- RELATED:END -->
 
 ---

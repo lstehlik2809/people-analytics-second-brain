@@ -12,29 +12,8 @@ original: https://blog-about-people-analytics.netlify.app/posts/2021-01-29-payga
 ---
 
 ```r
-# uploading libraries
 library(tidyverse)
-library(ggthemes)
-library(plotly)
-library(RColorBrewer)
-library(DT)
-library(GGally)
-library(skimr)
-library(ggstatsplot)
-library(ggpubr)
-
-if (!require(remotes)) {
-    install.packages("remotes")
-}
-if (!requireNamespace("raincloudplots", quietly = TRUE)) {
-    remotes::install_github('jorvlan/raincloudplots')
-}
-
-library(raincloudplots)
-library(PupillometryR)
-
 library(brms)
-library(tidybayes)
 
 # Keep Czech text in UTF-8 so Distill can read the embedded JSON metadata.
 Sys.setlocale("LC_CTYPE", "Czech_Czechia.UTF-8")
@@ -321,80 +300,144 @@ Pokud bychom chtěli zohlednit míru naší nejistoty při odhadu velikosti rozd
 
 
 ```r
+library(tidyverse)
+library(patchwork)
+
+# Stejné pořadí kategorií a barvy v celé analýze.
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
+barvy <- c(Female = teal, Male = "#A14B1B")
+pohlavi <- c(Female = "Ženy", Male = "Muži")
+stupne <- c("High School", "College", "Masters", "PhD")
+castka <- function(x, desetinna = 0) {
+  formatC(x, format = "f", digits = desetinna, big.mark = " ", decimal.mark = ",")
+}
+osa_platu <- function() {
+  scale_x_continuous(limits = c(0, 200), breaks = seq(0, 200, 50),
+                     expand = expansion(mult = c(.01, .04)))
+}
+
+# Horní panel popisuje vzorek. Čárka v boxu vyznačuje medián.
+souhrn <- mydata %>%
+  group_by(gender) %>%
+  summarise(pocet = n(), mzda = median(basePay)) %>%
+  mutate(popisek = paste0(pohlavi[gender], " (", pocet, ")"))
+
+vzorek <- ggplot(mydata, aes(basePay / 1000, fct_rev(gender), colour = gender)) +
+  geom_point(position = position_jitter(width = 0, height = .22, seed = 12),
+             size = 1.2, alpha = .3) +
+  geom_boxplot(width = .18, outlier.shape = NA, linewidth = .75) +
+  geom_text(data = souhrn, aes(x = mzda / 1000, label = paste(castka(mzda, 2), "USD")),
+            nudge_y = .39, fontface = "bold", size = 4.2) +
+  scale_colour_manual(values = barvy, guide = "none") +
+  scale_y_discrete(labels = setNames(souhrn$popisek, souhrn$gender),
+                   expand = expansion(add = c(.4, .65))) +
+  osa_platu() +
+  labs(title = "Medián základní mzdy žen je o 8,5 % nižší",
+       subtitle = "Ilustrační data Glassdoor  ·  1 000 zaměstnanců",
+       x = "Roční základní mzda v tisících USD", y = NULL) +
+  style + theme(panel.grid.major.y = element_blank())
+
+# Stejný bayesovský t-test jako v ggbetweenstats. Pořadí je ženy minus muži.
 set.seed(123)
-ggstatsplot::ggbetweenstats(
-  data = mydata,
-  x = gender,
-  y = basePay,
-  type = "bayes",
-  title = "Rozdíl v základní mzdě mezi muži a ženami",
-  palette = "RColorBrewer::Dark2"
-) +
-  ggplot2::scale_y_continuous(
-    labels = scales::number_format(
-      accuracy = 1,
-      scale = 1/1000,
-      suffix = "k",
-      prefix = "$",
-      big.mark = ","),
-    limits = c(0,200000)
-    ) +
-  ggplot2::labs(x = "")
+test <- statsExpressions::two_sample_test(mydata, gender, basePay, type = "bayes")
+rozdil <- ggplot(test, aes(estimate, 0)) +
+  geom_vline(xintercept = 0, colour = slate, linetype = "dashed") +
+  geom_segment(aes(x = conf.low, xend = conf.high, yend = 0),
+               colour = teal, linewidth = 1.8) +
+  geom_point(size = 4, colour = teal) +
+  geom_text(aes(label = paste(castka(estimate), "USD")), nudge_y = .35,
+            fontface = "bold", colour = teal, size = 4.5) +
+  geom_text(aes(x = conf.low, label = castka(conf.low)), nudge_y = -.35, size = 4) +
+  geom_text(aes(x = conf.high, label = castka(conf.high)), nudge_y = -.35, size = 4) +
+  scale_x_continuous(limits = c(-14000, 1000), breaks = seq(-12000, 0, 4000),
+                     labels = scales::label_number(big.mark = " ")) +
+  scale_y_continuous(limits = c(-.6, .6), breaks = NULL) +
+  labs(title = "Rozdíl průměrných mezd před zohledněním dalších faktorů",
+       subtitle = "Posteriorní medián a 95% interval kredibility",
+       x = "Ženy minus muži v USD za rok", y = NULL,
+       caption = paste0("Bayesovský t-test pro dva nezávislé výběry  ·  ln(BF₀₁) = ",
+                        castka(-test$log_e_bf10, 2))) +
+  style + theme(plot.title = element_text(size = 15))
+
+vzorek / rozdil + plot_layout(heights = c(2.2, 1))
 
 ```
 
-![](./paygap/unnamed-chunk-9-1.png)
+![Medián mzdy žen je o 8,5 % nižší. Odhad rozdílu průměrných ročních mezd žen a mužů je přibližně minus 8 400 USD. Celý 95% interval leží pod nulou.](./paygap/unnamed-chunk-9-1.png)
 
 **Samotný fakt rozdílné výše základní mzdy u mužů a žen ale ještě nemusí automaticky znamenat, že by se za ním skrývala diskriminace žen**. Pozorovaný rozdíl může být totiž např. způsobený tím, že ženy zaměstnané v námi sledované firmě mají typicky nižší vzdělání než ve stejné firmě zaměstnaní muži. A vzhledem k tomu, že výše vzdělání (z hlediska "meritokratické spravedlnosti" zcela neproblematicky) pozitivně koreluje s výší platu, projeví se tato souvislost v nižší typické mzdě žen (ponechme nyní stranou otázku, v jaké míře mají ženy obecně přístup k vyššímu vzdělání ve společnosti, kde daná firma působí). Tuto hypotézu se zdají podporovat i dva níže uvedené grafy, které vizualizují vztah mezi úrovní vzdělání zaměstnance a výší jeho základní mzdy, resp. souvislost mezi pohlavím zaměstnance a úrovní jeho vzdělání.
 
 
 ```r
-mydata %>%
-  ggplot2::ggplot(aes(x = edu, y = basePay)) +
-  PupillometryR::geom_flat_violin(position = position_nudge(x = .2, y = 0), alpha = .8, fill = "#a9b2d1") +
-  ggplot2::geom_point(aes(y = basePay), position = position_jitter(width = .15), size = .5, alpha = 0.8, color = "#a9b2d1") +
-  ggplot2::geom_boxplot(width = .1, guides = FALSE, outlier.shape = NA, alpha = 0.5, fill = "#a9b2d1") +
-  ggplot2::expand_limits(x = 5.25) +
-  ggplot2::guides(fill = FALSE) +
-  ggplot2::guides(color = FALSE) +
-  ggplot2::scale_y_continuous(
-    labels = scales::number_format(
-      accuracy = 1,
-      scale = 1/1000,
-      suffix = "k",
-      prefix = "$",
-      ),
-    limits = c(0,200000)
-    ) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(panel.border = element_blank()) +
-  ggplot2::labs(title = "Vztah mezi úrovní vzdělání a výší základní mzdy",
-       x = "")
+# Stejná osa a pořadí vzdělání jako v navazujícím srovnání.
+vzdelani <- mydata %>%
+  mutate(edu = factor(edu, levels = rev(stupne)))
+mediany <- vzdelani %>% group_by(edu) %>%
+  summarise(mzda = median(basePay), pocet = n())
+
+ggplot(vzdelani, aes(basePay / 1000, edu)) +
+  geom_point(position = position_jitter(width = 0, height = .21, seed = 12),
+             size = 1.5, colour = slate, alpha = .4) +
+  geom_boxplot(width = .18, colour = teal, outlier.shape = NA, linewidth = .75) +
+  geom_text(data = mediany, aes(x = mzda / 1000, label = paste(castka(mzda), "USD")),
+            nudge_y = .36, colour = teal, fontface = "bold", size = 4.1) +
+  osa_platu() +
+  scale_y_discrete(expand = expansion(add = c(.4, .6))) +
+  labs(title = "S úrovní vzdělání roste i medián mzdy",
+       subtitle = "Základní mzdy všech 1 000 zaměstnanců bez ohledu na pohlaví",
+       x = "Roční základní mzda v tisících USD", y = NULL,
+       caption = "Každý bod představuje zaměstnance. Box zahrnuje prostředních 50 % mezd.") +
+  style + theme(panel.grid.major.y = element_blank())
 
 ```
 
-![](./paygap/unnamed-chunk-10-1.png)
+![Medián roční základní mzdy roste od 88 195 USD ve skupině High School po 99 017 USD ve skupině PhD.](./paygap/unnamed-chunk-10-1.png)
 
 
 ```r
-mydata %>%
-  ggplot2::ggplot(aes(x = edu, fill = gender)) +
-  ggplot2::geom_bar(position = "fill") +
-  ggplot2::scale_fill_hue() +
-  ggplot2::theme_minimal() +
-  ggplot2::labs(title = "Míra zastoupení můžů a žen v jednotlivých kategoriích úrovně vzdělání",
-                x = "",
-                y = "",
-                fill = "") +
-  ggplot2::scale_fill_brewer(palette="Dark2") +
-  ggplot2:: scale_color_brewer(palette="Dark2") +
-  ggplot2::scale_y_continuous(labels = scales::percent_format()) +
-  ggplot2::theme(legend.position = "top")
+# Jmenovatelem je vždy počet zaměstnanců s danou úrovní vzdělání.
+slozeni <- vzdelani %>%
+  count(edu, gender) %>%
+  group_by(edu) %>%
+  mutate(podil = n / sum(n),
+         popisek = paste0(castka(100 * podil, 1), " %  (", n, ")")) %>%
+  ungroup()
 
+ggplot(slozeni, aes(podil, edu, fill = gender)) +
+  geom_col(width = .64, position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = popisek), colour = "white", fontface = "bold",
+            position = position_stack(vjust = .5, reverse = TRUE), size = 4.1) +
+  scale_fill_manual(values = barvy, labels = pohlavi) +
+  scale_x_continuous(breaks = seq(0, 1, .25), labels = scales::label_percent(suffix = " %"),
+                     expand = c(0, 0)) +
+  labs(title = "Ve skupinách Masters a PhD převažují muži",
+       subtitle = "Podíl žen a mužů v každé skupině podle vzdělání",
+       x = NULL, y = NULL, fill = NULL,
+       caption = "Ženy jsou vždy vlevo. V závorce je počet zaměstnanců.") +
+  style + theme(panel.grid.major.y = element_blank(), legend.position = "top",
+                legend.justification = "left", plot.margin = margin(8, 24, 8, 8))
 
 ```
 
-![](./paygap/unnamed-chunk-11-1.png)
+![Ženy tvoří přibližně polovinu obou skupin High School a College, 41,8 % skupiny Masters a 44,5 % skupiny PhD.](./paygap/unnamed-chunk-11-1.png)
 
 Podobných kombinovaných souvislostí může v našich datech (a v realitě, kterou reprezentují) existovat větší množství. Pokud by čtenář chtěl vztahy mezi různými kombinacemi proměnných prozkoumat sám a detailněji, může za tímto účelem využít <a href="https://lstehlik2809.github.io/gender-pay-gap-analysis/" target="_blank" rel="noopener" data-router-ignore="true">tuto interaktivní aplikaci</a>, kde jsou nahraná naše data a kde lze snadno různým způsobem vizualizovat zadané kombinace proměnných. Viz níže uvedená ukázka využití této aplikace při vizualizaci vztahu mezi výší platu, pohlavím a pracovní pozicí, včetně počtu zaměstnanců v jednotlivých kombinovaných kategoriích. Z tohoto konkrétního grafu je dobře patrné, že ženy jsou ve srovnání s muži disproporčně méně zastoupeny na dvou nadprůměrně odměňovaných pozicích *Manager* a *Software Engineer* a naopak disproporčně více jsou zastoupeny na podprůměrně platově ohodnocené pozici *Marketing Associate*.
 
@@ -407,30 +450,28 @@ Příkladem vizualizace tohoto druhu vztahu mezi proměnnými je níže uvedený
 
 
 ```r
-mydata %>%
-  ggplot2::ggplot(aes(x = age, y = basePay, fill = gender, colour = gender, group = gender)) +
-  ggplot2::geom_point(size = 1L, position = "jitter", alpha = 0.5) +
-  ggplot2::geom_smooth(span = 1L, method = "lm") +
-  ggplot2::scale_fill_brewer(palette = "Dark2") +
-  ggplot2::scale_color_brewer(palette = "Dark2") +
-  ggplot2::theme_minimal() +
-  ggplot2::labs(title = "Vztah mezi věkem zaměstnanců a výší jejich základní mzdy",
-                fill = "",
-                color = "") +
-  ggplot2::scale_y_continuous(
-    labels = scales::number_format(
-      accuracy = 1,
-      scale = 1/1000,
-      suffix = "k",
-      prefix = "$",
-      big.mark = ","),
-    limits = c(0,200000)
-    ) +
-  ggplot2::theme(legend.position = "top")
+ggplot(mydata, aes(age, basePay / 1000, colour = gender)) +
+  geom_point(aes(shape = gender), alpha = .36, size = 1.7) +
+  geom_smooth(aes(fill = gender, linetype = gender), method = "lm",
+              formula = y ~ x, linewidth = 1.2, alpha = .18, level = .95) +
+  scale_colour_manual(values = barvy, labels = pohlavi) +
+  scale_fill_manual(values = barvy, labels = pohlavi) +
+  scale_linetype_manual(values = c(Female = "solid", Male = "longdash"),
+                        labels = pohlavi) +
+  scale_shape_manual(values = c(Female = 16, Male = 17), labels = pohlavi) +
+  scale_x_continuous(breaks = c(18, 25, 35, 45, 55, 65)) +
+  scale_y_continuous(limits = c(0, 200), breaks = seq(0, 200, 50)) +
+  labs(title = "U žen i mužů mzda s věkem roste podobně",
+       subtitle = "Roční základní mzda v tisících USD  ·  1 000 zaměstnanců",
+       x = "Věk v letech", y = NULL,
+       colour = NULL, fill = NULL, linetype = NULL, shape = NULL,
+       caption = "Pásy kolem regresních přímek ukazují 95% intervaly spolehlivosti průměru.") +
+  style + theme(legend.position = "top", legend.justification = "left",
+                legend.key.width = grid::unit(32, "pt"))
 
 ```
 
-![](./paygap/unnamed-chunk-12-1.png)
+![U obou skupin roste roční základní mzda s věkem přibližně stejným tempem. Regresní přímka pro muže leží výš než pro ženy.](./paygap/unnamed-chunk-12-1.png)
 
 
 ## Statistický model platové nerovnosti
@@ -515,22 +556,25 @@ Po této kontrole (a také po ověření dalších [technických náležitostí]
 
 
 ```r
-# investigating the model's fit
+# Porovnání pozorovaného rozdělení s replikacemi z téhož modelu.
+set.seed(123)
+sim <- brms::posterior_predict(model, ndraws = 100)
+replikace <- tibble(mzda = as.vector(sim) / 1000,
+                    vzorek = rep(seq_len(nrow(sim)), ncol(sim)))
 
-# specifying the number of samples
-nsamples = 100
-
-brms::pp_check(
-  model, 
-  nsamples = nsamples
-  ) + 
-  ggplot2::labs(
-    title = stringr::str_glue("Posteriorní prediktivní kontrola modelu za použití vzorku o velikoti n = {nsamples}")
-    )
+ggplot(replikace, aes(mzda)) +
+  geom_density(aes(group = vzorek), colour = "#689BA1", alpha = .24, linewidth = .5) +
+  geom_density(data = mydata, aes(x = basePay / 1000), colour = ink, linewidth = 1.2) +
+  scale_x_continuous(breaks = seq(0, 250, 50)) +
+  labs(title = "Jak dobře model vystihuje rozdělení mezd?",
+       subtitle = "Tmavá čára ukazuje skutečná data, světlé čáry 100 simulovaných vzorků.",
+       x = "Roční základní mzda v tisících USD", y = "Hustota",
+       caption = "Každý simulovaný vzorek má stejně jako původní data 1 000 pozorování.") +
+  style + theme(panel.grid.major.y = element_blank(), axis.text.y = element_blank())
 
 ```
 
-![](./paygap/unnamed-chunk-14-1.png)  
+![Rozdělení mezd v ilustrativních datech a ve 100 simulovaných vzorcích z modelu má podobný tvar i polohu.](./paygap/unnamed-chunk-14-1.png)
 
 
 ```r
@@ -565,44 +609,38 @@ summary(model)
 Pokud bychom chtěli přesněji vyjadřit míru, s níž naše data v rámci našeho modelu favorizují hodnoty parametru pohlaví větší než nula (tj. hodnoty, které jsou v souladu s hypotézou o existenci platové diskriminace na základě pohlaví v neprospěch žen), můžeme se podívat na posteriorní distribuci tohoto parametru a jednoduše na něm spočítat, s jakou pravděpodobností nabývá kladných hodnot.
 
 ```r
-# visualizing posterior distribution of the model's b_genderMale parameter 
+# Koeficient interakčního modelu při referenčních hodnotách prediktorů.
+beta <- as.data.frame(model, variable = "b_genderMale")$b_genderMale
+meze <- quantile(beta, c(.025, .975))
+krivka <- density(beta)
+hustota <- tibble(x = krivka$x, y = krivka$y / max(krivka$y))
 
-paramViz <- model %>%
-  tidybayes::gather_draws(
-    b_genderMale
-    ) %>%
-  dplyr::rename(value = .value)
-
-dens <- density(paramViz$value)
-
-paramViz <- tibble(x = dens$x, y = dens$y)
-
-
-ggplot2::ggplot(
-  paramViz,
-  aes(x,y)
-    ) +
-  ggplot2::geom_area(
-    data = filter(paramViz, x > 0),
-    fill = "lightblue"
-  ) +
-  ggplot2::geom_area(
-    data = filter(paramViz, x <= 0),
-    fill = "grey"
-  ) +
-  ggplot2::geom_line(
-  ) +
-  ggplot2::scale_x_continuous(breaks = seq(-15000, 15000, 5000)) +
-  ggplot2::theme_minimal() +
-  ggplot2::labs(
-    title = "Posteriorní distribuce parametru pohlaví zaměstnance",
-    y = "Density",
-    x = "genderMale"
-    )
+ggplot(hustota, aes(x, y)) +
+  geom_area(fill = "#D2DDE4") +
+  geom_area(data = filter(hustota, x >= 0), fill = "#A2D8C8") +
+  geom_line(colour = teal, linewidth = .9) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = ink) +
+  annotate("segment", x = meze[1], xend = meze[2], y = -.13, yend = -.13,
+           linewidth = 1.7, colour = teal) +
+  annotate("point", x = mean(beta), y = -.13, colour = teal, size = 4) +
+  annotate("text", x = meze, y = -.24, label = castka(meze), colour = ink, size = 4) +
+  annotate("text", x = mean(beta), y = 1.10, fontface = "bold", colour = teal,
+           label = paste(castka(mean(beta)), "USD"), size = 4.5) +
+  scale_x_continuous(breaks = seq(-10000, 15000, 5000),
+                     labels = scales::label_number(big.mark = " ")) +
+  scale_y_continuous(breaks = NULL, limits = c(-.31, 1.17)) +
+  labs(title = "Interval pro koeficient genderMale zahrnuje nulu",
+       subtitle = paste0("Podíl kladných hodnot v posteriorním rozdělení je ",
+                         castka(100 * mean(beta > 0), 1), " %."),
+       x = "Muži minus ženy v USD za rok", y = NULL,
+       caption = paste("Bod ukazuje průměr a úsečka 95% interval kredibility.",
+                       "Koeficient platí pro referenční kategorie a věk 0 let, tedy mimo vzorek.",
+                       "Rozdíly v pozorovaném věku ukazují grafy níže.", sep = "\n")) +
+  style
 
 ```
 
-![](./paygap/unnamed-chunk-16-1.png)
+![Koeficient genderMale má průměr 2 675 USD a 95% interval kredibility od minus 3 531 do 9 005 USD. Kladných je 79,6 % hodnot. Koeficient platí při věku nula let.](./paygap/unnamed-chunk-16-1.png)
 
 
 ```r
@@ -627,30 +665,94 @@ Po provedení tohoto výpočtu nám vychází hodnota `r gender_usd(prop * 100, 
 Vedle parametru pohlaví může být pro nás potenciálně užitečné podívat se také na vztah základní mzdy a ostatních prediktorů použitých v našem modelu. Za tímto účelem můžeme použít vizualizaci marginálních efektů jednotlivých prediktorů, které vyjadřují vztah mezi prediktorem a kritériem při zohlednění vlivu ostatních prediktorů. Takto např. můžeme na jednom z grafů vidět, že vztah mezi úrovní vzdělání a výší základního platu se má tendenci u mužů a žen lišit. Na jiném grafu si můžeme zase všimnout toho, že rozdíl mezi základní mzdou mužů a žen má tendenci narůstat s tím, jak klesá seniorita zaměstnanců. Tyto a další podobné vhledy nám mohou pomoct přiblížit se k důvodům za pozorovanými nerovnostmi v platech mužů a žen.          
 
 ```r
-# plotting marginal effects of predictors used 
-# Note: Conditional vs. Marginal Relationships: The regression coefficients in generalized linear mixed models represent conditional effects in the sense that they express comparisons holding the cluster-specific random effects (and covariates) constant. For this reason, conditional effects are sometimes referred to as cluster-specific effects. In contrast, marginal effects can be obtained by averaging the conditional expectation μij over the random effects distribution. Marginal effects express comparisons of entire sub-population strata defined by covariate values and are sometimes referred to as population-averaged effects.In linear mixed models (identity link), the regression coefficents can be interpreted as either conditional or marginal effects. However, conditional and marginal effects differ for most other link functions.
+# Predikce pro ženy v samostatných grafech a v interakcích se shodují.
+# Zobrazíme je vždy jednou, vedle odhadů pro muže.
+efekty <- brms::conditional_effects(
+  model, effects = c("jobTitle", "gender:edu", "gender:seniority",
+                     "gender:perfEval", "age:gender"),
+  prob = .95, re_formula = NA
+)
 
-marginalEffplots <- plot(
-  brms::marginal_effects(
-    model, 
-    effects = c("jobTitle", "age", "perfEval", "edu", "seniority", "gender:edu", "gender:seniority", "gender:age", "gender:perfEval"),
-    probs = c(0.025, 0.975)),
-  ask = FALSE
-  )
+# Při změně jednoho prediktoru zůstávají ostatní na referenční hodnotě.
+skupiny <- function(klic, promenna, titulek, poradi) {
+  efekty[[klic]] %>%
+    mutate(panel = titulek,
+           popisek = factor(as.character(.data[[promenna]]), levels = poradi))
+}
+
+porovnani <- bind_rows(
+  skupiny("gender:edu", "edu", "Vzdělání", stupne),
+  skupiny("gender:seniority", "seniority", "Seniorita", as.character(1:5)),
+  skupiny("gender:perfEval", "perfEval", "Hodnocení výkonu", as.character(1:5))
+) %>%
+  mutate(panel = fct_inorder(panel),
+         popisek = factor(as.character(popisek), levels = rev(c(stupne, 1:5))))
+
+pozice <- efekty[["jobTitle"]] %>%
+  mutate(pozice = fct_reorder(jobTitle, estimate__))
+vek <- efekty[["age:gender"]]
 
 ```
 
 ```r
-# putting all graphs with marginal effects together  
-ggpubr::ggarrange(
-  plotlist = marginalEffplots, 
-  nrow = 9,
-  ncol = 1
-)
-     
+# Všechny mzdové osy jsou v tisících USD ročně.
+osa <- scale_x_continuous(limits = c(35, 125), breaks = seq(40, 120, 20))
+styl <- style + theme(plot.title = element_text(size = 14),
+                      panel.grid.major.y = element_line(colour = "#EDF1F2"))
+odsun <- position_dodge(width = .46, reverse = TRUE, orientation = "y")
+
+prace <- ggplot(pozice, aes(estimate__ / 1000, pozice)) +
+  geom_linerange(aes(xmin = lower__ / 1000, xmax = upper__ / 1000),
+                 colour = slate, linewidth = 1.2) +
+  geom_point(colour = teal, size = 3.2) +
+  geom_text(aes(label = castka(estimate__ / 1000, 1), x = 124),
+            colour = ink, hjust = 1, size = 4) +
+  osa + labs(title = "Pracovní pozice při referenčních hodnotách (ženy)",
+             x = "Tisíce USD ročně", y = NULL) +
+  styl + theme(panel.grid.major.x = element_blank())
+
+kategorie <- ggplot(porovnani, aes(estimate__ / 1000, popisek, colour = gender)) +
+  geom_linerange(aes(xmin = lower__ / 1000, xmax = upper__ / 1000),
+                 position = odsun, linewidth = 1.2) +
+  geom_point(aes(shape = gender), position = odsun, size = 3.3) +
+  scale_colour_manual(values = barvy, labels = pohlavi) +
+  scale_shape_manual(values = c(Female = 16, Male = 17), labels = pohlavi) +
+  facet_wrap(~panel, ncol = 1, scales = "free_y", space = "free_y", axes = "all_x") +
+  osa + labs(x = "Tisíce USD ročně", y = NULL, colour = NULL, shape = NULL) +
+  styl + theme(legend.position = "top", legend.justification = "left",
+               panel.spacing.y = grid::unit(13, "pt"))
+
+podle_veku <- ggplot(vek, aes(age, estimate__ / 1000, colour = gender)) +
+  geom_ribbon(aes(ymin = lower__ / 1000, ymax = upper__ / 1000, fill = gender),
+              colour = NA, alpha = .19) +
+  geom_line(aes(linetype = gender), linewidth = 1.1) +
+  scale_colour_manual(values = barvy, labels = pohlavi) +
+  scale_fill_manual(values = barvy, labels = pohlavi) +
+  scale_linetype_manual(values = c(Female = "solid", Male = "longdash"),
+                        labels = pohlavi) +
+  scale_y_continuous(breaks = seq(40, 120, 20)) +
+  coord_cartesian(ylim = c(35, 125)) +
+  scale_x_continuous(breaks = c(18, 25, 35, 45, 55, 65)) +
+  labs(title = "Věk", x = "Věk v letech", y = "Tisíce USD ročně",
+       colour = NULL, fill = NULL, linetype = NULL) +
+  styl + theme(legend.position = "top", legend.justification = "left",
+               legend.key.width = grid::unit(32, "pt"))
+
+prace / kategorie / podle_veku +
+  plot_layout(heights = c(10, 19, 7)) +
+  plot_annotation(
+    title = "Jak se mění odhad základní mzdy",
+    subtitle = paste("Mediány odhadů a 95% intervaly kredibility.",
+                     "Ostatní proměnné držíme na hodnotách níže.", sep = "\n"),
+    caption = paste("Výchozí profil je žena ve věku 41,4 roku na pozici Data Scientist,",
+                    "se vzděláním College, senioritou 1 a hodnocením výkonu 1.",
+                    "Odhady nezahrnují odchylky jednotlivých oddělení.", sep = "\n"),
+    theme = style
+  )
+
 ```
 
-![](./paygap/unnamed-chunk-20-1.png)  
+![Modelové odhady roční základní mzdy s 95% intervaly kredibility podle pozice, vzdělání, seniority, hodnocení výkonu a věku. U vzdělání, seniority, výkonu a věku jsou vedle sebe odhady pro ženy a muže.](./paygap/unnamed-chunk-20-1.png)
   
 ## Možné další kroky
 
@@ -702,7 +804,7 @@ Skript k analýze je k dispozici ke stažení v podobě Jupyter Notebooku na mý
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
+- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 <!-- RELATED:END -->
 
 ---
