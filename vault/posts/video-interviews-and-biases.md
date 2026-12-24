@@ -28,10 +28,10 @@ These results suggest that standardizing video backgrounds during virtual interv
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
-- [[analytical-choices-and-variability|How variations in analytic choices affect results?]]
-- [[psw-and-selection-bias-in-employee-surveys|How to analyze employee survey results with less (selection) bias?]]
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
+- [[analytical-choices-and-variability|How variations in analytic choices affect results?]]
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
+- [[self-selection-and-proxy-measures|When self-selected behavior is a blessing, not a headache]]
 <!-- RELATED:END -->
 
 ---

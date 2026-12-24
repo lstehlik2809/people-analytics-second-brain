@@ -32,7 +32,6 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 # setting random seed for reproducibility
 np.random.seed(2025)
@@ -48,7 +47,7 @@ data = pd.DataFrame({
 })
 
 # defining base participation probability (100%)
-data["base_prob"] = 1
+data["base_prob"] = 1.0
 
 # adjusting participation probability based on bias factors
 data.loc[data["gender"] == "Female", "base_prob"] -= 0.2  # lower participation for females
@@ -66,16 +65,41 @@ raw_engagement = 10 * (raw_engagement - np.min(raw_engagement)) / (np.max(raw_en
 ```
 
 ```python
-# plotting distribution of engagement scores
-sns.kdeplot(raw_engagement, label="Raw Engagement", fill=True, color='#a0cbe8', alpha=1)
-plt.xlabel("Engagement Score")
-plt.ylabel("Density")
-plt.title("Engagement Score Distribution")
+# Common formatting for the four figures
+from matplotlib.ticker import PercentFormatter
+
+ink, slate, teal = "#182F3B", "#587187", "#006D59"
+
+def survey_axes(title, subtitle, height, left=0.11):
+    fig, ax = plt.subplots(figsize=(6.9, height), dpi=160)
+    fig.subplots_adjust(left=left, right=.95, top=1-.86/height,
+                        bottom=.64/height)
+    fig.text(.02, 1-.08/height, title, size=15, color=ink,
+             weight="bold", va="top")
+    fig.text(.02, 1-.44/height, subtitle, size=11, color="#395160",
+             va="top")
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, colors=ink, labelsize=11, pad=6)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Engagement score (0–10)", color=ink, fontsize=12, labelpad=8)
+    return fig, ax
+
+# Show shares in half-point bins. Keep the full bounded scale.
+fig, ax = survey_axes("Most initial scores are near the top of the scale",
+                      "10,000 simulated employees  ·  Share in each half-point bin", 3.7)
+ax.hist(raw_engagement, bins=np.arange(0, 10.5, .5),
+        weights=np.ones(len(raw_engagement)) / len(raw_engagement),
+        color=teal, edgecolor="white", linewidth=1)
+_ = ax.set_xlim(0, 10)
+_ = ax.set_xticks(range(11))
+_ = ax.set_yticks([0, .05, .10, .15])
+ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+ax.grid(axis="y", color="#DFE6EA")
 plt.show()
 
 ```
 
-![](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-3-1.png)
+![Simulated initial engagement scores for 10,000 employees on a zero to ten scale. Most scores are towards the high end.](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-3-1.png)
 
 Now, let's introduce a negative correlation between the engagement score and participation probability and verify that employees who didn't participate indeed have lower engagement scores on average.
 
@@ -88,49 +112,40 @@ data["engagement"] = np.clip(data["engagement"], 0, 10)  # keeping engagement sc
 data["participated"] = np.random.rand(n_employees) < data["base_prob"]
 data['participated_num'] = data['participated'].astype(int)
 
-# comparing engagement by participation
-# preparing data for plotting
-data_x = [data[data['participated_num'] == 0]['engagement'],
-          data[data['participated_num'] == 1]['engagement']]
-# creating the raincloud plot
-fig, ax = plt.subplots(figsize=(10, 6))
-# defining colors
-boxplots_colors = ['#f28e2b', '#4e79a7']
-violin_colors = ['#f28e2b', '#4e79a7']
-scatter_colors = ['#f28e2b', '#4e79a7']
-# adding boxplot
-bp = ax.boxplot(data_x, patch_artist=True, vert=False, showfliers=False, 
-                medianprops={'color': 'black', 'linewidth': 1.5})
-for patch, color in zip(bp['boxes'], boxplots_colors):
-    patch.set_facecolor(color)
-    patch.set_alpha(0.4)
-# adding half of the violin plot
-vp = ax.violinplot(data_x, points=500, showmeans=False, showextrema=False, showmedians=False, vert=False)
-for idx, b in enumerate(vp['bodies']):
-    m = np.mean(b.get_paths()[0].vertices[:, 0])
-    b.get_paths()[0].vertices[:, 1] = np.clip(b.get_paths()[0].vertices[:, 1], idx + 1, idx + 2)
-    b.set_color(violin_colors[idx])
-# adding scatter plot
-for idx, features in enumerate(data_x):
-    y = np.full(len(features), idx + .8)
-    idxs = np.arange(len(y))
-    out = y.astype(float)
-    out.flat[idxs] += np.random.uniform(low=-.05, high=.05, size=len(idxs))
-    y = out
-    plt.scatter(features, y, s=.3, c=scatter_colors[idx])
-# adding mean values inside the boxplots
-means = [np.mean(features) for features in data_x]
-for idx, mean in enumerate(means):
-    ax.scatter(mean, idx + 1, color='red', s=50, zorder=3)
-# adding labels and title
-plt.yticks(np.arange(1, 3, 1), ['Not Participated', 'Participated']);
-plt.xlabel('Engagement Score')
-plt.title("Engagement by Participation")
+# Keep individual scores, quartiles and distributions visible.
+fig, ax = survey_axes("Respondents scored higher on average",
+                      "Simulated scores  ·  Diamond = mean, box = middle 50%", 4.2, left=.25)
+rng = np.random.default_rng(2025)
+labels = []
+for y, flag, name, color in [(1, True, "Respondents", teal),
+                             (0, False, "Nonrespondents", slate)]:
+    scores = data.loc[data["participated"] == flag, "engagement"].to_numpy()
+    labels.append(f"{name}\nn = {len(scores):,}")
+    cloud = ax.violinplot(scores, positions=[y+.12], vert=False,
+                          widths=.74, showextrema=False)["bodies"][0]
+    vertices = cloud.get_paths()[0].vertices
+    vertices[:, 1] = np.maximum(vertices[:, 1], y+.12)
+    cloud.set_facecolor(color)
+    cloud.set_alpha(.48)
+    ax.scatter(scores, y + rng.uniform(-.27, -.14, len(scores)),
+               color=color, s=1, alpha=.25, edgecolors="none")
+    ax.boxplot(scores, positions=[y], vert=False, widths=.16,
+               showfliers=False, patch_artist=True,
+               boxprops=dict(facecolor="white", edgecolor=color),
+               medianprops=dict(color=color), whiskerprops=dict(color=color),
+               capprops=dict(color=color))
+    ax.scatter(scores.mean(), y, marker="D", s=42, color=color, zorder=4)
+    ax.text(scores.mean(), y+.55, f"{scores.mean():.2f}", ha="center",
+            color=color, weight="bold", fontsize=12)
+
+_ = ax.set_yticks([1, 0], labels)
+_ = ax.set(ylim=(-.4, 1.77), xlim=(-.05, 10.05), xticks=range(11))
+ax.grid(axis="x", color="#DFE6EA")
 plt.show()
 
 ```
 
-![](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-4-3.png)
+![In this simulation, respondents had higher average engagement than nonrespondents. Each cloud shows the group distribution, box and individual scores.](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-4-3.png)
 
 We can clearly see in the raincloud plots above that non-participants indeed have significantly lower engagement scores than participants. This discrepancy naturally results in a difference between the average engagement score of the full population and that of our observed, biased sample, as illustrated in the chart below.
 
@@ -139,21 +154,36 @@ We can clearly see in the raincloud plots above that non-participants indeed hav
 observed_mean = data.loc[data["participated"], "engagement"].mean()
 true_mean = data["engagement"].mean()
 
-# plotting engagement scores before weighting
-sns.kdeplot(data.loc[data["participated"], "engagement"], label="Biased Sample", fill=False)
-sns.kdeplot(data["engagement"], label="Full Population", fill=False)
-# adding vertical lines for mean values
-plt.axvline(observed_mean, color='#4e79a7', linestyle='dotted', label='Observed Mean')
-plt.axvline(true_mean, color='#f28e2b', linestyle='dotted', label='True Mean')
-plt.legend()
-plt.xlabel("Engagement Score")
-plt.ylabel("Density")
-plt.title("Engagement Score Distribution Before Weighting")
-plt.show()
+# Use the same zoomed scale before and after weighting.
+def compare_means(weighted=None):
+    rows = [("All employees", true_mean, ink, "s"),
+            ("Respondents", observed_mean, slate, "o")]
+    title = "The survey overstates average engagement"
+    if weighted is not None:
+        rows.append(("Weighted survey", weighted, teal, "D"))
+        title = "Weighting brings the estimate closer"
+    fig, ax = survey_axes(title,
+        "Simulated means  ·  Dashed line marks the full population mean",
+        3.25 if weighted is None else 3.95, left=.27)
+    ax.axvline(true_mean, color=ink, ls="--", lw=1.1)
+    for y, (name, value, color, shape) in enumerate(rows):
+        ax.plot([true_mean, value], [y, y], color=color, lw=2)
+        ax.scatter(value, y, marker=shape, color=color, s=74, zorder=3)
+        ax.annotate(f"{value:.2f}", (value, y), xytext=(11, 0),
+                    textcoords="offset points", va="center", color=color,
+                    size=12, weight="bold")
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+    ax.set_ylim(len(rows)-.5, -.5)
+    ax.set_xlim(7.5, 8.5)
+    ax.set_xticks(np.arange(7.5, 8.51, .2))
+    ax.grid(axis="x", color="#DFE6EA")
+    plt.show()
+
+compare_means()
 
 ```
 
-![](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-5-5.png)
+![Respondents averaged 8.23 out of ten, compared with 7.78 for the full simulated population.](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-5-5.png)
 
 To improve our estimation, let's use PSW, which will enable us to approximate a scenario in which all employees participate, while relying solely on data from participating employees.
 
@@ -177,18 +207,8 @@ print(f"True engagement mean (full population): {true_mean:.2f}")
 print(f"Observed engagement mean (biased sample): {observed_mean:.2f}")
 print(f"Weighted engagement mean (after adjustment): {weighted_mean:.2f}")
 
-# plotting engagement scores before/after weighting
-sns.kdeplot(data.loc[data["participated"], "engagement"], label="Biased Sample", fill=False)
-sns.kdeplot(data["engagement"], label="Full Population", fill=False)
-# adding vertical lines for mean values
-plt.axvline(observed_mean, color='#4e79a7', linestyle='dotted', label='Observed Mean')
-plt.axvline(true_mean, color='#f28e2b', linestyle='dotted', label='True Mean')
-plt.axvline(weighted_mean, color='black', linestyle='dotted', label='Adjusted Observed Mean')
-plt.legend()
-plt.xlabel("Engagement Score")
-plt.ylabel("Density")
-plt.title("Engagement Score Distribution Before/After Weighting")
-plt.show()
+# Add the adjusted estimate to the previous comparison.
+compare_means(weighted_mean)
 
 ```
 
@@ -198,15 +218,15 @@ Have you tried similar methods in your employee survey analyses? What's your exp
 
 ## Figures
 
-![](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-6-7.png)
+![Weighting responses reduced the estimated mean from 8.23 to 7.84, closer to the known population mean of 7.78 in this simulation.](./psw-and-selection-bias-in-employee-surveys/unnamed-chunk-6-7.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[importance-vs-satisfaction|Before weighting employee priorities, test what the rating actually means]]
-- [[self-selection-and-proxy-measures|When self-selected behavior is a blessing, not a headache]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
+- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 <!-- RELATED:END -->
 
 ---

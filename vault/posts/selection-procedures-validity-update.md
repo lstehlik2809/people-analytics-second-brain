@@ -18,73 +18,85 @@ Numerous articles have explored the results of this meta-analysis and its presum
 Because I needed one for a training I was conducting on people analytics and EB-HRM, I created one. Given the nature of the change to be shown, I chose a slopegraph that nicely and intuitively illustrates a two-point change.
 
 ```r
-# uploading the necessary libraries
 library(tidyverse)
 library(readxl)
-library(ggrepel)
 
-# uploading data
-data <- readxl::read_xlsx("./data.xlsx")
-#glimpse(data)
+# A slope requires an estimate in both studies.
+paired <- read_excel("data.xlsx") %>%
+  drop_na(Hunter, Sackett) %>%
+  mutate(
+    method = str_replace(SelectionProcedure, "Employment interviews – (.*)",
+                         "\\1 interviews") %>% str_to_sentence(),
+    method = recode(method, "Conscientiousness- overall" = "Conscientiousness",
+                    "Empirically keyed biodata" = "Keyed biodata"),
+    change = Sackett - Hunter,
+    focus = case_when(change == min(change) ~ "drop",
+                      change == max(change) ~ "rise", TRUE ~ "other")
+  ) %>%
+  arrange(focus != "other")
 
-# transforming data
-dataLong <- data %>%
-  tidyr::drop_na() %>%
-  tidyr::pivot_longer(Hunter:Sackett, names_to = "analysis", values_to = "validity") %>%
-  dplyr::mutate(analysis = case_when(
-    analysis == "Hunter" ~ "Schmidt & Hunter (1998)",
-    analysis == "Sackett" ~ "Sackett et al. (2022)",
-    TRUE ~ "unknown"
-    ),
-    analysis = factor(analysis, levels = c("Schmidt & Hunter (1998)", "Sackett et al. (2022)"))
-  )
+# Space the labels only. The line endpoints retain the exact estimates.
+ends <- paired %>%
+  pivot_longer(c(Hunter, Sackett), names_to = "study", values_to = "score") %>%
+  group_by(study) %>%
+  arrange(desc(score), desc(change), .by_group = TRUE) %>%
+  mutate(
+    left = study == "Hunter",
+    x = if_else(left, 0, 1),
+    label_y = if (first(left)) {
+      c(.568, .53, .492, .454, .416, .378, .34, .302, .264, .18, .10)
+    } else {
+      c(.49, .452, .414, .376, .338, .30, .262, .224, .186, .148, .07)
+    },
+    label = if_else(left, sprintf("%s   %.2f", method, score),
+                    sprintf("%.2f   %s", score, method))
+  ) %>% ungroup()
 
-# creating custom color palette based on Tableau colors
-my_palette <- c(
-  "#4E79A7", "#F28E2C", "#E15759", "#76B7B2", "#59A14F",
-  "#EDC949", "#B07AA2", "#FF9DA7", "#9C755F", "#BAB0AB",
-  "#2F8AC4"  # an additional distinct color
-)
-
-# creating the slopegraph
-dataLong %>%
-  ggplot2::ggplot(aes(x = analysis, y = validity, group = SelectionProcedure)) +
-  ggplot2::geom_line(aes(color = SelectionProcedure), linewidth = 1) +
-  ggplot2::geom_point(aes(color = SelectionProcedure), size = 3) +
-  ggrepel::geom_text_repel(data = dataLong %>% filter(analysis == "Schmidt & Hunter (1998)"), aes(label = SelectionProcedure, color = SelectionProcedure), size = 4.5, hjust = 1.2, vjust = 0.5, direction = "y", force = 1) +
-  ggrepel::geom_text_repel(data = dataLong %>% filter(analysis == "Sackett et al. (2022)"), aes(label = SelectionProcedure, color = SelectionProcedure), size = 4.5, hjust = -0.2, vjust = 0.5, direction = "y", force = 1) +
-  ggplot2::scale_color_manual(values = my_palette) +
-  ggplot2::labs(
-    title = "Comparison of employee selection procedures validity estimates",
-    y = "VALIDITY ESTIMATES", 
-    x = "") +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 22, margin=margin(0,0,20,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_blank(),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 13, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "none",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
     plot.title.position = "plot",
-    plot.caption.position =  "plot"
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
+
+ggplot(paired, aes(colour = focus)) +
+  geom_segment(aes(x = 0, xend = 1, y = Hunter, yend = Sackett,
+                   linewidth = focus)) +
+  geom_segment(data = ends, aes(x = x, y = score, yend = label_y,
+               xend = if_else(left, -0.13, 1.13)), linewidth = 0.4) +
+  geom_point(data = ends, aes(x, score), size = 2.7) +
+  geom_text(data = ends, aes(x = if_else(left, -0.16, 1.16),
+            y = label_y, label = label, hjust = as.numeric(left),
+            fontface = if_else(focus == "other", "plain", "bold")), size = 3.9) +
+  annotate("text", x = c(0, 1), y = .625,
+           label = c("Schmidt & Hunter (1998)", "Sackett et al. (2022)"),
+           hjust = c(0.9, 0.1), colour = ink, fontface = "bold", size = 4.5) +
+  scale_colour_manual(values = c(other = "#496173", drop = "#AE4419", rise = teal)) +
+  scale_linewidth_manual(values = c(other = 0.55, drop = 1.4, rise = 1.4)) +
+  coord_cartesian(xlim = c(-1.32, 2.32), ylim = c(.05, .65), expand = FALSE) +
+  labs(title = "Validity estimates fell for 9 of 11 selection methods",
+       subtitle = "Work samples saw the largest drop. Interests saw the largest increase.",
+       caption = "11 of 33 methods appear in both meta-analyses. Tied estimates share a dot.") +
+  style +
+  theme(legend.position = "none", panel.grid.major = element_blank(),
+        axis.text = element_blank(), axis.title.x = element_blank(), axis.title.y = element_blank())
 
 ```
 
-![](./selection-procedures-validity-update/unnamed-chunk-1-1.png)
+![Nine of 11 shared methods had lower validity estimates in 2022 than in 1998. Work sample tests fell from 0.54 to 0.33, while interests rose from 0.10 to 0.24.](./selection-procedures-validity-update/unnamed-chunk-1-1.png)
 
 Maybe the visualization will come in handy for you as well when trying to "rewire" your long-held beliefs and assumptions. It should make clearer in what direction and to what extent to do so 😉
 
@@ -92,9 +104,9 @@ Maybe the visualization will come in handy for you as well when trying to "rewir
 ## Related notes
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
 - [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
-- [[career-hurdles|And what are your career hurdles?]]
 - [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
-- [[visual-inference-statistics|Visual statistical inference]]
+- [[career-hurdles|And what are your career hurdles?]]
+- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 <!-- RELATED:END -->
 
 ---

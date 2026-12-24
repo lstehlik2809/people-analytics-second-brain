@@ -9,7 +9,7 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2025-02-05-career-hurdles/
 ---
 
-I came across an interesting meta-analytic review by [Ng & Feldman (2014)](https://www.sciencedirect.com/science/article/pii/S0001879114000761) that might be useful for setting priors about the hurdles people face when it comes to their perception of subjective career success (SCS). The authors estimated the impact of 54 specific hurdles, grouped into six categories that can potentially lower people's SCS: 
+I came across an interesting meta-analytic review by [Ng & Feldman (2014)](https://www.sciencedirect.com/science/article/pii/S0001879114000761) that might be useful for setting priors about the hurdles people face when it comes to their perception of subjective career success (SCS). The authors estimated the impact of 54 specific hurdles, grouped into six categories that can potentially lower people's SCS:
 
 1. Trait-related
 2. Social-network-related
@@ -21,83 +21,79 @@ I came across an interesting meta-analytic review by [Ng & Feldman (2014)](https
 On average, the strongest negative effects were found in the social and organizational hurdle groups, followed by trait-related and motivational hurdles. Interestingly, background-related and skill-related hurdles weren’t strongly associated with SCS. I’d say that’s good news, considering how non/malleable some of these types of hurdles can be 🤔
 
 ```r
-# uploading libraries
 library(tidyverse)
-library(ggtext)
 library(readxl)
 
-# uploading the dataset with stats extracted from the research paper
-data <- readxl::read_excel('career_hurdles_95CI.xlsx')
+# Keep the six groups in article order. Within groups, sort by upper CI.
+groups <- c("Trait-related hurdles", "Social network hurdles",
+            "Skill-related hurdles", "Organizational and job hurdles",
+            "Motivational hurdles", "Background-related hurdles")
 
-# defining colors for individual groups of career hurdles
-category_colors <- c(
-  "Background-related hurdles" = "#1B39A6", 
-  "Motivational hurdles" = "#289ECC", 
-  "Organizational and job hurdles" = "#B13AA0",
-  "Skill-related hurdles" = "#73A239",
-  "Social network hurdles" = "#895F22",
-  "Trait-related hurdles" = "#D08311"
-  
-) 
+hurdles <- read_excel("career_hurdles_95CI.xlsx") %>%
+  rename(lo = `95% CI Lower`, hi = `95% CI Upper`) %>%
+  mutate(Category = factor(Category, levels = groups)) %>%
+  arrange(Category, hi) %>%
+  mutate(item = fct_rev(fct_inorder(Hurdle)),
+         estimate = sprintf("%.2f", rc))
 
-# enriching the dataset for coloring the value labels
-data <- data %>%
-  dplyr::arrange(Category, desc(`95% CI Upper`)) %>%
-  dplyr::mutate(
-    Hurdle_ordered = factor(Hurdle, levels = unique(Hurdle)),
-    Hurdle_colored = paste0("<span style='color:", category_colors[Category], "'>", Hurdle, "</span>")
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
 
-# dataviz
-data %>% 
-  ggplot2::ggplot(aes(x = Hurdle_ordered, y = rc, color = Category)) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::geom_errorbar(aes(ymin = `95% CI Lower`, ymax = `95% CI Upper`), width = 0.2, position = position_dodge(0.05), linewidth = 1) +
-  ggplot2::geom_hline(yintercept = 0, linetype = "dashed", color = "grey") +
-  ggplot2::scale_color_manual(values = category_colors) +
-  ggplot2::coord_flip() +
-  ggplot2::labs(
-    x = "",
-    y = "SAMPLE-SIZE WEIGHTED CORRECTED CORRELATION",
-    title = "Relationships of career hurdles with subjective career success",
-    caption = "\nThe bars around the point estimates represent the 2.5% lower and 97.5% upper limits of the 95% confidence interval.\nThe hurdles are listed by groups and in ascending order based on the upper bound of the 95% confidence interval for effect size.",
-    color = ""
-  ) +
-  ggplot2::theme(
-    plot.title = ggtext::element_markdown(face = "bold", size = 18, margin = margin(0, 0, 10, 0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin = margin(0, 0, 20, 0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 10, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15), color = '#2C2F46', face = "plain", size = 13),
-    axis.title.y.left = element_text(margin = margin(r = 15), color = '#2C2F46', face = "plain", size = 13),
-    axis.text.y = element_markdown(size = 12, lineheight = 1.2),  # Apply markdown here
-    axis.line = element_line(colour = "#E0E1E6"),
-    legend.position = "top", 
-    legend.box = "horizontal",
-    legend.justification = "right",
-    legend.key = element_blank(),
-    legend.text = element_text(size = 12),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    plot.margin = unit(c(5, 5, 5, 5), "mm"), 
-    plot.title.position = "plot",
-    plot.caption.position = "plot"
-  ) +
-  ggplot2::scale_x_discrete(labels = function(x) data$Hurdle_colored[match(x, data$Hurdle_ordered)])  +
-  ggplot2::guides(color = guide_legend(reverse = TRUE))
+# Repeat the same correlation scale so distant groups remain comparable.
+ggplot(hurdles, aes(rc, item)) +
+  geom_vline(xintercept = 0, colour = slate, linetype = "dashed") +
+  geom_segment(aes(x = lo, xend = hi, yend = item), colour = slate,
+               linewidth = 0.9, lineend = "round") +
+  geom_point(colour = teal, size = 2.7) +
+  geom_text(aes(x = .36, label = estimate), hjust = 1,
+            colour = ink, size = 4.1) +
+  facet_wrap(~ Category, ncol = 1, scales = "free_y",
+             space = "free_y", axes = "all_x") +
+  scale_y_discrete(labels = function(x) str_wrap(str_squish(x), 34),
+                   expand = expansion(add = .6)) +
+  scale_x_continuous(breaks = c(-.9, -.6, -.3, 0), limits = c(-.95, .38),
+                     expand = c(0, 0)) +
+  labs(title = "Career hurdles and perceived career success",
+       subtitle = "Corrected correlations and 95% confidence intervals\nNegative values indicate lower subjective career success.",
+       x = NULL, y = NULL,
+       caption = paste("Ng & Feldman (2014)  ·  Sample-size weighted estimates.",
+                       "Rows are ordered by the upper confidence limit in each group.",
+                       "Some intervals are narrower than the dot at the reported precision.",
+                       sep = "\n")) +
+  style +
+  theme(panel.spacing.y = grid::unit(14, "pt"),
+        panel.grid.major.y = element_line(colour = "#EDF1F2"),
+        strip.background = element_rect(fill = "#E5F1ED", colour = NA),
+        strip.text = element_text(colour = teal, margin = margin(6, 6, 6, 6)),
+        axis.text.y = element_text(hjust = 0, size = 12, lineheight = .94))
 
 ```
 
-![](./career-hurdles/unnamed-chunk-1-1.png)
+![Corrected correlations with subjective career success for 54 hurdles in six groups, with 95% confidence intervals. Unmet expectations had the strongest negative estimate (-0.77). Most background estimates were close to zero.](./career-hurdles/unnamed-chunk-1-1.png)
 P.S. As is evident from the code snippet above, the attached chart isn't straight from the paper. I made it based on the results presented there, so any mistakes in the chart are on me!
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
-- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
+- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[how-personality-risks-co-occur|How personality risks co-occur?]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 <!-- RELATED:END -->

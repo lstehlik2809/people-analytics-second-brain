@@ -95,7 +95,7 @@ Now let's define a formal model of the OAK and fit it to the data using the [brm
 library(brms)
 library(cmdstanr)
 
-# specifying individual parts of the SEM (without modeling the correlation between response variables and using Student's t distribution instead of the Gaussian distribution to make the model more robust) 
+# specifying individual parts of the SEM (without modeling the correlation between response variables and using Student's t distribution instead of the Gaussian distribution to make the model more robust)
 a <- brms::bf(W ~ 1 + RS + RA + (1 + RS + RA | Team), family = student())
 b <- brms::bf(RA ~ 1 + OOBP + OSLG + (1 + OOBP + OSLG | Team), family = student())
 c <- brms::bf(RS ~ 1 + OBP + SLG + (1 + OBP + SLG | Team), family = student())
@@ -103,17 +103,18 @@ d <- brms::bf(Playoffs ~ 1 + W + (1 + W | Team), family = bernoulli())
 
 # fitting the model
 fit <- brms::brm(
-  a + b + c + d + set_rescor(FALSE), 
+  a + b + c + d + set_rescor(FALSE),
   data = myData,
-  iter = 3000,
+  iter = 3500,
   chains = 3,
-  warmup = 500,
+  warmup = 1000,
+  control = list(adapt_delta = 0.97, max_treedepth = 12),
   thin = 1,
   seed = 123,
   cores = 5,
   backend = "cmdstanr",
   refresh = 0,
-  silent = 2 
+  silent = 2
   )
 
 # checking MCMC convergence
@@ -125,153 +126,123 @@ fit <- brms::brm(
 After verifying that the mechanics of the MCMC algorithm work well (not shown here for brevity reasons), we should also verify how well the model fits the data by using the posterior predictive check for each of the observed response variables in our model.
 
 ```r
-# uploading library for arbitrarily complex composition of ggplot plots
 library(patchwork)
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
-# posterior predictive check for all predicted observed variables 
-playoffsPpc <- brms::pp_check(fit, resp = "Playoffs", ndraws = 100) + ggplot2::labs(title = "Playoffs variable")
-wPpc <- brms::pp_check(fit, resp = "W", ndraws = 100) + ggplot2::labs(title = "W variable")
-rsPpc <- brms::pp_check(fit, resp = "RS", ndraws = 100) + ggplot2::labs(title = "RS variable")
-raPpc <- brms::pp_check(fit, resp = "RA", ndraws = 100) + ggplot2::labs(title = "RA variable")
+# Compare each response with 100 replicated datasets of the same size.
+set.seed(123)
+observed <- drop_na(myData)
+replicate_response <- function(response) {
+  brms::posterior_predict(fit, resp = response, ndraws = 100)
+}
 
-ppc <- (playoffsPpc + wPpc) / (rsPpc + raPpc)
+# For a binary outcome compare counts, not smoothed densities.
+playoffs <- tibble(teams = rowSums(replicate_response("Playoffs")))
+playoff_plot <- ggplot(playoffs, aes(teams)) +
+  geom_bar(fill = "#9AB6C6") +
+  scale_x_continuous(breaks = seq(16, 32, 2)) +
+  geom_vline(xintercept = sum(observed$Playoffs), colour = ink, linewidth = 1.1) +
+  labs(title = "Playoff berths  ·  24 observed", x = "Teams qualifying", y = "Replications") +
+  style + theme(plot.title = element_text(size = 13))
 
-print(ppc)
+# For wins and runs show the cumulative share at or below each value.
+check_distribution <- function(response, title) {
+  sims <- replicate_response(response)
+  draws <- tibble(value = as.vector(sims), draw = rep(1:nrow(sims), ncol(sims)))
+  ggplot(draws, aes(value)) +
+    stat_ecdf(aes(group = draw), colour = "#789DB2", alpha = .18, linewidth = .45) +
+    stat_ecdf(data = observed, aes(x = .data[[response]]),
+              colour = ink, linewidth = 1) +
+    scale_x_continuous(breaks = scales::breaks_pretty(3)) +
+    scale_y_continuous(labels = scales::label_percent(), breaks = c(0, .5, 1)) +
+    labs(title = title, x = NULL, y = "Cumulative share") +
+    style + theme(plot.title = element_text(size = 13))
+}
+
+wins <- check_distribution("W", "Wins")
+scored <- check_distribution("RS", "Runs scored")
+allowed <- check_distribution("RA", "Runs allowed")
+
+(playoff_plot + wins) / (scored + allowed) +
+  plot_annotation(
+    title = "How well does the model reproduce the data?",
+    subtitle = "90 complete team-seasons  ·  Dark lines show observed results.\nLight bars and lines show 100 simulations from the fitted model.",
+    theme = style
+  )
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-3-1.png)
+![Observed outcomes compared with simulated seasons from the fitted model for playoff qualification, wins, runs scored and runs allowed.](./hrm-value-chain-and-sem/unnamed-chunk-3-1.png)
 
 As you can see, the model fits the data pretty well. Now we can look at the coefficients in the individual parts of the model. All of them show non-zero values and are in directions that are consistent with our expectations embodied in our conceptual model, i.e., all are positive except for the coefficient of the *RA* variable (number of points lost) as a predictor of the number of games won (*W*). These results thus give us greater confidence in following our conceptual model of team functioning when making decisions about allocating our limited resources.
 
 ```r
-# uploading library for plotting functions for posterior analysis, MCMC diagnostics, prior and posterior predictive checks, and other visualizations to support the applied Bayesian workflow
-library(bayesplot)
-
-# getting overview of all parameters 
-# get_variables(fit)
-# relevant parameters: "b_RS_OBP", "b_RS_SLG", "b_RA_OOBP", "b_RA_OSLG", "b_W_RS", "b_W_RA", "b_Playoffs_W"
-
-b_RS_OBP <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_RS_OBP", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "OBP variable in the RS ~ OBP part"
-    ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-    )
-
-
-b_RS_SLG <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_RS_SLG", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "SLG variable in the RS ~ SLG part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
+# Keep each coefficient on its original scale.
+b <- brms::fixef(fit, robust = TRUE, probs = c(.025, .975))
+interval_plot <- function(terms, labels, title, digits) {
+  estimates <- tibble(
+    term = factor(labels, levels = rev(labels)),
+    median = b[terms, 1], low = b[terms, 3], high = b[terms, 4]
   )
+  fmt <- scales::label_number(accuracy = 10^(-digits), big.mark = ",")
+  limits <- range(0, estimates$low, estimates$high)
+  right <- limits[2] + .10 * diff(limits)
+  ticks <- scales::breaks_pretty(4)(limits)
+  ticks <- ticks[ticks >= limits[1] & ticks <= limits[2]]
+  ggplot(estimates, aes(median, term)) +
+    geom_vline(xintercept = 0, linewidth = .55, colour = slate) +
+    geom_segment(aes(x = low, xend = high, yend = term), colour = teal,
+                 linewidth = 1.3) +
+    geom_point(colour = teal, size = 3.5) +
+    geom_text(aes(x = right, label = paste0(fmt(median), "  [", fmt(low),
+                                              ", ", fmt(high), "]")),
+              hjust = 0, size = 4, colour = ink) +
+    scale_x_continuous(breaks = ticks,
+                       labels = scales::label_number(big.mark = ","), expand = expansion(mult = c(.05, .72))) +
+    labs(title = title, x = NULL, y = NULL) +
+    style + theme(plot.title = element_text(size = 13),
+                  panel.grid.major.y = element_blank())
+}
 
+batting <- interval_plot(
+  c("RS_OBP", "RS_SLG", "RA_OOBP", "RA_OSLG"),
+  c("OBP → RS", "SLG → RS", "OOBP → RA", "OSLG → RA"),
+  "Runs scored or allowed per 1.00 increase in a batting statistic", 0)
+games <- interval_plot(c("W_RS", "W_RA"), c("RS → W", "RA → W"),
+                       "Wins per additional run scored or allowed", 3)
+berth <- interval_plot("Playoffs_W", "W → Playoffs",
+                       "Change in playoff log odds per additional win", 2)
 
-b_RA_OOBP <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_RA_OOBP", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "OOBP variable in the RA ~ OOBP part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-  )
-
-
-b_RA_OSLG <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_RA_OSLG", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "OSLG variable in the RA ~ OSLG part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-  )
-
-
-b_W_RS <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_W_RS", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "RS variable in the W ~ RS part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-  )
-
-
-b_W_RA <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_W_RA", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "RA variable in the W ~ RA part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-  )
-
-
-b_Playoffs_W <- bayesplot::mcmc_areas(
-  fit, 
-  pars = "b_Playoffs_W", 
-  prob = 0.95,
-  point_est = "median"
-) +
-  ggplot2::labs(
-    title = "W variable in the Playoffs ~ W part"
-  ) +
-  ggplot2::theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
-  )
-
-
-coefCharts <- (b_RS_OBP + b_RS_SLG + b_RA_OOBP) / (b_RA_OSLG + b_W_RS + b_W_RA) / (b_Playoffs_W + patchwork::plot_spacer() + patchwork::plot_spacer()) +
+batting / games / berth +
+  plot_layout(heights = c(4, 2, 1.2)) +
   plot_annotation(
-    title = 'Posterior interval estimations',
-    caption = "The solid vertical lines represent the point (median) estimates and the shaded areas represent the 95% credible interval.",
-    theme = theme(
-      plot.title = element_text(size = 18),
-      plot.caption = element_text(size = 11)
-      )
-    )
-
-print(coefCharts)
+    title = "How the seven links in the model compare",
+    subtitle = "Population-level coefficients  ·  Median and 95% credible interval",
+    caption = "Each section uses a different scale. The vertical line marks zero.",
+    theme = style
+  )
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-4-1.png)
+![Population-level coefficients and 95% credible intervals for seven relationships. Runs allowed are negatively associated with wins. The other six median estimates are positive.](./hrm-value-chain-and-sem/unnamed-chunk-4-1.png)
 
 ```r
 # summary of the fitted model  
@@ -282,171 +253,120 @@ summary(fit)
 However, the main advantage of such a formalized model is that we can now make specific predictions or simulations that will help us make more granular decisions about where and how much to invest our limited resources, e.g. in terms of hiring and/or L&D activities. For example, we know from the available data that teams need to win approximately 95 games to have a high chance of making the playoffs - see the two graphs below.
 
 ```r
-# wins to make playoffs - chart 1
-set.seed(1234)
-myData %>%
-  # creating random numbers for dispersing points across the y axis of the graph
-  dplyr::mutate(rnd = runif(176,0,1)) %>%
-  ggplot2::ggplot(aes(x = W, y = rnd, color = as.factor(Playoffs))) +
-  ggplot2::geom_point(size = 3, alpha = 0.8) +
-  ggplot2::scale_x_continuous(limits=c(50,120), breaks = seq(50,120,5)) +
-  ggplot2::scale_color_manual(values = c("#9e9e9e", "#ff1919"), labels = c("The team has not made it to the playoffs", "The team has made it to the playoffs")) +
-  ggplot2::labs(
-    title = "Teams that didn't/made the playoffs from 1996-2001",
-    x = "NUMBER OF GAMES WON IN THE REGULAR SEASON",
-    y = "",
-    color = ""
-  ) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-                 plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-                 plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-                 axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-                 axis.title.y.left = element_text(margin = margin(t = 0, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-                 axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.text.y = element_blank(),
-                 axis.line.x = element_line(colour = "#E0E1E6"),
-                 axis.line.y = element_blank(),
-                 legend.position="top",
-                 legend.key = element_rect(fill = "white"),
-                 legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-                 panel.background = element_blank(),
-                 panel.grid.major.x = element_line(color = "#E0E1E6", linetype = "dashed"),
-                 panel.grid.major.y = element_blank(),
-                 panel.grid.minor = element_blank(),
-                 axis.ticks.x = element_line(color = "#E0E1E6"),
-                 axis.ticks.y = element_blank(),
-                 plot.margin=unit(c(5,5,5,5),"mm"), 
-                 plot.title.position = "plot",
-                 plot.caption.position =  "plot"
-  )
+seasons <- myData %>%
+  mutate(result = if_else(Playoffs == 1, "Qualified", "Missed out")) %>%
+  group_by(result, W) %>%
+  mutate(row = row_number()) %>%
+  ungroup()
 
+ggplot(seasons, aes(W, row)) +
+  geom_tile(aes(fill = result), width = .87, height = .85) +
+  scale_fill_manual(values = c("Qualified" = teal, "Missed out" = slate),
+                    guide = "none") +
+  facet_wrap(~result, ncol = 1,
+    labeller = as_labeller(c("Missed out" = "Missed the playoffs (128)",
+                             "Qualified" = "Made the playoffs (48)"))) +
+  geom_text(data = filter(seasons, W >= 95, Playoffs == 0),
+            label = "Cincinnati, 1999  ·  96 wins", nudge_y = 1.8,
+            hjust = .12, colour = ink, size = 4) +
+  scale_x_continuous(breaks = c(seq(50, 90, 10), 95, 100, 110, 120),
+                     limits = c(49, 121), expand = c(0, 0)) +
+  labs(title = "Only one team missed out with 95 or more wins",
+       subtitle = "MLB, 1996–2001  ·  Each tile represents one team in one season.",
+       x = "Regular-season wins", y = NULL) +
+  style +
+  theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
+        panel.spacing = grid::unit(12, "pt"))
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-6-1.png)
+![Among 176 team-seasons from 1996 to 2001, 48 ended in a playoff berth. Cincinnati missed the playoffs in 1999 despite winning 96 games.](./hrm-value-chain-and-sem/unnamed-chunk-6-1.png)
 
 
 
 ```r
-# wins to make playoffs - chart 2
+# Keep the original 21 bins but label them in whole wins.
+bins <- cut(myData$W, breaks = 21, include.lowest = TRUE)
+ranges <- tibble(W = seq(min(myData$W), max(myData$W))) %>%
+  mutate(bin = cut(W, breaks = 21, include.lowest = TRUE)) %>%
+  group_by(bin) %>%
+  summarise(range = paste0(min(W), "–", max(W)), .groups = "drop")
 
-myData %>%
-  # dividing W variable into intervals 
-  dplyr::mutate(
-    WCat = cut(W, breaks = 21, right = TRUE, include.lowest = TRUE, ordered_result = TRUE)
-  ) %>% 
-  dplyr::group_by(WCat) %>%
-  dplyr::summarise(
-    PlayoffsProb = mean(Playoffs)
-  ) %>%
-  ggplot2::ggplot(aes(x = WCat, y = PlayoffsProb)) +
-  ggplot2::geom_bar(stat = "identity", color = NA, fill = "lightblue") +
-  ggplot2::scale_y_continuous(limits=c(0,1), breaks = seq(0,1,0.1), labels = scales::percent_format()) +
-  ggplot2::labs(
-    x = "NUMBER OF GAMES WON IN THE REGULAR SEASON",
-    y = "PROBABILITY OF MAKING IT TO THE PLAYOFFS",
-    title = "Relation between the number of wins in the regular season and the probability\nof advancing to the playoffs (1996-2001)"
-  ) +
-  ggplot2::coord_flip() +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-                 plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-                 plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-                 axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-                 axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-                 axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.text.y = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.line.x = element_line(colour = "#E0E1E6"),
-                 axis.line.y = element_line(colour = "#E0E1E6"),
-                 legend.position="top",
-                 legend.key = element_rect(fill = "white"),
-                 legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-                 panel.background = element_blank(),
-                 panel.grid.major.x = element_blank(),
-                 panel.grid.major.y = element_blank(),
-                 panel.grid.minor = element_blank(),
-                 axis.ticks.x = element_line(color = "#E0E1E6"),
-                 axis.ticks.y = element_line(color = "#E0E1E6"),
-                 plot.margin=unit(c(5,5,5,5),"mm"), 
-                 plot.title.position = "plot",
-                 plot.caption.position =  "plot"
-  )
+rates <- myData %>%
+  mutate(bin = bins) %>%
+  group_by(bin, .drop = FALSE) %>%
+  summarise(total = n(), made = sum(Playoffs), .groups = "drop") %>%
+  left_join(ranges, by = "bin") %>%
+  mutate(share = made / total,
+         label = if_else(total == 0, "No data", paste(made, "of", total)),
+         range = fct_rev(fct_inorder(range)))
 
+ggplot(rates, aes(share, range)) +
+  geom_col(data = filter(rates, total > 0),
+           fill = teal, width = .64) +
+  geom_point(data = filter(rates, total > 0, made == 0),
+             shape = 1, size = 2.4, colour = slate) +
+  geom_text(aes(x = 1.055, label = label), hjust = 0, colour = ink, size = 4.2) +
+  scale_y_discrete(limits = levels(rates$range)) +
+  scale_x_continuous(limits = c(-.02, 1.28), breaks = seq(0, 1, .25),
+                     labels = scales::label_percent(), expand = c(0, 0)) +
+  labs(title = "Playoff berths became common near 90 wins",
+       subtitle = "MLB, 1996–2001  ·  Qualifiers out of all team-seasons in each range.",
+       x = "Share reaching the playoffs", y = "Regular-season wins",
+       caption = "Open circles mark a 0% share. Each team is counted once per season.") +
+  style + theme(panel.grid.major.y = element_blank())
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-7-1.png)
+![Playoff shares by win range, with counts for each group. All teams with at least 98 wins qualified, but the highest ranges have very few observations.](./hrm-value-chain-and-sem/unnamed-chunk-7-1.png)
 
 
 Considering the last known OAK performance statistics from 2001, what number of games can OAK expect to win and what is the likelihood of making the playoffs next year? Let's plug the 2001 OAK numbers into the model and check the prediction including all uncertainties.
 
 ```r
-# summary prediction of the number of matches won by OAK in 2002 using OAK's statistics from 2001 as input
-# set.seed(123)
-# predict(
-#   fit, 
-#   resp = "W", 
-#   newdata = baseball %>% dplyr::filter(Year == 2001, Team == "OAK") %>% dplyr::select(Team, RS, RA, W, Playoffs, OBP, SLG, OOBP, OSLG)
-# )
-
-# generating predictions using OAK's statistics from 2001 as input
+# Generate the same posterior predictions using Oakland's 2001 statistics.
 set.seed(123)
-wp <- brms::posterior_predict(
-  fit, 
-  resp = "W", 
-  newdata = baseball %>% dplyr::filter(Year == 2001, Team == "OAK") %>% dplyr::select(Team, RS, RA, W, Playoffs, OBP, SLG, OOBP, OSLG)
-  )
+oak2001 <- baseball %>% filter(Year == 2001, Team == "OAK")
+wp <- brms::posterior_predict(fit, resp = "W", newdata = oak2001)
+realNWins <- baseball %>% filter(Year == 2002, Team == "OAK") %>% pull(W)
 
-# actual number of matches won by OAK in 2002
-realNWins <- baseball %>%
-  filter(Year == 2002, Team == "OAK") %>%
-  pull(W)
+# Place the two central prediction intervals on separate lines.
+intervals <- tibble(
+  level = c("80%", "95%"), y = c(-.14, -.31),
+  low = quantile(wp, c(.10, .025)), high = quantile(wp, c(.90, .975))
+)
+curve <- density(as.numeric(wp))
+distribution <- tibble(wins = curve$x, height = curve$y / max(curve$y))
 
-# uploading library for visualizations of distributions and uncertainty
-library(ggdist)
-
-# creating the graph
-wp %>%
-  as.data.frame() %>% 
-  ggplot2::ggplot(aes(x = V1)) +
-  ggdist::stat_halfeye(
-    fill = "lightblue",
-    .width = c(0.80, 0.95),
-      ) +
-  ggplot2::geom_vline(xintercept = realNWins, linetype = "dashed") +
-  ggplot2::geom_text(x = realNWins+8.3, y = 1, label = "Actual number of matches won by OAK in 2002") +
-  ggplot2::scale_x_continuous(breaks = seq(80,120,5)) +
-  ggplot2::labs(
-    x = "PREDICTED NUMBER OF MATCHES WON (W)",
-    y = "DENSITY",
-    linetype = "",
-    title = "Predicted number of matches won by OAK in 2002",
-    caption = "\nThe black horizontal lines at the bottom of the graph represent the 80% and 95% probability intervals, respectively."
-  ) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-                 plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-                 plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-                 axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-                 axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-                 axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.text.y = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.line.x = element_line(colour = "#E0E1E6"),
-                 axis.line.y = element_line(colour = "#E0E1E6"),
-                 legend.position= "none",
-                 legend.key = element_rect(fill = "white"),
-                 legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-                 panel.background = element_blank(),
-                 panel.grid.major = element_blank(),
-                 panel.grid.minor = element_blank(),
-                 axis.ticks.x = element_line(color = "#E0E1E6"),
-                 axis.ticks.y = element_line(color = "#E0E1E6"),
-                 plot.margin=unit(c(5,5,5,5),"mm"), 
-                 plot.title.position = "plot",
-                 plot.caption.position =  "plot"
-  )
+ggplot(distribution, aes(wins, height)) +
+  geom_area(fill = "#B7DFD4") +
+  geom_line(colour = teal, linewidth = .85) +
+  annotate("segment", x = 95, xend = 95, y = -.38, yend = 1.06,
+           linetype = "dashed", colour = slate) +
+  annotate("text", x = 94.5, y = .94, label = "Target  95", hjust = 1,
+           size = 4.2, colour = slate) +
+  annotate("segment", x = realNWins, xend = realNWins, y = 0, yend = 1.08,
+           linewidth = 1, colour = ink) +
+  annotate("text", x = realNWins - .5, y = 1.12, hjust = 1, size = 4.4,
+           label = paste("Actual ", realNWins), fontface = "bold", colour = ink) +
+  geom_segment(data = intervals, aes(x = low, xend = high, y = y, yend = y),
+               linewidth = 2, colour = teal) +
+  geom_text(data = intervals, aes(x = 94, y = y, label = level),
+            hjust = 1, colour = ink, size = 4.1) +
+  geom_text(data = intervals, aes(x = high + .6, y = y,
+              label = sprintf("%.1f–%.1f", low, high)),
+            hjust = 0, colour = teal, size = 4) +
+  scale_x_continuous(breaks = seq(80, 140, 5)) +
+  coord_cartesian(xlim = c(85, 125)) +
+  labs(title = "Oakland won 103 games in 2002",
+       subtitle = "Using Oakland’s 2001 results  ·  Detail from 85 to 125 wins.",
+       x = "Regular-season wins", y = NULL,
+       caption = "Horizontal bars show the central 80% and 95% prediction intervals.") +
+  style + theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank())
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-8-1.png)
+![Predictive distribution of Oakland wins in 2002 using 2001 inputs, with central 80% and 95% prediction intervals. The team won 103 games.](./hrm-value-chain-and-sem/unnamed-chunk-8-1.png)
 
 We can see that the 95% probability interval of the predicted number of games won by the OAK in 2002 is safely above the 95-point threshold. And when we compare the prediction to the 2002 reality, we see that they are pretty close. Also, the projected probability of OAK advancing to the playoffs is very high, which is consistent with the fact that OAK successfully qualified for the playoffs in 2002.
 
@@ -465,180 +385,82 @@ predict(
 Based on this information, we may conclude that there is no urgent need to invest heavily now in increasing the current quality of the team's play at bat and in the field (variables *OBP* and *SLG*), assuming that the opposing teams do not significantly increase the quality of their play next year (variables *OOBP* and *OSLG*). Using the model, we can also obtain a specific range of the quality of the OAK’s play at bat and in the field that would still allow it to reach at least 95 games won. Such information could be useful, for example, in deciding which players can be safely traded without having a detrimental effect on the likelihood of making the playoffs.
 
 ```r
-# simulation of the effect of SLG and OBP on the number of OAK games won in 2002
-
-# getting plausible range of values of OBP and SLG variables
-stats <- baseball %>%
-  dplyr::filter(
-    Year < 2002, 
-    Year > 1995, 
-    Team == "OAK"
-    ) %>%
-  dplyr::summarise(
-    dplyr::across(c(OBP, SLG), list(mean = mean, sd = sd))
-  )
-
-# creating a sequence of plausible values for OBP and SLG variables (3 SDs around the mean value)   
-OBPSeq <- seq(from = stats$OBP_mean + (3*stats$OBP_sd), to = stats$OBP_mean - (3*stats$OBP_sd), length.out = 20)
-SLGSeq <- seq(from = stats$SLG_mean + (3*stats$SLG_sd), to = stats$SLG_mean - (3*stats$SLG_sd), length.out = 20)
-
-# creating df with all possible combinations of plausible values of OBP and SLG variables
-simDf <- expand.grid(OBP = OBPSeq, SLG = SLGSeq)
-
-# getting variables necessary for prediction (statistics of OAK's opponent teams from 2001)
-statsO <- baseball %>%
-  dplyr::filter(Year == 2001, Team == "OAK") 
-
-# adding Team and W variables
-simDf <- simDf %>%
-  dplyr::mutate(
-    Team = "OAK",
-    W = NaN
-  )
-
-# running the simulation
-for(i in 1:nrow(simDf)){
-  
-  #print(i)
-  
-  # prediction of the RS response variable
-  RSPred <- predict(
-    fit, 
-    resp = "RS", 
-    newdata = simDf[i,]
-  )[1]
-  
-  # prediction of the W response variable
-  WPred <- predict(
-    fit, 
-    resp = "W", 
-    newdata = data.frame(Team = "OAK", RS = RSPred, RA = statsO$RA)
-  )[1]
-  
-  simDf[i,"W"] <- WPred  
-  
+# Use the original 20 by 20 grid, spanning three standard deviations
+# either side of Oakland's 1996–2001 averages.
+plausible <- function(x) {
+  seq(mean(x) - 3 * sd(x), mean(x) + 3 * sd(x), length.out = 20)
 }
+oak <- filter(myData, Team == "OAK")
+simDf <- expand.grid(OBP = plausible(oak$OBP), SLG = plausible(oak$SLG))
+simDf$Team <- "OAK"
 
-# creating the graph
-simDf %>%
-  ggplot2::ggplot(aes(x = OBP, y = SLG, color = W)) +
-  ggplot2::geom_point(alpha = 18, size = 3) +
-  ggplot2::scale_y_continuous(breaks = seq(0.36, 0.52, 0.02)) +
-  ggplot2::scale_x_continuous(breaks = seq(0.32, 0.38, 0.01)) +
-  ggplot2::scale_colour_gradient2(
-    low = "blue",
-    mid = "white",
-    high = "red",
-    midpoint = 95,
-    space = "Lab",
-    na.value = "grey50",
-    guide = "colourbar",
-    aesthetics = "colour"
-  ) +
-  ggplot2::labs(
-    title = "Simulation of the effect of SLG and OBP on the number of OAK games won in 2002",
-    caption = "The white color corresponds to the 95-point threshold to qualify for the playoffs."
-  ) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-                 plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-                 plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-                 axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-                 axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-                 axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.text.y = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.line.x = element_line(colour = "#E0E1E6"),
-                 axis.line.y = element_line(colour = "#E0E1E6"),
-                 legend.position= "bottom",
-                 legend.key = element_rect(fill = "white"),
-                 legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-                 panel.background = element_blank(),
-                 panel.grid.major = element_blank(),
-                 panel.grid.minor = element_blank(),
-                 axis.ticks.x = element_line(color = "#E0E1E6"),
-                 axis.ticks.y = element_line(color = "#E0E1E6"),
-                 plot.margin=unit(c(5,5,5,5),"mm"), 
-                 plot.title.position = "plot",
-                 plot.caption.position =  "plot"
-  )
+# Feed predicted runs into the wins model. Hold runs allowed fixed.
+set.seed(123)
+simDf$RS <- predict(fit, resp = "RS", newdata = simDf)[, "Estimate"]
+simDf$RA <- oak2001$RA
+simDf$W <- predict(fit, resp = "W", newdata = simDf)[, "Estimate"]
+
+ggplot(simDf, aes(OBP, SLG)) +
+  geom_tile(aes(fill = W)) +
+  geom_contour(aes(z = W), breaks = 95, colour = ink, linewidth = 1.1) +
+  scale_fill_gradient2(low = "#AB5216", mid = "#FBF9ED", high = teal,
+                       midpoint = 95, breaks = seq(85, 120, 5), name = "Predicted wins",
+                       guide = guide_colourbar(barwidth = grid::unit(3.2, "in"))) +
+  scale_x_continuous(expand = c(0, 0), breaks = seq(.30, .40, .01)) +
+  scale_y_continuous(expand = c(0, 0), breaks = seq(.32, .56, .04)) +
+  labs(title = "What would it take for Oakland to win 95 games?",
+       subtitle = "2002 scenarios  ·  The line marks 95 predicted wins. Higher values lie above it.",
+       x = "On-base percentage (OBP)", y = "Slugging percentage (SLG)",
+       caption = "Each tile shows a model average with runs allowed held at the 2001 level.") +
+  style + theme(legend.position = "bottom", panel.grid = element_blank())
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-10-1.png)
+![Model scenarios for Oakland with runs allowed held at the 2001 level. The contour marks combinations of on-base and slugging percentages associated with 95 expected wins.](./hrm-value-chain-and-sem/unnamed-chunk-10-1.png)
 
 As many of you know, thanks to similar analyses, the OAK management began to select players for their team who, although they did not meet the traditional criteria by which scouts judged the quality of baseball players, exhibited exactly those characteristics that, according to conducted analyses, predicted the number of points won and lost, and thus the likelihood of advancing to the playoffs, which was the management's main goal. Because competing teams underestimated the importance of these player statistics and overestimated other, less important variables (e.g., batting average), OAK management was able to purchase players relatively inexpensively who enabled them to achieve their goals. As a result, the OAK won 20 more games per season than similarly "poor" teams and about the same number of games as 2 to 3 times richer competition. The power of data in practice!
 
 ```r
-# salaries vs number of matches won 
-# uploading data from the Lahman's Baseball Database, which is publicly available at https://www.seanlahman.com/baseball-archive/statistics/
+# Lahman database: total player salaries and wins by team and season.
+salaries <- read_csv("salaries.csv")
+teams <- read_csv("teams.csv")
+clubs <- salaries %>%
+  filter(between(yearID, 1998, 2001)) %>%
+  group_by(yearID, teamID) %>%
+  summarise(payroll = sum(salary) / 1e6, .groups = "drop") %>%
+  left_join(dplyr::select(teams, yearID, teamID, W), by = c("yearID", "teamID")) %>%
+  group_by(teamID) %>%
+  summarise(payroll = mean(payroll), wins = mean(W), .groups = "drop")
 
-playersSalaries <- readr::read_csv("./salaries.csv")
-teamsWins <- readr::read_csv("./teams.csv")
+oak <- filter(clubs, teamID == "OAK")
+labels <- clubs %>%
+  filter(teamID %in% c("BOS", "FLO", "NYA")) %>%
+  mutate(name = recode(teamID, BOS = "Boston", FLO = "Marlins", NYA = "Yankees"),
+         x = if_else(teamID == "BOS", payroll + 6.5, payroll),
+         y = wins + case_when(teamID == "FLO" ~ -2.2, teamID == "NYA" ~ 2.3,
+                              TRUE ~ 0))
 
-# computing average sum of salaries paid by each team to its players in 1998-2001
-playersSalariesAvg <- playersSalaries %>%
-  dplyr::filter(
-    yearID > 1997,
-    yearID < 2002
-    ) %>%
-  dplyr::group_by(teamID) %>%
-  dplyr::summarise(playersSalariesAvg = sum(salary)/length(unique(yearID)))
-
-# calculating the average number of wins per season for each team from 1998-2001
-teamsWinsAvg <- teamsWins %>%
-  dplyr::filter(
-    yearID > 1997,
-    yearID < 2002
-  ) %>%
-  dplyr::group_by(teamID) %>%
-  dplyr::summarise(teamsWinsAvg = sum(W)/length(unique(yearID)))
-
-
-
-playersSalariesAvg %>%
-  dplyr::left_join(teamsWinsAvg , "teamID") %>%
-  dplyr::mutate(OAK = ifelse(teamID == "OAK", "yes", "no")) %>%
-  ggplot2::ggplot(aes(x= playersSalariesAvg, y = teamsWinsAvg, fill = OAK)) +
-  ggplot2::geom_point()+
-  ggplot2::labs(
-    title = "Player salaries and number of wins in 1998-2001",
-    x = "AVERAGE SUM OF PLAYERS' SALARIES (USD)",
-    y = "AVERAGE NUMBER OF WINS PER SEASON"
-    ) +
-  ggrepel::geom_label_repel(
-    aes(label = teamID),
-    box.padding = 0.25, point.padding = 0.25,
-    segment.color = 'grey50') +
-  ggplot2::scale_fill_manual(
-    values = c("#ffffff", "#ffd400"), 
-    labels = c("no","yes")
-    ) +
-  ggplot2::scale_y_continuous(limits=c(65,100), breaks = seq(65,100,5)) +
-  ggplot2::scale_x_continuous(limits=c(2e+07,9e+07), breaks = seq(2e+07,9e+07,1e+07), labels = scales::number_format(scale = 0.000001, suffix = "M")) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-                 plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-                 plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-                 axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-                 axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-                 axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.text.y = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-                 axis.line.x = element_line(colour = "#E0E1E6"),
-                 axis.line.y = element_line(colour = "#E0E1E6"),
-                 legend.position="node",
-                 legend.key = element_rect(fill = "white"),
-                 legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-                 panel.background = element_blank(),
-                 panel.grid.major = element_blank(),
-                 panel.grid.minor = element_blank(),
-                 axis.ticks.x = element_line(color = "#E0E1E6"),
-                 axis.ticks.y = element_line(color = "#E0E1E6"),
-                 plot.margin=unit(c(5,5,5,5),"mm"), 
-                 plot.title.position = "plot",
-                 plot.caption.position =  "plot"
-  )
+ggplot(clubs, aes(payroll, wins)) +
+  geom_point(shape = 21, fill = slate, colour = "white", size = 3.2) +
+  geom_point(data = oak, shape = 23, fill = teal, colour = "white",
+             stroke = 1, size = 5.2) +
+  geom_text(data = oak, label = "Oakland", nudge_y = 2.5,
+            fontface = "bold", colour = teal, size = 4.7) +
+  geom_text(data = labels, aes(x, y, label = name), colour = ink, size = 4.2) +
+  scale_y_continuous(breaks = seq(65, 100, 5), limits = c(64, 103),
+                     expand = c(0, 0)) +
+  scale_x_continuous(breaks = seq(20, 90, 10),
+                     expand = expansion(mult = c(.13, .105))) +
+  labs(title = "Oakland kept pace with Boston on a smaller payroll",
+       subtitle = "MLB, 1998–2001  ·  Season averages for 30 teams",
+       x = "Annual player payroll (millions of US dollars)",
+       y = "Regular-season wins",
+       caption = "Source: Lahman Baseball Database  ·  Payrolls in nominal dollars.") +
+  style
 
 ```
 
-![](./hrm-value-chain-and-sem/unnamed-chunk-11-1.png)
+![Average season, 1998 to 2001. Oakland won 88.5 games on a payroll of 27.9 million dollars, close to Boston’s 88.25 wins on 77.1 million. The Marlins averaged 68.25 wins on a similar payroll to Oakland.](./hrm-value-chain-and-sem/unnamed-chunk-11-1.png)
 
 Finally, let's breathe some life into the dry numbers by watching a short clip from the [Moneyball film](https://www.imdb.com/title/tt1210166/), which nicely summarizes some of the ideas presented in this blog post.
 
@@ -647,10 +469,10 @@ Finally, let's breathe some life into the dry numbers by watching a short clip f
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
-- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
+- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 <!-- RELATED:END -->
 
 ---

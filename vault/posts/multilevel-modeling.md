@@ -18,107 +18,67 @@ One way analysts can protect themselves from this type of misleading conclusions
 This is well illustrated in the graphs below. They show that the relationship between the number of monthly 1:1s that employees have with their line manager and their subjectively perceived support from their line manager is slightly positive across most groups of teams (shown by colored dots and lines), but when all teams are analyzed together, the relationship is rather negative (shown by black dots and lines).
 
 ```r
-# uploading libraries
 library(tidyverse)
-library(scales)
 library(patchwork)
-library(ggtext)
 
-data <- readr::read_csv("./data.csv")
-
-# chart showing a relationship between 1:1s and perceived managerial support while taking into account differences between organizational units 
-g1 <- data %>% 
-  ggplot2::ggplot(aes(oneonones, mngsupport)) +
-  ggplot2::geom_point(aes(col = Unit), size = 2.5, alpha = 0.5) + 
-  ggplot2::geom_smooth(aes(col = Unit), method = 'lm', alpha=0.2, se = F) +
-  labs(
-    x = "AVERAGE MONTHLY NUMBER OF 1:1S",
-    y = "PROPORTION OF FAVORABLE RESPONSES",
-    color = ""
-  ) +
-  ggplot2::scale_y_continuous(labels = scales::percent_format()) +
-  ggplot2::scale_x_continuous(breaks = seq(0,5,1)) +
-  ggplot2::scale_color_manual(values = c("Unit A" = "#20066b", "Unit B" = "#e56b61", "Unit C" = "#b4ba0d", "Unit D" = "#32b2c7")) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 21, margin=margin(0,0,0,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,0,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position= "bottom",
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(0,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        legend.background = element_rect(fill = "transparent"),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
+data <- read_csv("data.csv")
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
 
-# chart showing a relationship between 1:1s and perceived managerial support without taking into account differences between organizational units 
-g2 <- data %>% 
-  ggplot2::ggplot(aes(oneonones, mngsupport)) +
-  ggplot2::geom_point(size = 2.5, alpha = 0.5) +
-  ggplot2::geom_smooth(method = 'lm', alpha=0.2, linetype = "solid", color = "black", se = F) +
-  ggplot2::labs(
-    x = "AVERAGE MONTHLY NUMBER OF 1:1S",
-    y = "PROPORTION OF FAVORABLE RESPONSES"
-  ) +
-  ggplot2::scale_y_continuous(labels = scales::percent_format()) +
-  ggplot2::scale_x_continuous(breaks = seq(0,5,1)) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 21, margin=margin(0,0,0,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,0,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position= "bottom",
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(0,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        legend.background = element_rect(fill = "transparent"),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
+# Restrict each fitted line to the observed range in that unit.
+support_plot <- function(df, colour) {
+  ggplot(df, aes(oneonones, mngsupport)) +
+    geom_point(colour = colour, alpha = .35, size = 1.6) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+                linewidth = 1.15, colour = colour) +
+    scale_x_continuous(limits = c(0, 5.3), breaks = 0:5) +
+    scale_y_continuous(limits = c(.45, .86), breaks = seq(.5, .8, .1),
+                       labels = scales::label_percent()) +
+    labs(x = NULL, y = NULL) +
+    style + theme(plot.title = element_text(size = 13, face = "bold"))
+}
+
+overall <- support_plot(data, "black") +
+  ggtitle(sprintf("All units together  ·  n = %d", nrow(data)))
+
+units <- split(data, data$Unit)
+panels <- imap(units, function(part, name) {
+  support_plot(part, teal) +
+    ggtitle(sprintf("%s  ·  n = %d", name, nrow(part)))
+})
+
+# Identical scales for all five plots, including the smallest unit.
+combined <- overall / wrap_plots(panels, ncol = 2) +
+  plot_layout(heights = c(1, 2)) +
+  plot_annotation(
+    title = "The overall trend reverses in three of four units",
+    subtitle = "Manager support  ·  Share of favorable responses",
+    caption = "Average number of one-on-one meetings per month",
+    theme = style + theme(plot.caption = element_text(size = 13, hjust = .5))
   )
 
-# combining the charts
-g <- g2 + g1
-g <- g + patchwork::plot_annotation(
-  title = "<span style='font-size:22pt;font-weight:bold;'>**Relationship between the number of 1:1s and perceived managerial support across**
-  <br>
-  **and within organizational units**
-    </span>",
-  theme = theme(
-    plot.title = ggtext::element_markdown(lineheight = 1.1, margin=margin(12,0,12,0), size = 22, face="bold")
-  )
-)
-
-print(g)
+combined
 
 ```
 
-![](./multilevel-modeling/unnamed-chunk-1-1.png)
+![Across 890 observations, more frequent one-on-ones were associated with slightly less perceived support overall. Slopes for units A, B and C were positive. Unit D had a negative slope and only 33 observations.](./multilevel-modeling/unnamed-chunk-1-1.png)
 
 
 ```r
@@ -126,16 +86,20 @@ print(g)
 library(brms)
 library(cmdstanr)
 
-# fitting Bayesian hierarchical linear regression model
+# Use a dense mass matrix and a smaller step size to sample the
+# correlated parameters in the original hierarchical model.
+# Check convergence and divergences before interpreting the plot.
 model <- brms::brm(
   brms::bf(mngsupport | trunc(lb = 0, ub = 1) ~ 1 + oneonones + (1 + oneonones | Unit)),
   data = data,
   family = gaussian(),
-  chains = 3, 
-  iter = 3000, 
-  warmup = 1000,
-  cores = 6, 
-  seed = 1234, 
+  chains = 4,
+  iter = 3000,
+  warmup = 1500,
+  init = 0.1,
+  control = list(metric = "dense_e", adapt_delta = 0.97, max_treedepth = 14),
+  cores = 6,
+  seed = 1234,
   backend = "cmdstanr",
   refresh = 0,
   silent = 2
@@ -152,11 +116,11 @@ modelNonHierarchical <- brms::brm(
   brms::bf(mngsupport | trunc(lb = 0, ub = 1) ~ 1 + oneonones),
   data = data,
   family = gaussian(),
-  chains = 3, 
-  iter = 3000, 
+  chains = 3,
+  iter = 3000,
   warmup = 1000,
-  cores = 6, 
-  seed = 1234, 
+  cores = 6,
+  seed = 1234,
   backend = "cmdstanr",
   refresh = 0,
   silent = 2
@@ -170,123 +134,67 @@ modelNonHierarchical <- brms::brm(
 ```
 
 ```r
-# uploading libraries
-library(emmeans)
-library(tidybayes)
+# Predict the expected share of favorable responses at each frequency.
+grid <- tibble(oneonones = seq(0, 6, by = .1))
+pooled <- brms::posterior_epred(modelNonHierarchical, newdata = grid)
 
-# marginal effect of 1:1s in the Bayesian hierarchical linear regression model
-avg_marginal_effect <- model %>% 
-  emmeans::emmeans(~ oneonones,
-                   at = list(oneonones = seq(0, 6, by = 0.1)),
-                   epred = TRUE,
-                   re_formula = NULL) %>% 
-  tidybayes::gather_emmeans_draws()
+# Give each unit equal weight within each posterior draw.
+unit_predictions <- lapply(unique(data$Unit), function(unit) {
+  brms::posterior_epred(model, newdata = mutate(grid, Unit = unit),
+                        re_formula = NULL)
+})
+hierarchical <- Reduce(`+`, unit_predictions) / length(unit_predictions)
 
-gf1 <- ggplot2::ggplot(avg_marginal_effect, aes(x = oneonones, y = .value)) +
-  tidybayes::stat_lineribbon() +
-  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), breaks = seq(0.62, 0.8, 0.05), limits = c(0.62, 0.8)) +
-  ggplot2::scale_x_continuous(breaks = seq(0,6,1)) +
-  ggplot2::scale_fill_brewer(palette = "Purples") +
-  ggplot2::labs(
-    x = "AVERAGE MONTHLY NUMBER OF 1:1S",
-    y = "PREDICTED % OF FAVORABLE RESPONSES",
-    fill = "Credible interval",
-    title = "Hierarchical linear regression model"
-  ) +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "plain", size = 19, margin=margin(0,0,12,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,0,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position= "bottom",
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(0,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        legend.background = element_rect(fill = "transparent"),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
-  )
+# Summarize the draws only after averaging across units.
+summarize_predictions <- function(draws, label) {
+  q <- apply(draws, 2, quantile, probs = c(.025, .10, .25, .50, .75, .90, .975))
+  tibble(model = label, oneonones = grid$oneonones,
+         lower95 = q[1, ], upper95 = q[7, ], lower80 = q[2, ], upper80 = q[6, ],
+         lower50 = q[3, ], upper50 = q[5, ], median = q[4, ])
+}
 
+predictions <- bind_rows(
+  summarize_predictions(pooled, "Pooled model"),
+  summarize_predictions(hierarchical, "Hierarchical model")
+) %>% mutate(model = fct_inorder(model))
 
-# marginal effect of 1:1s in the Bayesian non-hierarchical linear regression model
-avg_marginal_effect_nonHierarchical <- modelNonHierarchical %>% 
-  emmeans::emmeans(
-    ~ oneonones,
-    at = list(oneonones = seq(0, 6, by = 0.1)),
-    epred = TRUE,
-    re_formula = NULL) %>% 
-  tidybayes::gather_emmeans_draws()
+# Report sampler warnings alongside the intervals they affect.
+diagnostics <- brms::nuts_params(model)
+divergences <- subset(diagnostics, Parameter == "divergent__")$Value
+note <- if (sum(divergences) > 0) {
+  sprintf("Caution: %d of %s hierarchical draws diverged. Intervals may be biased.",
+          sum(divergences), scales::comma(length(divergences)))
+} else {
+  "No divergent transitions in the hierarchical fit."
+}
 
-gf2 <- ggplot2::ggplot(avg_marginal_effect_nonHierarchical, aes(x = oneonones, y = .value)) +
-  tidybayes::stat_lineribbon() +
-  ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), breaks = seq(0.62, 0.8, 0.05), limits = c(0.62, 0.8)) +
-  ggplot2::scale_x_continuous(breaks = seq(0,6,1)) +
-  ggplot2::scale_fill_brewer(palette = "Purples") +
-  ggplot2::labs(
-    x = "AVERAGE MONTHLY NUMBER OF 1:1S",
-    y = "PREDICTED % OF FAVORABLE RESPONSES",
-    fill = "Credible interval",
-    title = "Non-hierarchical linear regression model"
-  ) +
-    ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "plain", size = 19, margin=margin(0,0,12,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,0,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position= "bottom",
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(0,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        legend.background = element_rect(fill = "transparent"),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
-  )
-
-# combining the charts
-gf <- gf2 + gf1
-gf <- gf + patchwork::plot_annotation(
-  title = "<span style='font-size:22pt;font-weight:bold;'>**Posterior average marginal effect of 1:1 meetings on perceived managerial support**
-    </span>",
-  theme = theme(
-    plot.title = ggtext::element_markdown(lineheight = 1.1, margin=margin(12,0,0,0), size = 22, face="bold")
-  )
-)
-
-print(gf)
+ggplot(predictions, aes(oneonones, median)) +
+  geom_ribbon(aes(ymin = lower95, ymax = upper95), fill = "#DDEDE9") +
+  geom_ribbon(aes(ymin = lower80, ymax = upper80), fill = "#A9D6C9") +
+  geom_ribbon(aes(ymin = lower50, ymax = upper50), fill = "#6AB4A3") +
+  geom_line(colour = ink, linewidth = 1.1) +
+  facet_wrap(~model, nrow = 1) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  scale_x_continuous(breaks = 0:6, expand = c(0, 0)) +
+  labs(title = "The median trends point in opposite directions",
+       subtitle = "Manager support  ·  Median predicted share of favorable responses",
+       x = "Average number of one-on-one meetings per month", y = NULL,
+       caption = paste("Bands show 50%, 80% and 95% credible intervals, darkest to lightest.",
+                       "The hierarchical model averages the four units equally.",
+                       "Observed frequencies differ by unit and reach 5.2 meetings overall.",
+                       note,
+                       sep = "\n")) +
+  style + theme(panel.spacing = grid::unit(20, "pt"))
 
 ```
 
-![](./multilevel-modeling/unnamed-chunk-3-1.png)
+![The pooled model predicts less favorable feedback at higher meeting frequencies. The hierarchical model predicts more on average across units, with wider uncertainty. Divergent transitions may bias the intervals.](./multilevel-modeling/unnamed-chunk-3-1.png)
 
 Without the use of the hierarchical model (and/or a careful post-hoc visual check of alternative explanations), we would reach a completely opposite (and incorrect) conclusion about the relationship between the number of 1:1s and perceived support from the line manager (a phenomenon known as [Simpson’s paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox)). In this particular case, it is relatively easy to recognize that something may be wrong, but the situation is not always so obvious and intuitive. In these other cases, it is advantageous to have some tool at hand to compensate for our imperfect intuition and limited knowledge and imagination. Hierarchical models are one such tool.  
 
 If you don't already have it in your analytics toolbox, be sure to give it a try. If you work with [R](https://www.r-project.org/), you can use the [lme4](https://cran.r-project.org/web/packages/lme4/index.html) or [brms](https://cran.r-project.org/web/packages/brms/index.html) packages to implement it. In a [Python environment](https://www.python.org/), you can use the [statsmodels](https://www.statsmodels.org/stable/index.html) or [PyMC3](https://docs.pymc.io/en/v3/index.html) libraries to do this. And if you're more used to drag-and-drop tools, then [JASP](https://jasp-stats.org/) or [jamovi](https://www.jamovi.org/) (both open-source alternatives to [SPSS](https://www.ibm.com/analytics/spss-statistics-software)) will give you access to various mixed models through an easy-to-use graphical interface.
 
-For an accessible discussion of this topic in the context of people analytics, including other useful tools for working with hierarchical data, see also the excellent articles by [Paul van der Laken](https://www.linkedin.com/in/paulvanderlaken/), [John Lipinski](https://www.linkedin.com/in/john-lipinski-ph-d-99723814/), and [Max Blumberg](https://www.linkedin.com/in/maxblumberg/): 
+For an accessible discussion of this topic in the context of people analytics, including other useful tools for working with hierarchical data, see also the excellent articles by [Paul van der Laken](https://www.linkedin.com/in/paulvanderlaken/), [John Lipinski](https://www.linkedin.com/in/john-lipinski-ph-d-99723814/), and [Max Blumberg](https://www.linkedin.com/in/maxblumberg/):
 
 * [Simpson’s Paradox: Two HR examples with R code.](https://paulvanderlaken.com/2017/09/27/simpsons-paradox-two-hr-examples-with-r-code/)
 * [How to Avoid Aggregation Errors and Simpson’s Paradox in HR Analytics: Part 1](https://hranalytics101.com/how-to-avoid-aggregation-errors-and-simpsons-paradox-in-hr-analytics-part-1/)

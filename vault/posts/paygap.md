@@ -804,7 +804,7 @@ Skript k analýze je k dispozici ke stažení v podobě Jupyter Notebooku na mý
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
-- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 
 ---

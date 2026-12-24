@@ -24,8 +24,8 @@ As illustrated in the attached chart, large and recurring meetings can represent
 - [[meeting-planning|Fighting meeting overload]]
 - [[meeting-matrix|Eisenhower matrix for meetings]]
 - [[meetings-improvement|How to improve effectiveness of meetings?]]
-- [[back-to-back-meetings|Are back-to-back meetings for good or bad?]]
 - [[ineffective-meetings|Why are meetings in/effective?]]
+- [[back-to-back-meetings|Are back-to-back meetings for good or bad?]]
 <!-- RELATED:END -->
 
 ---
