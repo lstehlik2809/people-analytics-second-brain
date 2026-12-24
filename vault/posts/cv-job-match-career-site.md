@@ -20,7 +20,7 @@ My recent exploration of new job opportunities has inspired me to consider what 
 
 I think a process like this could make life easier for both job candidates and companies, especially when people are looking for jobs similar to those they’ve done in the past.
 
-I tested the feasibility of this idea with 20 job ads from [One Model’s list of open roles in People Analytics](https://www.onemodel.co/roles-in-people-analytics-hr-technology) (by the way, kudos for that, One Model team 👏). Every two weeks, the updated demo checks that list and keeps only the jobs it can match to a full posting on the employer’s career site.
+I tested the feasibility of this idea with 20 job ads from [One Model’s list of open roles in People Analytics](https://www.onemodel.co/roles-in-people-analytics-hr-technology) (by the way, kudos for that, One Model team 👏). Every two weeks, the updated demo checks that list and ranks the jobs it can match to a full posting on the employer’s career site. The rest appear below as links, without being compared to your CV.
 
 You can try <a href="https://people-analytics-job-match.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Job Match</a> with your own CV or the sample CV. You can also paste in a job ad you’ve found elsewhere.
 
