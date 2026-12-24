@@ -15156,9 +15156,27 @@ It’s an app that allows you to quickly search for People Analytics topics in a
 
 ![](./searching-and-querying-aihr-blog-posts/plot.png)
 
-The cluster analysis revealed that the posts cover more than 30 topics, so there's a lot to choose from. Feel free to give it a try and let me know how it works for you. Here's a [link to the app](https://lsanalytics.shinyapps.io/aihrPostsSearchInsights/#section-search-insights).
+The cluster analysis revealed that the posts cover more than 30 topics, so there's a lot to choose from. Feel free to give it a try and let me know how it works for you. Here's a <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">link to the app</a> <em>(see the update below)</em>.
 
 Last but not least, a big "thank you" goes to AIHR and all the contributing authors for putting together such an amazing resource on People Analytics 🙏
+
+---
+
+## Update (December 2026)
+
+A little over three years after writing this post, I got back to playing around with the app.
+
+One of the things I wanted to be able to do was to pick an article or two from the search results, do another search, add an article I came across there and then ask a question about all of them.
+
+You can now do this in the updated version of the app, which I’ve called <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Explorer</a>. Click on <strong>Select</strong> next to the articles you’re interested in (up to four) and then on <strong>Ask about selection</strong>. You can also pick articles from the topic map or from the ones you’ve saved for later.
+
+You can ask your own questions or use one of the suggestions to get a summary, compare the articles or see how you might put some of the ideas into practice.
+
+Incidentally, if the app can’t answer your question, it doesn’t necessarily mean that the answer isn’t in any of the articles. GPT-6.1 Terra works with brief notes on each of the 184 articles currently in the database, so the bit you’re interested in may simply have been left out. Click on any of the numbered references to see the notes and follow the link to the original article.
+
+If you give it a try, I’d be curious to hear how it works for you.
+
+<a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![People Analytics Explorer homepage with the search field, Ask AI button and a preview of the topic map.](./searching-and-querying-aihr-blog-posts/people-analytics-explorer.png)</a>
 
 
 ---
@@ -17220,13 +17238,13 @@ I am well aware that there are clear risks associated with using a generic GPT f
 
 ---
 
-## Update — December 2026
+## Update December 26, 2026 {#update-december-2026}
 
-More than three years after publishing this post, I decided to revisit the little experiment described above.
+More than three years after writing this post, I thought I’d give it another try.
 
-I was curious to see what would happen if, in addition to using a more capable model (GPT-6.2 Sol with reasoning effort set to medium), I gave it some specific guidance on how to interpret the assessment results.
+I was curious to see how a more capable model (GPT-6.2 Sol with reasoning effort set to medium) would do if I also gave it a few pointers on how to interpret the scores.
 
-The app now supports all three Hogan personality assessments (HPI, HDS, and MVPI), including their subscales. You can use them individually or in combination. Enter the scores you have, paste them in, or upload a PDF or screenshot and check what the AI has read before you ask your first question.
+The app now supports all three Hogan personality assessments (HPI, HDS, and MVPI), including their subscales. You can use them individually or in combination. If you don’t feel like typing in all the scores, you can paste them in or upload a PDF or a screenshot. Just check that the app read them correctly before asking your first question.
 
 All the original caveats still apply, including the one about the Barnum effect. 😉
 

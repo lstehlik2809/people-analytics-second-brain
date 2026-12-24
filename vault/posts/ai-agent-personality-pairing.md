@@ -79,8 +79,8 @@ Read the <a href="https://blog-about-people-analytics.netlify.app/posts/2026-12-
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
+- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]

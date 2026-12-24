@@ -55,9 +55,9 @@ P.P.S. The [repo](https://github.com/lstehlik2809/directionally-correct-topic-ma
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 <!-- RELATED:END -->
 

@@ -26,13 +26,13 @@ I am well aware that there are clear risks associated with using a generic GPT f
 
 ---
 
-## Update — December 2026
+## Update December 26, 2026 {#update-december-2026}
 
-More than three years after publishing this post, I decided to revisit the little experiment described above.
+More than three years after writing this post, I thought I’d give it another try.
 
-I was curious to see what would happen if, in addition to using a more capable model (GPT-6.2 Sol with reasoning effort set to medium), I gave it some specific guidance on how to interpret the assessment results.
+I was curious to see how a more capable model (GPT-6.2 Sol with reasoning effort set to medium) would do if I also gave it a few pointers on how to interpret the scores.
 
-The app now supports all three Hogan personality assessments (HPI, HDS, and MVPI), including their subscales. You can use them individually or in combination. Enter the scores you have, paste them in, or upload a PDF or screenshot and check what the AI has read before you ask your first question.
+The app now supports all three Hogan personality assessments (HPI, HDS, and MVPI), including their subscales. You can use them individually or in combination. If you don’t feel like typing in all the scores, you can paste them in or upload a PDF or a screenshot. Just check that the app read them correctly before asking your first question.
 
 All the original caveats still apply, including the one about the Barnum effect. 😉
 

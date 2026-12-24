@@ -27,7 +27,7 @@ If you fancy making your own, give your reading list and a brief about what’s 
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---
