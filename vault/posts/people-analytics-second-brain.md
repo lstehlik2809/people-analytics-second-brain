@@ -55,7 +55,7 @@ GitHub repo
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
 <!-- RELATED:END -->
 
 ---
