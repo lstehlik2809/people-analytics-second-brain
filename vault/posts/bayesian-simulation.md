@@ -36,7 +36,7 @@ participants.head(5)
 
 ```
 
-In order to estimate the expected number of new potential employees after the introduction of a new referral program to a larger part of the company, we want to model the probability that nominees actually participate in the program and the expected number of potential candidates that a participant brings in. To do this, we can fit Binomial and Poisson models to the data, respectively. As mentioned above, we will do this in a Bayesian framework that will make it easier to deal with uncertainty later in our simulation. A side note: for the sake of brevity, I omit the usual sanity checks that should be performed before drawing any conclusions from fitted models - e.g., checking for convergence of Markov chains or posterior predictive checks for how well the fitted models predict observed data. 
+In order to estimate the expected number of new potential employees after the introduction of a new referral program to a larger part of the company, we want to model the probability that nominees actually participate in the program and the expected number of potential candidates that a participant brings in. To do this, we can fit Binomial and Poisson models to the data, respectively. As mentioned above, we will do this in a Bayesian framework that will make it easier to deal with uncertainty later in our simulation. A side note: for the sake of brevity, I omit the usual sanity checks that should be performed before drawing any conclusions from fitted models - e.g., checking for convergence of Markov chains or posterior predictive checks for how well the fitted models predict observed data.
 
 Let's start with the first model. From the summary below, we see that the estimated probability of participating in the programme is between 0.21 and 0.35.
 
@@ -52,16 +52,15 @@ participated = nominees['participation'].sum()
 with pm.Model() as participationModel:
   # assigning a flat Beta prior for p
   p = pm.Beta("p", alpha=1, beta=1)
-  
+
   # defining likelihood
   obs = pm.Binomial("obs", p=p, n=nominated, observed=participated)
-  
+
   # running mcmc
-  idata = pm.sample(3000, tune=500, chains=3, cores=1)
-  
+  idata = pm.sample(10000, tune=1000, chains=4, cores=1, random_seed=2025)
+
   # generating posterior predictive sample
   participationModelPosterior = pm.sample_posterior_predictive(idata, extend_inferencedata=True)
-
 ```
 
 
@@ -76,8 +75,49 @@ import arviz as az
 
 # tabular and visual summary of the posterior probability distribution of the p parameter value
 az.summary(idata).round(2)
-az.plot_posterior(idata, hdi_prob=.95, show=True)
 
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter, StrMethodFormatter
+
+def posterior_chart(draws, title, xlabel, percent=False, rollout=False):
+    x = np.asarray(draws).ravel()
+    if rollout:
+        lo, center, hi = np.quantile(x, [0.25, 0.5, 0.75])
+        summary = f"Median {center:,.0f}   ·   Middle 50% from {lo:,.0f} to {hi:,.0f}   ·   Mean {x.mean():,.0f}"
+    else:
+        lo, hi = az.hdi(x, hdi_prob=0.95)
+        center = x.mean()
+        fmt = ".1%" if percent else ".2f"
+        summary = (f"Mean {center:{fmt}}   ·   95% HDI from {lo:{fmt}} to {hi:{fmt}}")
+
+    ink, teal = "#182F3B", "#006D59"
+    fig, ax = plt.subplots(figsize=(6.9, 4.25))
+    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.23, top=0.77)
+    fig.text(0.02, 0.91, title, fontsize=15, color=ink, weight="bold")
+    fig.text(0.02, 0.825, summary, fontsize=12, color=teal, weight="bold")
+    # Include the exact interval boundaries among the histogram edges.
+    edges = np.unique(np.r_[np.linspace(x.min(), x.max(), 43), lo, hi])
+    heights, _, bars = ax.hist(x, bins=edges, density=True, color="#C6D5DD")
+    for bar, left, right in zip(bars, edges[:-1], edges[1:]):
+        if left >= lo and right <= hi:
+            bar.set_facecolor("#6FBBAE")
+    ax.axvline(center, color=teal, lw=2)
+    ax.spines[:].set_visible(False)
+    ax.set_yticks([])
+    ax.tick_params(length=0, colors=ink, labelsize=11, pad=6)
+    if percent:
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    if rollout:
+        ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    ax.set_xlabel(xlabel, fontsize=11, color=ink, labelpad=7)
+    foot = ("Shading shows uncertainty in the expected total for 1,500 nominees."
+            if rollout else "Shading marks the 95% highest density interval of the posterior.")
+    fig.text(0.02, 0.03, foot, fontsize=10, color="#435969")
+    plt.show()
+
+posterior_chart(idata.posterior["p"], "How many nominees will take part?",
+                "Probability of participation", percent=True)
 ```
 
 The second model then suggests that program participants brought in an average of 1.7 to 2.5 referrals.
@@ -89,16 +129,15 @@ with pm.Model() as referralModel:
   lambda_ = pm.Exponential('lambda', 1/3)
   # alternative flat prior for lambda parameter
   #lambda_ = pm.Uniform('lambda', lower=0, upper=25)
-  
+
   # Poisson likelihood
   y_obs = pm.Poisson('y_obs', mu=lambda_, observed=participants['referrals'])
-  
+
   # running mcmc
-  trace = pm.sample(3000, tune=500, chains=3, cores=1)
-  
+  trace = pm.sample(10000, tune=1000, chains=4, cores=1, random_seed=2027)
+
   # generating posterior predictive sample
   referralModelPosterior = pm.sample_posterior_predictive(trace, extend_inferencedata=True)
-
 ```
 
 
@@ -109,53 +148,38 @@ with pm.Model() as referralModel:
 # posterior predictive check
 #az.plot_ppc(referralModelPosterior, num_pp_samples=500, random_seed=7, alpha=0.3, textsize=14, kind='kde', show=True)
 
-# tabular and visual summary of the posterior probability distribution of the p parameter value
+# tabular and visual summary of the posterior probability distribution of the referral rate
 az.summary(trace).round(2)
-az.plot_posterior(trace, hdi_prob=.95, show=True)
 
+posterior_chart(trace.posterior["lambda"], "How many referrals per participant?",
+                "Expected referrals per participant")
 ```
 
 We can now sample the posterior distributions of the parameters `p` and `lambda`, insert them into the dataframe, and for each row/combination calculate the expected number of referrals brought in by participating employees when the program is rolled out to the entire population of 1500 employees. As you can see below, using the IQR, our CHRO can expect recruiters to reach 790 to 990 potential candidates once the new company-wide referral program is in place.      
 
 
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme(style="white")
-
-# sampling from the posterior distribution the parameters p and lambda
+# Pair independent draws from the two posterior distributions.
 posterior = pd.DataFrame({
-    'p': idata['posterior']['p'].values.flatten(),
-    'lambda': trace['posterior']['lambda'].values.flatten()
+    "p": idata.posterior["p"].values.ravel(),
+    "lambda": trace.posterior["lambda"].values.ravel()
 })
+posterior["expectedReferrals"] = 1500 * posterior["p"] * posterior["lambda"]
 
-# computing expected number of referrals with 1500 nominees
-posterior['expectedReferrals'] = 1500*posterior['p']*posterior['lambda']
-
-# computing summary statistics
-m = posterior['expectedReferrals'].mean().round(1)
-Q1 = np.percentile(posterior['expectedReferrals'], 25).round(1)
-Q2 = np.percentile(posterior['expectedReferrals'], 50).round(1)
-Q3 = np.percentile(posterior['expectedReferrals'], 75).round(1)
-
-# visualizing results
-sns.histplot(posterior['expectedReferrals'], bins=30, kde=True, color='#5b7db6').set(xlabel ="Number of new referrals", ylabel = "Count")
-plt.gcf().suptitle('Expected referrals for program rollout to all 1500 employees', fontsize=13)
-plt.gca().set_title(f'Mean={m}, Q1={Q1}, Median={Q2}, Q3={Q3}', fontsize=10)
-plt.show()
-
+posterior_chart(posterior["expectedReferrals"],
+                "Expected referrals for 1,500 nominees",
+                "Expected number of referrals", rollout=True)
 ```
 
-![](./bayesian-simulation/unnamed-chunk-6-5.png)
+![Median of 882 expected referrals for 1,500 nominees. The middle half of posterior estimates spans 787 to 988 referrals.](./bayesian-simulation/unnamed-chunk-6-5.png)
 
 And it doesn't have to end there. For example, this estimate can be combined with other inputs, e.g. the cost of a new referral program, the cost of an alternative solution, etc., to make a better informed decision, taking into account the existing uncertainty.
 
 ## Figures
 
-![](./bayesian-simulation/unnamed-chunk-3-1.png)
+![Mean participation probability is about 28%. The 95% highest density interval runs from roughly 21% to 35%.](./bayesian-simulation/unnamed-chunk-3-1.png)
 
-![](./bayesian-simulation/unnamed-chunk-5-3.png)
+![Participants bring in an estimated 2.1 referrals each, with a 95% interval of roughly 1.7 to 2.5.](./bayesian-simulation/unnamed-chunk-5-3.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes

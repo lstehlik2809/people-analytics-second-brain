@@ -179,77 +179,101 @@ Using the UMAP 2D projection of the prediction explanations and predicted probab
 ```python
 import umap
 import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme(style="white")
 
-# visualizing the personas using UMAP
-# initializing and fitting UMAP
-reducer = umap.UMAP(n_components=2, n_neighbors=50, min_dist=0.01, metric='euclidean', random_state=1979, n_jobs=1)
-embedding = reducer.fit_transform(explanations_scaled)  
+# Reproduced with umap-learn 0.5.4, hdbscan 0.8.33, scikit-learn 1.3.0,
+# xgboost 1.7.6, lime 0.2.0.1 and numpy 1.25.2. UMAP can vary across systems.
+reducer = umap.UMAP(n_components=2, n_neighbors=50, min_dist=0.01,
+                    metric="euclidean", random_state=1979, n_jobs=1)
+embedding = reducer.fit_transform(explanations_scaled)
 
-# plotting the explanations and predicted probability in 2D scatterplot 
-plt.close()
-plt.figure(figsize=(12, 8))
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c='lightblue', s=50, alpha=0.5)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
+# Draw all three views with the same limits and aspect ratio.
+ink = "#182F3B"
+x, y = embedding.T
+
+def persona_map(title, subtitle):
+    fig = plt.figure(figsize=(6.9, 4.65))
+    fig.text(0.02, 0.91, title, size=15, color=ink, weight="bold")
+    fig.text(0.02, 0.835, subtitle, size=11, color="#395160")
+    ax = fig.add_axes([0.01, 0.14, 0.98, 0.66])
+    ax.set(xlim=(x.min()-0.7, x.max()+0.7), ylim=(y.min()-0.7, y.max()+0.7))
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+    return fig, ax
+
+fig, ax = persona_map("Who gets similar predictions for similar reasons?",
+                      "Each dot represents one of 2,000 simulated employees.")
+ax.scatter(x, y, s=12, c="#176984", alpha=0.48, linewidths=0)
+fig.text(0.02, 0.05, "UMAP groups nearby points by predicted probability and LIME explanations.",
+         size=10, color=ink)
 plt.show()
-
 ```
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-6-1.png)
+![UMAP shows 2,000 employees grouped by predicted probability of high performance and the features driving each prediction.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-6-1.png)
 
 A clustering algorithm, such as HDBSCAN, can help us identify the clusters.
 
 ```python
 import hdbscan
-import matplotlib.patches as mpatches
 
-# HDBSCAN clustering
-clusterer = hdbscan.HDBSCAN(min_cluster_size=25, min_samples=10, cluster_selection_epsilon=0.3, prediction_data=True)
+# HDBSCAN assigns -1 to observations outside the clusters.
+clusterer = hdbscan.HDBSCAN(min_cluster_size=25, min_samples=10,
+                             cluster_selection_epsilon=0.3, prediction_data=True)
 clusterer.fit(embedding)
-clusters = clusterer.labels_
+clusters = clusterer.labels_.copy()
 
-# adding the cluster labels to the dataframe
-explanations_df['cluster'] = clusters
+# Preserve the original numbering when HDBSCAN exchanges groups 3 and 5.
+# Group 5 has a negative median LIME contribution from feature 0.
+if explanations_df.loc[clusters == 3, "feature_0"].median() < 0:
+    clusters = np.select([clusters == 3, clusters == 5], [5, 3], default=clusters)
+explanations_df["cluster"] = clusters
 
-# plotting the clusters
-plt.close()
-plt.figure(figsize=(12, 8))
-cmap = plt.cm.get_cmap('tab20')
-norm = plt.Normalize(clusters.min(), clusters.max())
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c=clusters, s=50, cmap=cmap, norm=norm, alpha=0.5)
-patches = [mpatches.Patch(color=cmap(norm(i)), label=f'Cluster {i}') for i in np.unique(clusters)]
-plt.legend(handles=patches, fontsize=12)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities. The clusters were identified using HDBSCAN.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
+def label_groups(ax, highlight=()):
+    # Offsets in points keep the labels clear of the observations in this projection.
+    offsets = {0: (31, 33), 1: (-27, -18), 2: (-31, 6), 3: (26, -6),
+               4: (-24, 4), 5: (25, -5), 6: (-36, 0), 7: (40, 4)}
+    for group in np.unique(clusters[clusters >= 0]):
+        center = np.median(embedding[clusters == group], axis=0)
+        focus = group in highlight
+        ax.annotate(str(group), center, xytext=offsets.get(group, (0, 0)),
+                    textcoords="offset points", ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", color=ink, lw=0.9, shrinkB=4),
+                    weight="bold", size=12, color="white" if focus else ink,
+                    bbox=dict(boxstyle="circle,pad=0.24", ec="white" if focus else ink,
+                              fc=ink if focus else "white", lw=1.2))
+
+fig, ax = persona_map("Eight groups emerge from the same map",
+                      "Numbers identify the groups used in the tables below.")
+colors = ["#276086", "#8A4F96", "#CB632E", "#266B94",
+          "#04735F", "#A4464F", "#CB7329", "#398979"]
+for group, color in enumerate(colors):
+    mask = clusters == group
+    ax.scatter(x[mask], y[mask], s=12, color=color, alpha=0.72, linewidths=0)
+out = clusters == -1
+ax.scatter(x[out], y[out], marker="x", s=20, color=ink, linewidths=1)
+label_groups(ax)
+fig.text(0.02, 0.05, f"×   HDBSCAN left {out.sum()} people unassigned (group −1).",
+         size=11, color=ink)
 plt.show()
-
 ```
 There seem to be about eight clusters and some outliers (cluster -1). Let's look at how they differ in terms of predicted probabilities. According to the chart below, there appear to be four clusters with increased predicted probabilities (clusters 3, 5, 6, and 7), three with decreased predicted probabilities (clusters 0, 2, and 4), and one with more mixed predictions (cluster 1).  
 
 ```python
-import matplotlib.colorbar as colorbar
+from matplotlib.ticker import PercentFormatter
 
-# plotting the distribution of probability of positive classes
-plt.close()
-plt.figure(figsize=(12, 8))
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c=y_pred_proba, cmap='viridis', s=50, alpha = 0.5)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
-cbar = plt.colorbar(scatter)
-cbar.set_label('Predicted class probability', rotation=270, labelpad=15)
+fig, ax = persona_map("Groups 0, 2 and 4 have the lowest predictions",
+                      "Color shows the predicted probability of high performance.")
+points = ax.scatter(x, y, c=y_pred_proba, cmap="viridis", vmin=0, vmax=1,
+                    s=12, linewidths=0)
+label_groups(ax, highlight=(0, 2, 4))
+bar = fig.colorbar(points, cax=fig.add_axes([0.18, 0.095, 0.64, 0.035]),
+                   orientation="horizontal", ticks=np.linspace(0, 1, 5),
+                   format=PercentFormatter(1, decimals=0))
+bar.outline.set_visible(False)
+bar.ax.tick_params(length=0, labelsize=10, colors=ink)
 plt.show()
-
 ```
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-8-5.png)
+![Groups 0, 2 and 4 have the lowest median predicted probabilities of high performance at 13%, 22% and 34%.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-8-5.png)
 
 Now we can check for the selected clusters which features and in which direction most affect their respective predicted probabilities. For example, we can see from the table below that the clusters with lower predicted probabilities (clusters 0, 2 and 4) are driven either by the respective values in features 6 and 9 (cluster 0), or by the respective values in features 0, 3, 7 and 9 (cluster 2), or by the respective values in feature 0 (cluster 4).
 
@@ -286,7 +310,7 @@ DT::datatable(
 
 ```
 
-<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.05</td><td>-0.03</td><td>0</td><td>-0.01</td><td>0.01</td><td>0</td><td>0.08</td><td>0.03</td><td>0.01</td><td>-0.02</td><td>0.76</td></tr><tr><td>0</td><td>0.04</td><td>-0.02</td><td>0</td><td>0.02</td><td>-0.01</td><td>0</td><td>-0.18</td><td>0</td><td>0</td><td>-0.08</td><td>0.13</td></tr><tr><td>1</td><td>0.05</td><td>0.03</td><td>0</td><td>-0.02</td><td>0.02</td><td>0</td><td>0.05</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.67</td></tr><tr><td>2</td><td>-0.12</td><td>0.01</td><td>-0.02</td><td>-0.03</td><td>0.01</td><td>0</td><td>0.07</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.22</td></tr><tr><td>3</td><td>0.03</td><td>0.03</td><td>0.06</td><td>0</td><td>0.02</td><td>0</td><td>0.06</td><td>0</td><td>0</td><td>0.05</td><td>0.81</td></tr><tr><td>4</td><td>-0.12</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.02</td><td>0</td><td>0.04</td><td>0.34</td></tr><tr><td>5</td><td>-0.12</td><td>0</td><td>0.06</td><td>0</td><td>-0.01</td><td>0</td><td>0.07</td><td>0</td><td>0.02</td><td>0.05</td><td>0.86</td></tr><tr><td>6</td><td>0.04</td><td>0</td><td>-0.01</td><td>0.02</td><td>0.01</td><td>0</td><td>0.07</td><td>0.02</td><td>0.03</td><td>0.05</td><td>0.85</td></tr><tr><td>7</td><td>0.04</td><td>0</td><td>-0.02</td><td>0</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.01</td><td>-0.01</td><td>0.04</td><td>0.67</td></tr></tbody></table></div></div>
+<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.04</td><td>0.03</td><td>-0.01</td><td>0.02</td><td>0</td><td>0</td><td>0.04</td><td>0</td><td>0.02</td><td>0.06</td><td>0.82</td></tr><tr><td>0</td><td>0.04</td><td>-0.02</td><td>0</td><td>0.02</td><td>-0.01</td><td>0</td><td>-0.18</td><td>0</td><td>0</td><td>-0.08</td><td>0.13</td></tr><tr><td>1</td><td>0.05</td><td>0.03</td><td>0</td><td>-0.02</td><td>0.02</td><td>0</td><td>0.05</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.67</td></tr><tr><td>2</td><td>-0.12</td><td>0.01</td><td>-0.02</td><td>-0.03</td><td>0.01</td><td>0</td><td>0.07</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.22</td></tr><tr><td>3</td><td>0.03</td><td>0.03</td><td>0.06</td><td>0</td><td>0.02</td><td>0</td><td>0.06</td><td>0</td><td>0</td><td>0.05</td><td>0.81</td></tr><tr><td>4</td><td>-0.12</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.02</td><td>0</td><td>0.04</td><td>0.34</td></tr><tr><td>5</td><td>-0.12</td><td>0</td><td>0.06</td><td>0</td><td>-0.01</td><td>0</td><td>0.07</td><td>0</td><td>0.02</td><td>0.05</td><td>0.86</td></tr><tr><td>6</td><td>0.04</td><td>-0.01</td><td>-0.01</td><td>0.01</td><td>0.01</td><td>0</td><td>0.08</td><td>0.02</td><td>0.03</td><td>0.05</td><td>0.84</td></tr><tr><td>7</td><td>0.04</td><td>0</td><td>-0.02</td><td>0</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.01</td><td>-0.01</td><td>0.04</td><td>0.67</td></tr></tbody></table></div></div>
 Combined with information on the median values of these specific features, we can get a good idea of the people who tend to under-perform and "why". For example, people in cluster 0 score too high in feature 6 and too low in feature 9; people in cluster 2 score too low in features 0, 3, 7 and 9; and people in cluster 4 score too low in features 0. Given these differences, it would be useful to consider different approaches to try to improve the sales performance of people based on information about which persona they belong to. We could also repeat a similar analysis for clusters with higher predicted probabilities to see which combination of features tends to be associated with higher performance.
 
 ```python
@@ -330,20 +354,20 @@ DT::datatable(
 
 ```
 
-<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.67</td><td>-0.34</td><td>-0.97</td><td>0.06</td><td>-1.02</td><td>-1.32</td><td>-1.27</td><td>-1.09</td><td>0.61</td><td>0.11</td><td>0.76</td></tr><tr><td>0</td><td>0.41</td><td>-0.91</td><td>-0.01</td><td>2.19</td><td>0.09</td><td>1.53</td><td>3.72</td><td>-0.19</td><td>1.47</td><td>-1.28</td><td>0.13</td></tr><tr><td>1</td><td>0.31</td><td>1.21</td><td>-1.4</td><td>-1.55</td><td>-1.47</td><td>-2.15</td><td>-1.94</td><td>-3.08</td><td>1.24</td><td>-0.45</td><td>0.67</td></tr><tr><td>2</td><td>-2.21</td><td>0.22</td><td>0.27</td><td>-2.2</td><td>-1.53</td><td>-2.49</td><td>-0.83</td><td>-3.54</td><td>1.67</td><td>-0.56</td><td>0.22</td></tr><tr><td>3</td><td>-0.45</td><td>1.04</td><td>3.76</td><td>0.1</td><td>-1.89</td><td>1.14</td><td>-1.69</td><td>1.25</td><td>-0.34</td><td>1.53</td><td>0.81</td></tr><tr><td>4</td><td>-1.94</td><td>-0.32</td><td>1.81</td><td>-1.08</td><td>-0.26</td><td>-0.72</td><td>-0.93</td><td>-0.32</td><td>0.21</td><td>0.88</td><td>0.34</td></tr><tr><td>5</td><td>-1.88</td><td>-0.07</td><td>3.86</td><td>-0.06</td><td>-0.33</td><td>1.14</td><td>-0.63</td><td>2.03</td><td>-1.36</td><td>1.32</td><td>0.86</td></tr><tr><td>6</td><td>0.1</td><td>-0.12</td><td>0.68</td><td>1.81</td><td>-0.97</td><td>-0.4</td><td>-0.44</td><td>-0.5</td><td>2.27</td><td>1.4</td><td>0.85</td></tr><tr><td>7</td><td>-0.11</td><td>-0.06</td><td>0.44</td><td>0.47</td><td>-0.34</td><td>-0.42</td><td>-1.17</td><td>0.49</td><td>0.27</td><td>1.17</td><td>0.67</td></tr></tbody></table></div></div>
+<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.24</td><td>-0.01</td><td>-0.16</td><td>2.41</td><td>0.23</td><td>0.44</td><td>0.54</td><td>1.26</td><td>1.53</td><td>1.6</td><td>0.82</td></tr><tr><td>0</td><td>0.41</td><td>-0.91</td><td>-0.01</td><td>2.19</td><td>0.09</td><td>1.53</td><td>3.72</td><td>-0.19</td><td>1.47</td><td>-1.28</td><td>0.13</td></tr><tr><td>1</td><td>0.31</td><td>1.21</td><td>-1.4</td><td>-1.55</td><td>-1.47</td><td>-2.15</td><td>-1.94</td><td>-3.08</td><td>1.24</td><td>-0.45</td><td>0.67</td></tr><tr><td>2</td><td>-2.21</td><td>0.22</td><td>0.27</td><td>-2.2</td><td>-1.53</td><td>-2.49</td><td>-0.83</td><td>-3.54</td><td>1.67</td><td>-0.56</td><td>0.22</td></tr><tr><td>3</td><td>-0.45</td><td>1.06</td><td>3.76</td><td>0.1</td><td>-1.86</td><td>1.14</td><td>-1.69</td><td>1.26</td><td>-0.34</td><td>1.53</td><td>0.81</td></tr><tr><td>4</td><td>-1.94</td><td>-0.32</td><td>1.81</td><td>-1.08</td><td>-0.26</td><td>-0.72</td><td>-0.93</td><td>-0.32</td><td>0.21</td><td>0.88</td><td>0.34</td></tr><tr><td>5</td><td>-1.88</td><td>-0.07</td><td>3.86</td><td>-0.06</td><td>-0.33</td><td>1.14</td><td>-0.63</td><td>2.03</td><td>-1.36</td><td>1.32</td><td>0.86</td></tr><tr><td>6</td><td>-0.18</td><td>-0.17</td><td>0.88</td><td>1.65</td><td>-1.41</td><td>-0.57</td><td>-0.63</td><td>-0.66</td><td>2.16</td><td>1.38</td><td>0.84</td></tr><tr><td>7</td><td>-0.12</td><td>-0.07</td><td>0.43</td><td>0.45</td><td>-0.33</td><td>-0.47</td><td>-1.14</td><td>0.49</td><td>0.29</td><td>1.16</td><td>0.67</td></tr></tbody></table></div></div>
 Maybe you'll find the method described here useful in one of your ML projects. Happy data sleuthing 🙂
 
 ## Figures
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-7-3.png)
+![HDBSCAN identifies eight groups numbered 0 to 7. Crosses mark the 36 unassigned observations coded as minus one.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-7-3.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
-- [[interpretable-ml|Interpretable machine learning with modelStudio]]
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
+- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 - [[conditional-inference-tree|Divide and... understand]]
-- [[r-and-power-bi|Embedding R (or Python) ML models in Power BI dashboards]]
+- [[interpretable-ml|Interpretable machine learning with modelStudio]]
+- [[mixed-level-ml|Beyond the “flat Earth”]]
 <!-- RELATED:END -->
 
 ---

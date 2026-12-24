@@ -21,55 +21,57 @@ So, how did the model do? As the attached chart shows, the average sentiment cla
 
 ```r
 library(tidyverse)
-library(readr)
 
-mydata <- readr::read_csv("./mydata.csv")
+ratings <- read_csv("./mydata.csv", show_col_types = FALSE) %>%
+  filter(!is.na(Score))
+ends <- ratings %>%
+  filter(Score == 10) %>%
+  mutate(label_y = case_when(
+    sentiment_category == "Mixed" ~ 0.226,
+    sentiment_category == "Neutral" ~ 0.150,
+    TRUE ~ avg_sentiment_score
+  ))
 
-label_data <- mydata %>% 
-  dplyr::group_by(sentiment_category) %>% 
-  dplyr::slice(1)
-
-mydata %>% 
-  ggplot2::ggplot(aes(x = Score, y = avg_sentiment_score, color = sentiment_category)) +
-  ggplot2::geom_line(linewidth = 1.5) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::scale_y_continuous(limits = c(0,NA), breaks = seq(0,1,0.1)) +
-  ggplot2::scale_x_continuous(limits = c(-1,10), breaks = seq(0,10,1)) +
-  ggplot2::scale_color_manual(values = c("Mixed"="#7b00e7", "Negative"="#db370e", "Neutral"="grey", "Positive"="#208600")) +
-  ggplot2::geom_text(data=label_data, aes(label=sentiment_category), nudge_x=-0.5, hjust=0.75, vjust = 0, size = 5, fontface = "bold") +
-  ggplot2::labs(
-    x = "SURVEY ITEM RATING (0-10)",
-    y = "AVERAGE PROBABILITY OF SENTIMENT CATEGORY",
-    title = "Validation of zero-shot sentiment classification",
-    color = ""
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "none",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
     plot.title.position = "plot",
-    plot.caption.position =  "plot"
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
 
+ggplot(ratings, aes(Score, avg_sentiment_score, colour = sentiment_category)) +
+  geom_line(linewidth = 1.15) +
+  geom_point(aes(shape = sentiment_category), size = 2.8) +
+  geom_segment(data = ends, aes(xend = 10.65, yend = label_y), linewidth = 0.55) +
+  geom_text(data = ends, aes(x = 10.8, y = label_y, label = sentiment_category),
+            hjust = 0, fontface = "bold", size = 4.5) +
+  scale_colour_manual(values = c(Positive = teal, Negative = "#AF471F",
+                                 Mixed = "#69479B", Neutral = slate)) +
+  scale_shape_manual(values = c(Positive = 16, Negative = 17, Mixed = 15, Neutral = 18)) +
+  scale_x_continuous(breaks = 0:10, limits = c(-0.2, 13.25), expand = c(0, 0)) +
+  scale_y_continuous(breaks = (0:6) / 10, labels = scales::label_percent(),
+                     limits = c(0, 0.6), expand = c(0, 0.012)) +
+  labs(title = "Positive sentiment leads at ratings of 9 and 10",
+       subtitle = "Average probability the model assigns to each sentiment",
+       x = "Survey item rating", y = NULL) +
+  style +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
 ```
 
-![](./sentiment-analysis-validation/unnamed-chunk-1-1.png)
+![Mixed sentiment leads at ratings 1 through 8. Positive sentiment rises from 20% at 8 to 38% at 9 and 55% at 10.](./sentiment-analysis-validation/unnamed-chunk-1-1.png)
 
 Seems like I can add another useful tool to my toolbox. If you are interested in trying it out, you can use a short code snippet below for it.
 
@@ -103,7 +105,7 @@ df['sentiment_score_mixed'] = prediction.apply(lambda x: x['scores'][x['labels']
 - [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
 - [[topic-analysis-with-genai|Creating new candidate topic labels on the fly during topic analysis with GenAI]]
 - [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
-- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 <!-- RELATED:END -->
 
 ---

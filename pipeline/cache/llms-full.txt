@@ -13484,17 +13484,14 @@ data = pd.DataFrame(np.random.normal(0, 1, (10000, 7)), columns=[f'var{i+1}' for
 for col in data.columns:
     data[col] = data[col].rank(pct=True)
 
-# creating two new columns: 'Performance with normal distribution' and 'Performance with power-law distribution'
-data['Performance with normal distribution'] = data.sum(axis=1)
-data['Performance with power-law distribution'] = data.prod(axis=1)
+# Use only the seven skills for both scoring rules.
+skills = data.copy()
+data["sum"] = skills.sum(axis=1)
+data["product"] = skills.prod(axis=1)
 
-# creating a skill profile combining some excessive highs and lows with the middle grounds
-profile = [1,	0.95,	0.6,	0.4,	0.5,	0.05,	0.025]
+profile = [1, 0.95, 0.6, 0.4, 0.5, 0.05, 0.025]
 profile_normal = sum(profile)
-profile_normal_pct = np.round(percentileofscore(data['Performance with normal distribution'], profile_normal), 1)
 profile_powerlaw = np.prod(profile)
-profile_powerlaw_pct = np.round(percentileofscore(data['Performance with power-law distribution'], profile_powerlaw), 1)
-
 ```
 
 As you can see in the charts attached, the sim seems to support the notion that excessive strengths in the presence of excessive weaknesses help much more under the assumption of normally distributed performance.
@@ -13502,80 +13499,69 @@ As you can see in the charts attached, the sim seems to support the notion that 
 ```python
 from plotnine import *
 
-# plotting the normal performance distribution
-plot = (
-  ggplot(data) +
-  aes(x='Performance with normal distribution') +
-  geom_density(fill = 'grey', color = "white", alpha = 0.7) +
-  geom_vline(xintercept = profile_normal, linetype = "dashed") +
-  geom_text(
-    label=f"A skill profile combining some excessive highs\nand lows with the middle grounds\n(corresponding to {profile_normal_pct} percentile)",
-    x=profile_normal + 0.13,
-    y = 0.45,
-    ha = 'left',
-    size = 13
-    ) +
-  labs(
-    title="Performance with normal distribution",
-    x = 'Performance',
-    y = 'Density'
-  ) +
-  theme_bw()+
-  theme(
-    plot_title = element_text(size=20, margin={'b': 12}, ha='left'),
-    axis_title_x = element_text(size=15, margin={'t': 15}),
-    axis_title_y = element_text(size=15, margin={'r': 15}),
-    axis_text_x = element_text(size=10),
-    axis_text_y = element_text(size=10),
-    panel_grid_major = element_blank(),
-    panel_grid_minor = element_blank(),
-    figure_size=(13, 6)
-  )
+
+def performance_chart(scores, score, title, xlabel, bins, ticks, labels, note, upper=None):
+    rank = percentileofscore(scores, score)
+    # Use a common 0–100 percentile scale above each distribution.
+    left, right = bins[0], bins[-1]
+    marker = left + rank / 100 * (right - left)
+    counts, _ = np.histogram(scores.clip(upper=upper), bins)
+    bars = pd.DataFrame({"start": bins[:-1], "end": bins[1:],
+                         "share": 100 * counts / len(scores)})
+    high = bars["share"].max()
+    teal, ink = "#006D59", "#182F3B"
+    return (
+        ggplot(bars)
+        + geom_rect(aes(xmin="start", xmax="end", ymax="share"),
+                    ymin=0, fill="#94B9C9", color="white", size=0.25)
+        + annotate("segment", x=score, xend=score, y=0, yend=1.07*high,
+                   color=teal, size=1.2)
+        + annotate("segment", x=left, xend=right, y=1.4*high, yend=1.4*high,
+                   color="#DCE5E9", size=2)
+        + annotate("segment", x=left, xend=marker, y=1.4*high, yend=1.4*high,
+                   color=teal, size=2)
+        + annotate("point", x=marker, y=1.4*high, color=teal, size=3.5)
+        + annotate("text", x=left, y=1.6*high, ha="left", size=12, color=teal,
+                   fontweight="bold", label=f"Profile ranks above {rank:.1f}% of 10,000 simulated people")
+        + annotate("text", x=left, y=1.235*high, label="0%", ha="left", size=10)
+        + annotate("text", x=right, y=1.235*high, label="100%", ha="right", size=10)
+        + scale_x_continuous(breaks=ticks, labels=labels, expand=(0.012, 0))
+        + scale_y_continuous(breaks=np.arange(0, high + 0.1, 2 if high < 20 else 10),
+                             labels=lambda v: [f"{n:.0f}%" for n in v], expand=(0.02, 0))
+        + labs(title=title, x=xlabel, y="Share of people", caption=note)
+        + theme_minimal()
+        + theme(figure_size=(6.9, 4.65), dpi=192,
+                plot_title=element_text(size=16, weight="bold", color=ink, ha="left"),
+                axis_text=element_text(size=11, color=ink),
+                axis_title=element_text(size=12, color=ink),
+                plot_caption=element_text(size=10, color=teal, ha="left"),
+                panel_grid_major_x=element_blank(), panel_grid_minor=element_blank())
+    )
+
+plot = performance_chart(
+    data["sum"], profile_normal, "Adding skills puts the profile near the middle",
+    "Sum of skill scores", np.linspace(0, 7, 36), range(8), list(map(str, range(8))),
+    f"Green line = profile score of {profile_normal:.3f}. Each bar spans 0.2 points."
 )
-
-print(plot)
-
+plot.draw(show=True)
 ```
 
-![](./strength-based-development-and-distributions/normal-performance-distribution-1.png)
+![The sum of the seven skills is 3.525. This profile outranks 51.3% of simulated people.](./strength-based-development-and-distributions/normal-performance-distribution-1.png)
 
 ```python
-# plotting the power-law performance distribution
-plot = (
-  ggplot(data) +
-  aes(x='Performance with power-law distribution') +
-  geom_density(fill = 'grey', color = "white", alpha = 0.7) +
-  geom_vline(xintercept = profile_powerlaw, linetype = "dashed") +
-  geom_text(
-    label=f"A skill profile combining some excessive highs and lows with the middle grounds\n(corresponding to {profile_powerlaw_pct} percentile)",
-    x=profile_powerlaw + 0.05,
-    y = 50,
-    ha = 'left',
-    size = 13
-    ) +
-  labs(
-    title="Performance with power-law distribution",
-    x = 'Performance',
-    y = 'Density'
-  ) +
-  theme_bw()+
-  theme(
-    plot_title = element_text(size=20, margin={'b': 12}, ha='left'),
-    axis_title_x = element_text(size=15, margin={'t': 15}),
-    axis_title_y = element_text(size=15, margin={'r': 15}),
-    axis_text_x = element_text(size=10),
-    axis_text_y = element_text(size=10),
-    panel_grid_major = element_blank(),
-    panel_grid_minor = element_blank(),
-    figure_size=(13, 6),
-  )
+# Group all scores of 0.05 or more in the final bar to keep the long tail visible.
+upper = 0.05
+plot = performance_chart(
+    data["product"], profile_powerlaw,
+    "Multiplying skills puts it in the bottom quarter",
+    "Product of skill scores", np.linspace(0, 0.052, 27),
+    [0, 0.01, 0.02, 0.03, 0.04, 0.051], ["0", "0.01", "0.02", "0.03", "0.04", "0.05+"],
+    f"Green line = {profile_powerlaw:.7f}. Bars span 0.002, except for the open last bin.", upper=upper
 )
-
-print(plot)
-
+plot.draw(show=True)
 ```
 
-![](./strength-based-development-and-distributions/powerlaw-performance-distribution-3.png)
+![The product of the same seven skills is 0.0001425. This profile outranks 22.4% of simulated people.](./strength-based-development-and-distributions/powerlaw-performance-distribution-3.png)
 
 Given these results, one should feel motivated to identify among the mix of factors affecting one's performance those with multiplicative effect and try to bring them at least to the average level. The question is how one can easily identify which these are. Any tips?
 
@@ -13930,77 +13916,101 @@ Using the UMAP 2D projection of the prediction explanations and predicted probab
 ```python
 import umap
 import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme(style="white")
 
-# visualizing the personas using UMAP
-# initializing and fitting UMAP
-reducer = umap.UMAP(n_components=2, n_neighbors=50, min_dist=0.01, metric='euclidean', random_state=1979, n_jobs=1)
+# Reproduced with umap-learn 0.5.4, hdbscan 0.8.33, scikit-learn 1.3.0,
+# xgboost 1.7.6, lime 0.2.0.1 and numpy 1.25.2. UMAP can vary across systems.
+reducer = umap.UMAP(n_components=2, n_neighbors=50, min_dist=0.01,
+                    metric="euclidean", random_state=1979, n_jobs=1)
 embedding = reducer.fit_transform(explanations_scaled)
 
-# plotting the explanations and predicted probability in 2D scatterplot
-plt.close()
-plt.figure(figsize=(12, 8))
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c='lightblue', s=50, alpha=0.5)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
-plt.show()
+# Draw all three views with the same limits and aspect ratio.
+ink = "#182F3B"
+x, y = embedding.T
 
+def persona_map(title, subtitle):
+    fig = plt.figure(figsize=(6.9, 4.65))
+    fig.text(0.02, 0.91, title, size=15, color=ink, weight="bold")
+    fig.text(0.02, 0.835, subtitle, size=11, color="#395160")
+    ax = fig.add_axes([0.01, 0.14, 0.98, 0.66])
+    ax.set(xlim=(x.min()-0.7, x.max()+0.7), ylim=(y.min()-0.7, y.max()+0.7))
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+    return fig, ax
+
+fig, ax = persona_map("Who gets similar predictions for similar reasons?",
+                      "Each dot represents one of 2,000 simulated employees.")
+ax.scatter(x, y, s=12, c="#176984", alpha=0.48, linewidths=0)
+fig.text(0.02, 0.05, "UMAP groups nearby points by predicted probability and LIME explanations.",
+         size=10, color=ink)
+plt.show()
 ```
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-6-1.png)
+![UMAP shows 2,000 employees grouped by predicted probability of high performance and the features driving each prediction.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-6-1.png)
 
 A clustering algorithm, such as HDBSCAN, can help us identify the clusters.
 
 ```python
 import hdbscan
-import matplotlib.patches as mpatches
 
-# HDBSCAN clustering
-clusterer = hdbscan.HDBSCAN(min_cluster_size=25, min_samples=10, cluster_selection_epsilon=0.3, prediction_data=True)
+# HDBSCAN assigns -1 to observations outside the clusters.
+clusterer = hdbscan.HDBSCAN(min_cluster_size=25, min_samples=10,
+                             cluster_selection_epsilon=0.3, prediction_data=True)
 clusterer.fit(embedding)
-clusters = clusterer.labels_
+clusters = clusterer.labels_.copy()
 
-# adding the cluster labels to the dataframe
-explanations_df['cluster'] = clusters
+# Preserve the original numbering when HDBSCAN exchanges groups 3 and 5.
+# Group 5 has a negative median LIME contribution from feature 0.
+if explanations_df.loc[clusters == 3, "feature_0"].median() < 0:
+    clusters = np.select([clusters == 3, clusters == 5], [5, 3], default=clusters)
+explanations_df["cluster"] = clusters
 
-# plotting the clusters
-plt.close()
-plt.figure(figsize=(12, 8))
-cmap = plt.cm.get_cmap('tab20')
-norm = plt.Normalize(clusters.min(), clusters.max())
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c=clusters, s=50, cmap=cmap, norm=norm, alpha=0.5)
-patches = [mpatches.Patch(color=cmap(norm(i)), label=f'Cluster {i}') for i in np.unique(clusters)]
-plt.legend(handles=patches, fontsize=12)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities. The clusters were identified using HDBSCAN.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
+def label_groups(ax, highlight=()):
+    # Offsets in points keep the labels clear of the observations in this projection.
+    offsets = {0: (31, 33), 1: (-27, -18), 2: (-31, 6), 3: (26, -6),
+               4: (-24, 4), 5: (25, -5), 6: (-36, 0), 7: (40, 4)}
+    for group in np.unique(clusters[clusters >= 0]):
+        center = np.median(embedding[clusters == group], axis=0)
+        focus = group in highlight
+        ax.annotate(str(group), center, xytext=offsets.get(group, (0, 0)),
+                    textcoords="offset points", ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", color=ink, lw=0.9, shrinkB=4),
+                    weight="bold", size=12, color="white" if focus else ink,
+                    bbox=dict(boxstyle="circle,pad=0.24", ec="white" if focus else ink,
+                              fc=ink if focus else "white", lw=1.2))
+
+fig, ax = persona_map("Eight groups emerge from the same map",
+                      "Numbers identify the groups used in the tables below.")
+colors = ["#276086", "#8A4F96", "#CB632E", "#266B94",
+          "#04735F", "#A4464F", "#CB7329", "#398979"]
+for group, color in enumerate(colors):
+    mask = clusters == group
+    ax.scatter(x[mask], y[mask], s=12, color=color, alpha=0.72, linewidths=0)
+out = clusters == -1
+ax.scatter(x[out], y[out], marker="x", s=20, color=ink, linewidths=1)
+label_groups(ax)
+fig.text(0.02, 0.05, f"×   HDBSCAN left {out.sum()} people unassigned (group −1).",
+         size=11, color=ink)
 plt.show()
-
 ```
 There seem to be about eight clusters and some outliers (cluster -1). Let's look at how they differ in terms of predicted probabilities. According to the chart below, there appear to be four clusters with increased predicted probabilities (clusters 3, 5, 6, and 7), three with decreased predicted probabilities (clusters 0, 2, and 4), and one with more mixed predictions (cluster 1).
 
 ```python
-import matplotlib.colorbar as colorbar
+from matplotlib.ticker import PercentFormatter
 
-# plotting the distribution of probability of positive classes
-plt.close()
-plt.figure(figsize=(12, 8))
-scatter = plt.scatter(embedding[:, 0], embedding[:, 1], c=y_pred_proba, cmap='viridis', s=50, alpha = 0.5)
-plt.title('People with similar predictions and similar prediction drivers\n', fontsize=24)
-plt.figtext(0.05, 0.05, "UMAP projection of the LIME prediction explanations and predicted probabilities.", wrap=True, horizontalalignment='left', fontsize=12)
-plt.tick_params(axis='x', which='both', bottom=False, top=False, labelbottom=False)
-plt.tick_params(axis='y', which='both', left=False, right=False, labelleft=False)
-cbar = plt.colorbar(scatter)
-cbar.set_label('Predicted class probability', rotation=270, labelpad=15)
+fig, ax = persona_map("Groups 0, 2 and 4 have the lowest predictions",
+                      "Color shows the predicted probability of high performance.")
+points = ax.scatter(x, y, c=y_pred_proba, cmap="viridis", vmin=0, vmax=1,
+                    s=12, linewidths=0)
+label_groups(ax, highlight=(0, 2, 4))
+bar = fig.colorbar(points, cax=fig.add_axes([0.18, 0.095, 0.64, 0.035]),
+                   orientation="horizontal", ticks=np.linspace(0, 1, 5),
+                   format=PercentFormatter(1, decimals=0))
+bar.outline.set_visible(False)
+bar.ax.tick_params(length=0, labelsize=10, colors=ink)
 plt.show()
-
 ```
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-8-5.png)
+![Groups 0, 2 and 4 have the lowest median predicted probabilities of high performance at 13%, 22% and 34%.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-8-5.png)
 
 Now we can check for the selected clusters which features and in which direction most affect their respective predicted probabilities. For example, we can see from the table below that the clusters with lower predicted probabilities (clusters 0, 2 and 4) are driven either by the respective values in features 6 and 9 (cluster 0), or by the respective values in features 0, 3, 7 and 9 (cluster 2), or by the respective values in feature 0 (cluster 4).
 
@@ -14037,7 +14047,7 @@ DT::datatable(
 
 ```
 
-<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.05</td><td>-0.03</td><td>0</td><td>-0.01</td><td>0.01</td><td>0</td><td>0.08</td><td>0.03</td><td>0.01</td><td>-0.02</td><td>0.76</td></tr><tr><td>0</td><td>0.04</td><td>-0.02</td><td>0</td><td>0.02</td><td>-0.01</td><td>0</td><td>-0.18</td><td>0</td><td>0</td><td>-0.08</td><td>0.13</td></tr><tr><td>1</td><td>0.05</td><td>0.03</td><td>0</td><td>-0.02</td><td>0.02</td><td>0</td><td>0.05</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.67</td></tr><tr><td>2</td><td>-0.12</td><td>0.01</td><td>-0.02</td><td>-0.03</td><td>0.01</td><td>0</td><td>0.07</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.22</td></tr><tr><td>3</td><td>0.03</td><td>0.03</td><td>0.06</td><td>0</td><td>0.02</td><td>0</td><td>0.06</td><td>0</td><td>0</td><td>0.05</td><td>0.81</td></tr><tr><td>4</td><td>-0.12</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.02</td><td>0</td><td>0.04</td><td>0.34</td></tr><tr><td>5</td><td>-0.12</td><td>0</td><td>0.06</td><td>0</td><td>-0.01</td><td>0</td><td>0.07</td><td>0</td><td>0.02</td><td>0.05</td><td>0.86</td></tr><tr><td>6</td><td>0.04</td><td>0</td><td>-0.01</td><td>0.02</td><td>0.01</td><td>0</td><td>0.07</td><td>0.02</td><td>0.03</td><td>0.05</td><td>0.85</td></tr><tr><td>7</td><td>0.04</td><td>0</td><td>-0.02</td><td>0</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.01</td><td>-0.01</td><td>0.04</td><td>0.67</td></tr></tbody></table></div></div>
+<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.04</td><td>0.03</td><td>-0.01</td><td>0.02</td><td>0</td><td>0</td><td>0.04</td><td>0</td><td>0.02</td><td>0.06</td><td>0.82</td></tr><tr><td>0</td><td>0.04</td><td>-0.02</td><td>0</td><td>0.02</td><td>-0.01</td><td>0</td><td>-0.18</td><td>0</td><td>0</td><td>-0.08</td><td>0.13</td></tr><tr><td>1</td><td>0.05</td><td>0.03</td><td>0</td><td>-0.02</td><td>0.02</td><td>0</td><td>0.05</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.67</td></tr><tr><td>2</td><td>-0.12</td><td>0.01</td><td>-0.02</td><td>-0.03</td><td>0.01</td><td>0</td><td>0.07</td><td>-0.03</td><td>0.01</td><td>-0.04</td><td>0.22</td></tr><tr><td>3</td><td>0.03</td><td>0.03</td><td>0.06</td><td>0</td><td>0.02</td><td>0</td><td>0.06</td><td>0</td><td>0</td><td>0.05</td><td>0.81</td></tr><tr><td>4</td><td>-0.12</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.02</td><td>0</td><td>0.04</td><td>0.34</td></tr><tr><td>5</td><td>-0.12</td><td>0</td><td>0.06</td><td>0</td><td>-0.01</td><td>0</td><td>0.07</td><td>0</td><td>0.02</td><td>0.05</td><td>0.86</td></tr><tr><td>6</td><td>0.04</td><td>-0.01</td><td>-0.01</td><td>0.01</td><td>0.01</td><td>0</td><td>0.08</td><td>0.02</td><td>0.03</td><td>0.05</td><td>0.84</td></tr><tr><td>7</td><td>0.04</td><td>0</td><td>-0.02</td><td>0</td><td>-0.01</td><td>0</td><td>0.06</td><td>0.01</td><td>-0.01</td><td>0.04</td><td>0.67</td></tr></tbody></table></div></div>
 Combined with information on the median values of these specific features, we can get a good idea of the people who tend to under-perform and "why". For example, people in cluster 0 score too high in feature 6 and too low in feature 9; people in cluster 2 score too low in features 0, 3, 7 and 9; and people in cluster 4 score too low in features 0. Given these differences, it would be useful to consider different approaches to try to improve the sales performance of people based on information about which persona they belong to. We could also repeat a similar analysis for clusters with higher predicted probabilities to see which combination of features tends to be associated with higher performance.
 
 ```python
@@ -14081,12 +14091,12 @@ DT::datatable(
 
 ```
 
-<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.67</td><td>-0.34</td><td>-0.97</td><td>0.06</td><td>-1.02</td><td>-1.32</td><td>-1.27</td><td>-1.09</td><td>0.61</td><td>0.11</td><td>0.76</td></tr><tr><td>0</td><td>0.41</td><td>-0.91</td><td>-0.01</td><td>2.19</td><td>0.09</td><td>1.53</td><td>3.72</td><td>-0.19</td><td>1.47</td><td>-1.28</td><td>0.13</td></tr><tr><td>1</td><td>0.31</td><td>1.21</td><td>-1.4</td><td>-1.55</td><td>-1.47</td><td>-2.15</td><td>-1.94</td><td>-3.08</td><td>1.24</td><td>-0.45</td><td>0.67</td></tr><tr><td>2</td><td>-2.21</td><td>0.22</td><td>0.27</td><td>-2.2</td><td>-1.53</td><td>-2.49</td><td>-0.83</td><td>-3.54</td><td>1.67</td><td>-0.56</td><td>0.22</td></tr><tr><td>3</td><td>-0.45</td><td>1.04</td><td>3.76</td><td>0.1</td><td>-1.89</td><td>1.14</td><td>-1.69</td><td>1.25</td><td>-0.34</td><td>1.53</td><td>0.81</td></tr><tr><td>4</td><td>-1.94</td><td>-0.32</td><td>1.81</td><td>-1.08</td><td>-0.26</td><td>-0.72</td><td>-0.93</td><td>-0.32</td><td>0.21</td><td>0.88</td><td>0.34</td></tr><tr><td>5</td><td>-1.88</td><td>-0.07</td><td>3.86</td><td>-0.06</td><td>-0.33</td><td>1.14</td><td>-0.63</td><td>2.03</td><td>-1.36</td><td>1.32</td><td>0.86</td></tr><tr><td>6</td><td>0.1</td><td>-0.12</td><td>0.68</td><td>1.81</td><td>-0.97</td><td>-0.4</td><td>-0.44</td><td>-0.5</td><td>2.27</td><td>1.4</td><td>0.85</td></tr><tr><td>7</td><td>-0.11</td><td>-0.06</td><td>0.44</td><td>0.47</td><td>-0.34</td><td>-0.42</td><td>-1.17</td><td>0.49</td><td>0.27</td><td>1.17</td><td>0.67</td></tr></tbody></table></div></div>
+<div class="data-table-preview"><p>Showing 9 of 9 rows and all 12 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2023-11-09-personas-based-on-ml-local-interpretation-algos/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>cluster</th><th>feature_0</th><th>feature_1</th><th>feature_2</th><th>feature_3</th><th>feature_4</th><th>feature_5</th><th>feature_6</th><th>feature_7</th><th>feature_8</th><th>feature_9</th><th>predicted_class_proba</th></tr></thead><tbody><tr><td>-1</td><td>0.24</td><td>-0.01</td><td>-0.16</td><td>2.41</td><td>0.23</td><td>0.44</td><td>0.54</td><td>1.26</td><td>1.53</td><td>1.6</td><td>0.82</td></tr><tr><td>0</td><td>0.41</td><td>-0.91</td><td>-0.01</td><td>2.19</td><td>0.09</td><td>1.53</td><td>3.72</td><td>-0.19</td><td>1.47</td><td>-1.28</td><td>0.13</td></tr><tr><td>1</td><td>0.31</td><td>1.21</td><td>-1.4</td><td>-1.55</td><td>-1.47</td><td>-2.15</td><td>-1.94</td><td>-3.08</td><td>1.24</td><td>-0.45</td><td>0.67</td></tr><tr><td>2</td><td>-2.21</td><td>0.22</td><td>0.27</td><td>-2.2</td><td>-1.53</td><td>-2.49</td><td>-0.83</td><td>-3.54</td><td>1.67</td><td>-0.56</td><td>0.22</td></tr><tr><td>3</td><td>-0.45</td><td>1.06</td><td>3.76</td><td>0.1</td><td>-1.86</td><td>1.14</td><td>-1.69</td><td>1.26</td><td>-0.34</td><td>1.53</td><td>0.81</td></tr><tr><td>4</td><td>-1.94</td><td>-0.32</td><td>1.81</td><td>-1.08</td><td>-0.26</td><td>-0.72</td><td>-0.93</td><td>-0.32</td><td>0.21</td><td>0.88</td><td>0.34</td></tr><tr><td>5</td><td>-1.88</td><td>-0.07</td><td>3.86</td><td>-0.06</td><td>-0.33</td><td>1.14</td><td>-0.63</td><td>2.03</td><td>-1.36</td><td>1.32</td><td>0.86</td></tr><tr><td>6</td><td>-0.18</td><td>-0.17</td><td>0.88</td><td>1.65</td><td>-1.41</td><td>-0.57</td><td>-0.63</td><td>-0.66</td><td>2.16</td><td>1.38</td><td>0.84</td></tr><tr><td>7</td><td>-0.12</td><td>-0.07</td><td>0.43</td><td>0.45</td><td>-0.33</td><td>-0.47</td><td>-1.14</td><td>0.49</td><td>0.29</td><td>1.16</td><td>0.67</td></tr></tbody></table></div></div>
 Maybe you'll find the method described here useful in one of your ML projects. Happy data sleuthing 🙂
 
 ## Figures
 
-![](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-7-3.png)
+![HDBSCAN identifies eight groups numbered 0 to 7. Crosses mark the 36 unassigned observations coded as minus one.](./personas-based-on-ml-local-interpretation-algos/unnamed-chunk-7-3.png)
 
 
 ---
@@ -14110,55 +14120,57 @@ So, how did the model do? As the attached chart shows, the average sentiment cla
 
 ```r
 library(tidyverse)
-library(readr)
 
-mydata <- readr::read_csv("./mydata.csv")
+ratings <- read_csv("./mydata.csv", show_col_types = FALSE) %>%
+  filter(!is.na(Score))
+ends <- ratings %>%
+  filter(Score == 10) %>%
+  mutate(label_y = case_when(
+    sentiment_category == "Mixed" ~ 0.226,
+    sentiment_category == "Neutral" ~ 0.150,
+    TRUE ~ avg_sentiment_score
+  ))
 
-label_data <- mydata %>%
-  dplyr::group_by(sentiment_category) %>%
-  dplyr::slice(1)
-
-mydata %>%
-  ggplot2::ggplot(aes(x = Score, y = avg_sentiment_score, color = sentiment_category)) +
-  ggplot2::geom_line(linewidth = 1.5) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::scale_y_continuous(limits = c(0,NA), breaks = seq(0,1,0.1)) +
-  ggplot2::scale_x_continuous(limits = c(-1,10), breaks = seq(0,10,1)) +
-  ggplot2::scale_color_manual(values = c("Mixed"="#7b00e7", "Negative"="#db370e", "Neutral"="grey", "Positive"="#208600")) +
-  ggplot2::geom_text(data=label_data, aes(label=sentiment_category), nudge_x=-0.5, hjust=0.75, vjust = 0, size = 5, fontface = "bold") +
-  ggplot2::labs(
-    x = "SURVEY ITEM RATING (0-10)",
-    y = "AVERAGE PROBABILITY OF SENTIMENT CATEGORY",
-    title = "Validation of zero-shot sentiment classification",
-    color = ""
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "none",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
     plot.title.position = "plot",
-    plot.caption.position =  "plot"
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
 
+ggplot(ratings, aes(Score, avg_sentiment_score, colour = sentiment_category)) +
+  geom_line(linewidth = 1.15) +
+  geom_point(aes(shape = sentiment_category), size = 2.8) +
+  geom_segment(data = ends, aes(xend = 10.65, yend = label_y), linewidth = 0.55) +
+  geom_text(data = ends, aes(x = 10.8, y = label_y, label = sentiment_category),
+            hjust = 0, fontface = "bold", size = 4.5) +
+  scale_colour_manual(values = c(Positive = teal, Negative = "#AF471F",
+                                 Mixed = "#69479B", Neutral = slate)) +
+  scale_shape_manual(values = c(Positive = 16, Negative = 17, Mixed = 15, Neutral = 18)) +
+  scale_x_continuous(breaks = 0:10, limits = c(-0.2, 13.25), expand = c(0, 0)) +
+  scale_y_continuous(breaks = (0:6) / 10, labels = scales::label_percent(),
+                     limits = c(0, 0.6), expand = c(0, 0.012)) +
+  labs(title = "Positive sentiment leads at ratings of 9 and 10",
+       subtitle = "Average probability the model assigns to each sentiment",
+       x = "Survey item rating", y = NULL) +
+  style +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
 ```
 
-![](./sentiment-analysis-validation/unnamed-chunk-1-1.png)
+![Mixed sentiment leads at ratings 1 through 8. Positive sentiment rises from 20% at 8 to 38% at 9 and 55% at 10.](./sentiment-analysis-validation/unnamed-chunk-1-1.png)
 
 Seems like I can add another useful tool to my toolbox. If you are interested in trying it out, you can use a short code snippet below for it.
 
@@ -14299,11 +14311,10 @@ with pm.Model() as participationModel:
   obs = pm.Binomial("obs", p=p, n=nominated, observed=participated)
 
   # running mcmc
-  idata = pm.sample(3000, tune=500, chains=3, cores=1)
+  idata = pm.sample(10000, tune=1000, chains=4, cores=1, random_seed=2025)
 
   # generating posterior predictive sample
   participationModelPosterior = pm.sample_posterior_predictive(idata, extend_inferencedata=True)
-
 ```
 
 
@@ -14318,8 +14329,49 @@ import arviz as az
 
 # tabular and visual summary of the posterior probability distribution of the p parameter value
 az.summary(idata).round(2)
-az.plot_posterior(idata, hdi_prob=.95, show=True)
 
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter, StrMethodFormatter
+
+def posterior_chart(draws, title, xlabel, percent=False, rollout=False):
+    x = np.asarray(draws).ravel()
+    if rollout:
+        lo, center, hi = np.quantile(x, [0.25, 0.5, 0.75])
+        summary = f"Median {center:,.0f}   ·   Middle 50% from {lo:,.0f} to {hi:,.0f}   ·   Mean {x.mean():,.0f}"
+    else:
+        lo, hi = az.hdi(x, hdi_prob=0.95)
+        center = x.mean()
+        fmt = ".1%" if percent else ".2f"
+        summary = (f"Mean {center:{fmt}}   ·   95% HDI from {lo:{fmt}} to {hi:{fmt}}")
+
+    ink, teal = "#182F3B", "#006D59"
+    fig, ax = plt.subplots(figsize=(6.9, 4.25))
+    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.23, top=0.77)
+    fig.text(0.02, 0.91, title, fontsize=15, color=ink, weight="bold")
+    fig.text(0.02, 0.825, summary, fontsize=12, color=teal, weight="bold")
+    # Include the exact interval boundaries among the histogram edges.
+    edges = np.unique(np.r_[np.linspace(x.min(), x.max(), 43), lo, hi])
+    heights, _, bars = ax.hist(x, bins=edges, density=True, color="#C6D5DD")
+    for bar, left, right in zip(bars, edges[:-1], edges[1:]):
+        if left >= lo and right <= hi:
+            bar.set_facecolor("#6FBBAE")
+    ax.axvline(center, color=teal, lw=2)
+    ax.spines[:].set_visible(False)
+    ax.set_yticks([])
+    ax.tick_params(length=0, colors=ink, labelsize=11, pad=6)
+    if percent:
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    if rollout:
+        ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    ax.set_xlabel(xlabel, fontsize=11, color=ink, labelpad=7)
+    foot = ("Shading shows uncertainty in the expected total for 1,500 nominees."
+            if rollout else "Shading marks the 95% highest density interval of the posterior.")
+    fig.text(0.02, 0.03, foot, fontsize=10, color="#435969")
+    plt.show()
+
+posterior_chart(idata.posterior["p"], "How many nominees will take part?",
+                "Probability of participation", percent=True)
 ```
 
 The second model then suggests that program participants brought in an average of 1.7 to 2.5 referrals.
@@ -14336,11 +14388,10 @@ with pm.Model() as referralModel:
   y_obs = pm.Poisson('y_obs', mu=lambda_, observed=participants['referrals'])
 
   # running mcmc
-  trace = pm.sample(3000, tune=500, chains=3, cores=1)
+  trace = pm.sample(10000, tune=1000, chains=4, cores=1, random_seed=2027)
 
   # generating posterior predictive sample
   referralModelPosterior = pm.sample_posterior_predictive(trace, extend_inferencedata=True)
-
 ```
 
 
@@ -14351,53 +14402,38 @@ with pm.Model() as referralModel:
 # posterior predictive check
 #az.plot_ppc(referralModelPosterior, num_pp_samples=500, random_seed=7, alpha=0.3, textsize=14, kind='kde', show=True)
 
-# tabular and visual summary of the posterior probability distribution of the p parameter value
+# tabular and visual summary of the posterior probability distribution of the referral rate
 az.summary(trace).round(2)
-az.plot_posterior(trace, hdi_prob=.95, show=True)
 
+posterior_chart(trace.posterior["lambda"], "How many referrals per participant?",
+                "Expected referrals per participant")
 ```
 
 We can now sample the posterior distributions of the parameters `p` and `lambda`, insert them into the dataframe, and for each row/combination calculate the expected number of referrals brought in by participating employees when the program is rolled out to the entire population of 1500 employees. As you can see below, using the IQR, our CHRO can expect recruiters to reach 790 to 990 potential candidates once the new company-wide referral program is in place.
 
 
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme(style="white")
-
-# sampling from the posterior distribution the parameters p and lambda
+# Pair independent draws from the two posterior distributions.
 posterior = pd.DataFrame({
-    'p': idata['posterior']['p'].values.flatten(),
-    'lambda': trace['posterior']['lambda'].values.flatten()
+    "p": idata.posterior["p"].values.ravel(),
+    "lambda": trace.posterior["lambda"].values.ravel()
 })
+posterior["expectedReferrals"] = 1500 * posterior["p"] * posterior["lambda"]
 
-# computing expected number of referrals with 1500 nominees
-posterior['expectedReferrals'] = 1500*posterior['p']*posterior['lambda']
-
-# computing summary statistics
-m = posterior['expectedReferrals'].mean().round(1)
-Q1 = np.percentile(posterior['expectedReferrals'], 25).round(1)
-Q2 = np.percentile(posterior['expectedReferrals'], 50).round(1)
-Q3 = np.percentile(posterior['expectedReferrals'], 75).round(1)
-
-# visualizing results
-sns.histplot(posterior['expectedReferrals'], bins=30, kde=True, color='#5b7db6').set(xlabel ="Number of new referrals", ylabel = "Count")
-plt.gcf().suptitle('Expected referrals for program rollout to all 1500 employees', fontsize=13)
-plt.gca().set_title(f'Mean={m}, Q1={Q1}, Median={Q2}, Q3={Q3}', fontsize=10)
-plt.show()
-
+posterior_chart(posterior["expectedReferrals"],
+                "Expected referrals for 1,500 nominees",
+                "Expected number of referrals", rollout=True)
 ```
 
-![](./bayesian-simulation/unnamed-chunk-6-5.png)
+![Median of 882 expected referrals for 1,500 nominees. The middle half of posterior estimates spans 787 to 988 referrals.](./bayesian-simulation/unnamed-chunk-6-5.png)
 
 And it doesn't have to end there. For example, this estimate can be combined with other inputs, e.g. the cost of a new referral program, the cost of an alternative solution, etc., to make a better informed decision, taking into account the existing uncertainty.
 
 ## Figures
 
-![](./bayesian-simulation/unnamed-chunk-3-1.png)
+![Mean participation probability is about 28%. The 95% highest density interval runs from roughly 21% to 35%.](./bayesian-simulation/unnamed-chunk-3-1.png)
 
-![](./bayesian-simulation/unnamed-chunk-5-3.png)
+![Participants bring in an estimated 2.1 referrals each, with a 95% interval of roughly 1.7 to 2.5.](./bayesian-simulation/unnamed-chunk-5-3.png)
 
 
 ---
@@ -15676,50 +15712,61 @@ datavizDf <- responsesDf %>%
 In the resulting graphs, we quickly see that there is one class of people who often prefer not to give their opinion in an employee survey (Class 2), one class of people with a strongly negative view of their employment experience (Class 4), one class of people with a neutral to slightly negative view of work (Class 1), and one class of people with a neutral to positive view of work (Class 3).
 
 ```r
-# dataviz
-datavizDf %>%
-  ggplot2::ggplot(aes(x = scale, y = p, fill = choice)) +
-  ggplot2::scale_x_discrete(limits = rev) +
-  ggplot2::geom_bar(stat = "identity", position = position_fill(reverse = TRUE)) +
-  ggplot2::scale_fill_manual(values = c("Strongly Disagree"="#c00000","Disagree"="#ed7d31","Neither Agree nor Disagree"="#ffc000","Agree"="#00b050","Strongly Agree"="#4472c4","Prefer Not to Say"="#d9d4d4")) +
-  ggplot2::coord_flip() +
-  ggplot2::facet_wrap(~class,nrow = 2) +
-  ggplot2::labs(
-    x = "",
-    y = "AVERAGE PROBABILITY OF RESPONSE",
-    fill = "",
-    title = "Latent Class Analysis of responses from the employee survey"
-    ) +
-  ggplot2::theme_bw() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    strip.text = element_text(size = 12, face = "bold"),
-    strip.background = element_rect(fill = "white"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    legend.box.margin=margin(0,0,0,0),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
     plot.title.position = "plot",
-    plot.caption.position =  "plot",
-  ) +
-  ggplot2::guides(fill = guide_legend(nrow = 1))
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
+# Keep the six response options in survey order within each bar.
+profiles <- datavizDf %>%
+  mutate(scale = recode(scale, "Proc.Justice" = "Procedural justice",
+                        "Org.Support" = "Org. support",
+                        "Mng.Motivation" = "Mgmt. motivation",
+                        "Quitting Intentions" = "Intent to quit",
+                        "Job Satisfaction" = "Job satisfaction"))
+
+ggplot(profiles, aes(p, scale, fill = choice)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.77) +
+  facet_wrap(~ class, ncol = 2) +
+  scale_x_continuous(breaks = c(0, 0.5, 1), labels = scales::label_percent(),
+                     expand = expansion(mult = c(0, 0.01))) +
+  scale_y_discrete(limits = rev) +
+  scale_fill_manual(
+    values = c("#A74219", "#EDAC76", "#E1E5E8", "#72C3B5", teal, "#544180"),
+    labels = c("Strongly disagree", "Disagree", "Neutral",
+               "Agree", "Strongly agree", "Prefer not to say"),
+    guide = guide_legend(nrow = 2, byrow = TRUE)
+  ) +
+  labs(title = "Class 2 stands out for declining to answer",
+       subtitle = "Average response probability by survey scale and latent class",
+       x = NULL, y = NULL, fill = NULL,
+       caption = "Class sizes count employees assigned to their most likely class.") +
+  style +
+  theme(panel.grid.major = element_blank(),
+        panel.spacing = grid::unit(2.3, "lines"),
+        axis.text.y = element_text(size = 11.5),
+        strip.text = element_text(margin = margin(b = 6, t = 5)),
+        legend.position = "top", legend.justification = "left",
+        legend.margin = margin(0, 0, 6, 0),
+        legend.text = element_text(size = 11.5))
 ```
 
-![](./latent-class-analysis/unnamed-chunk-8-1.png)
+![Four classes of 386, 41, 162 and 243 employees. Class 2 frequently opts out, while Class 4 tends to disagree with positive statements.](./latent-class-analysis/unnamed-chunk-8-1.png)
 
 It would certainly be possible to delve deeper into the results, but for a basic overview of the process of LCA and its outputs, this might be sufficient. If interested, a more detailed introduction to LCA can be found, for example, in [this practitioner's guide](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7746621/).
 
@@ -21838,7 +21885,7 @@ dfAll <- dfWorkLifeBalance %>%
     ) %>%
   # creating new variable month
   dplyr::mutate(
-    month = lubridate::month(date,label = TRUE, abbr = TRUE),
+    month = lubridate::month(date, locale = "C", label = TRUE, abbr = TRUE),
     month = factor(month,
                    levels = c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
                    labels = c("Jan","Feb","Mar","Apr","May", "Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
@@ -21867,7 +21914,6 @@ dfAll <- dfWorkLifeBalance %>%
   dplyr::select(
     date, workLifeBalance, wellBeing, elapsedTime, month, pandemic, elapsedTimeAfterPandemic
     )
-
 ```
 
 
@@ -21939,6 +21985,8 @@ brms::get_prior(
 ```
 
 ```r
+# Fitted with brms 2.23.0 and the cmdstanr backend (CmdStan 2.39.0).
+# To reproduce that setup, run options(brms.backend = "cmdstanr") first.
 # uploading library for Bayesian statistical inference
 library(brms)
 
@@ -21983,7 +22031,6 @@ modelWellBeing <- brms::brm(
   seed = 678910,
   sample_prior = TRUE
   )
-
 ```
 
 
@@ -21994,38 +22041,65 @@ modelWellBeing <- brms::brm(
 Before making any inferences, we should make some sanity checks to be sure that the mechanics of the MCMC algorithm worked well and that we can use generated posterior samples for making inferences about our models’ parameters. There are many ways for doing that, but here we will use only visual check of the MCMC chains. We want plots of these chains look like hairy caterpillar which would indicate convergence of the underlying Markov chain to stationarity and convergence of Monte Carlo estimators to population quantities, respectively. As can be seen in Graph 1 and 2 below, in case of both models we can observe wanted characteristics of the MCMC chains described above. (For additional MCMC diagnostics procedures, see for example [Bayesian Notes](https://jrnold.github.io/bayesian_notes/mcmc-diagnostics.html) from Jeffrey B. Arnold.)
 
 ```r
-# uploading library for plotting Bayesian models
-library(bayesplot)
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
-# plotting the MCMC chains for the modelWorkLifeBalance
-bayesplot::mcmc_trace(
-  modelWorkLifeBalance,
-  facet_args = list(nrow = 6)
-  ) +
-  ggplot2::labs(
-    title = "Plots of the MCMC chains used for estimation of the modelWorkLifeBalance's parameters"
-    )
+# Inspect the four post-warmup chains for each fitted parameter.
+trace_plot <- function(fit, topic) {
+  pars <- c("b_Intercept", "b_elapsedTime", "b_pandemicBeforethepandemicoutbreak",
+            "b_elapsedTimeAfterPandemic", "ar[1]", "sigma", paste0("b_month", month.abb[-1]))
+  labels <- c("Intercept", "Time", "Level contrast", "Slope change",
+              "AR(1)", "Residual SD", month.abb[-1])
+  chains <- posterior::as_draws_df(fit) %>%
+    as_tibble() %>%
+    select(.chain, .iteration, all_of(pars)) %>%
+    pivot_longer(all_of(pars), names_to = "term") %>%
+    mutate(term = factor(term, levels = pars, labels = labels))
 
+  ggplot(chains, aes(.iteration, value, colour = factor(.chain))) +
+    geom_line(linewidth = 0.18, alpha = 0.45) +
+    facet_wrap(~ term, ncol = 3, scales = "free_y") +
+    scale_colour_manual(values = c(teal, "#AD481C", "#65468D", "#3676AE")) +
+    scale_x_continuous(breaks = c(1, 1000, 2000)) +
+    scale_y_continuous(breaks = scales::breaks_pretty(n = 3)) +
+    guides(colour = guide_legend(override.aes = list(linewidth = 1.4, alpha = 1))) +
+    labs(title = paste("MCMC chains for", topic), colour = "Chain",
+         x = "Iteration after warmup", y = NULL) +
+    style +
+    theme(legend.position = "top", legend.justification = "left",
+          axis.text = element_text(size = 10), panel.grid.major.x = element_blank())
+}
+
+trace_plot(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-5-1.png)
+![Traces for all four chains of the work-life balance model overlap across 2,000 post-warmup iterations.](./segmentedregression/unnamed-chunk-5-1.png)
 *Graph 1: Trace plots of Markov chains for individual parameters of the modelWorkLifeBalance.*
 
 <br>
 
 ```r
-# plotting the MCMC chains for the modelWellBeing
-bayesplot::mcmc_trace(
-  modelWellBeing,
-  facet_args = list(nrow = 6)
-  ) +
-  ggplot2::labs(
-    title = "Plots of the MCMC chains used for estimation of the modelWellBeing's parameters"
-    )
-
+trace_plot(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-6-1.png)
+![Four overlapping chains for the well-being model show no sustained separation over 2,000 post-warmup iterations.](./segmentedregression/unnamed-chunk-6-1.png)
 *Graph 2: Trace plots of Markov chains for individual parameters of the modelWellBeing.*
 
 <br>
@@ -22033,44 +22107,48 @@ bayesplot::mcmc_trace(
 It is also important to check how well the models fit the data. We can use for this purpose posterior predictive checks that use specified number of sampled posterior values of models' parameters and show how well the fitted models predict observed data. We can see in Graphs 3 and 4 that both models fit the observed data reasonably well.
 
 ```r
-# investigating modelWorkLifeBalance fit
+# Compare the observed search data with 1,000 replicated series.
+check_fit <- function(fit, topic) {
+  set.seed(12345)
+  sims <- posterior_predict(fit, ndraws = 1000)
+  observed <- fit$data[[all.vars(formula(fit)$formula)[1]]]
+  bw <- bw.nrd0(observed)
+  curve_at <- function(x) density(x, bw = bw, from = 0, to = 100, n = 512)$y
+  curves <- apply(sims, 1, curve_at)
+  limits <- apply(curves, 1, quantile, probs = c(0.05, 0.5, 0.95))
+  data <- tibble(index = seq(0, 100, length.out = 512),
+                 observed = curve_at(observed), low = limits[1, ],
+                 middle = limits[2, ], high = limits[3, ])
 
-# specifying the number of samples
-nsamples = 1000
+  ggplot(data, aes(index)) +
+    geom_ribbon(aes(ymin = low, ymax = high), fill = "#C7DFEA") +
+    geom_line(aes(y = middle, colour = "Simulated median"), linewidth = 0.9,
+              linetype = "dashed") +
+    geom_line(aes(y = observed, colour = "Observed"), linewidth = 1.2) +
+    scale_colour_manual(values = c("Observed" = teal, "Simulated median" = "#3D5672")) +
+    scale_x_continuous(breaks = seq(0, 100, 20)) +
+    labs(title = paste("Model check for", topic),
+         subtitle = "Shading covers the middle 90% of 1,000 simulated densities at each point.",
+         colour = NULL, x = "Google Trends index", y = "Density") +
+    style +
+    theme(legend.position = "top", legend.justification = "left",
+          legend.margin = margin(0, 0, 6, 0), panel.grid.major.x = element_blank())
+}
 
-brms::pp_check(
-  modelWorkLifeBalance,
-  nsamples = nsamples
-  ) +
-  ggplot2::labs(
-    title = stringr::str_glue("Posterior predictive checks for modelWorkLifeBalance (using {nsamples} samples)")
-    )
-
+check_fit(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-7-1.png)
+![Distribution of observed work-life balance search interest compared with 1,000 simulated series and their pointwise 90% ranges.](./segmentedregression/unnamed-chunk-7-1.png)
 *Graph 3: Posterior predictive checks comparing simulated/replicated data under the fitted modelWorkLifeBalance with the observed data.*
 
 <br>
 
 
 ```r
-# investigating modelWellBeing fit
-
-# specifying the number of samples
-nsamples = 1000
-
-brms::pp_check(
-  modelWellBeing,
-  nsamples = nsamples
-  ) +
-  ggplot2::labs(
-    title = stringr::str_glue("Posterior predictive checks for modelWellBeing (using {nsamples} samples)")
-    )
-
+check_fit(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-8-1.png)
+![Distribution of observed well-being search interest compared with 1,000 simulated series and their pointwise 90% ranges.](./segmentedregression/unnamed-chunk-8-1.png)
 *Graph 4: Posterior predictive checks comparing simulated/replicated data under the fitted modelWellBeing with the observed data.*
 
 <br>
@@ -22082,67 +22160,54 @@ Now, after having sufficient confidence that - using terminology from the [Richa
 In Graph 5 and 6 we can see posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in our two models. In both cases the posterior distribution of the pandemic term is (predominantly or completely) on the left side of the zero value, which supports the claim about existence of the effect of pandemic on people's increased search interest in work-life balance and well-being immediately after the outbreak of pandemic. As is apparent from the graphs, for well-being (Graph 6) this evidence is much stronger than for work-life balance (Graph 5), which corresponds to impression we might have when looking at the original Google Trends charts shown in Fig. 1 and 2.
 
 ```r
-# uploading library for
-library(tidybayes)
+# The level coefficient is coded as before minus after.
+# The slope coefficient is the change in trend after the outbreak.
+posterior_plot <- function(fit, topic, slope = FALSE) {
+  term <- if (slope) "b_elapsedTimeAfterPandemic" else "b_pandemicBeforethepandemicoutbreak"
+  draws <- as.data.frame(fit)[[term]]
+  limits <- quantile(draws, c(0.025, 0.975))
+  center <- mean(draws)
+  window <- if (slope) c(-7, 7) else c(-55, 30)
+  curve <- density(draws, n = 1024, from = window[1], to = window[2])
+  df <- tibble(value = curve$x, density = curve$y)
+  title <- if (slope) "Slope change" else "Level contrast"
+  axis <- if (slope) "Change in Google Trends points per month" else
+    "Google Trends points before minus after the outbreak"
+  note <- if (slope) "Positive values indicate a higher monthly slope after the outbreak." else
+    "Negative values indicate higher search interest after the outbreak."
+  stats <- sprintf("Mean %.2f     95%% credible interval from %.2f to %.2f",
+                   center, limits[1], limits[2])
 
-# visualizing posterior distribution of the pandemicBeforethepandemicoutbreak parameter in the modelWorkLifeBalance
-modelWorkLifeBalance %>%
-  tidybayes::gather_draws(
-    b_pandemicBeforethepandemicoutbreak
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable,
-      levels = c("b_pandemicBeforethepandemicoutbreak"),
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the pandemicBeforethepandemicoutbreak parameter\nin the modelWorkLifeBalance"
-    )
+  ggplot(df, aes(value, density)) +
+    geom_area(fill = "#DCE6EB") +
+    geom_area(data = filter(df, between(value, limits[1], limits[2])), fill = "#79BDB2") +
+    geom_line(colour = teal, linewidth = 0.8) +
+    geom_vline(xintercept = 0, linetype = "dashed", colour = ink, linewidth = 0.7) +
+    geom_vline(xintercept = center, colour = teal, linewidth = 0.9) +
+    scale_x_continuous(breaks = if (slope) seq(-6, 6, 2) else seq(-50, 30, 10),
+                       expand = c(0, 0)) +
+    scale_y_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.04))) +
+    labs(title = paste(title, "for", topic), subtitle = stats,
+         x = axis, y = NULL, caption = note) +
+    style +
+    theme(plot.subtitle = element_text(colour = teal, face = "bold"),
+          panel.grid.major = element_blank())
+}
 
+posterior_plot(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-9-1.png)
+![The work-life balance level contrast is about minus 14 index points. Its 95% credible interval crosses zero.](./segmentedregression/unnamed-chunk-9-1.png)
 *Graph 5: Visualization of the posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in the modelWorkLifeBalance.*
 
 
 <br>
 
 ```r
-# visualizing posterior distribution of the pandemicBeforethepandemicoutbreak parameter in the modelWellBeing
-modelWellBeing %>%
-  tidybayes::gather_draws(
-    b_pandemicBeforethepandemicoutbreak
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable,
-      levels = c("b_pandemicBeforethepandemicoutbreak"),
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the pandemicBeforethepandemicoutbreak parameter\nin the modelWellBeing"
-    )
-
+posterior_plot(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-10-1.png)
+![The well-being level contrast is about minus 21 points. Its 95% credible interval lies entirely below zero.](./segmentedregression/unnamed-chunk-10-1.png)
 *Graph 6: Visualization of the posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in the modelWellBeing.*
 
 
@@ -22171,12 +22236,9 @@ summary(modelWellBeing)
 Given that for work-life balance model the posterior distribution of pandemic term crosses the zero value, it would be useful to know how strong is the evidence in the favor of hypothesis that pandemic term is lower than zero. For that purpose we can extract posterior samples and use them for calculation of the proportion of values that are larger/smaller than zero. The resulting proportions show that the vast majority (around 92%) of posterior distribution lies below zero.
 
 ```r
-# extracting posterior samples
-samples <- brms::posterior_samples(modelWorkLifeBalance, seed = 12345)
-
-# probability of b_pandemicBeforethepandemicoutbreak coefficient being lower than 0
-sum(samples$b_pandemicBeforethepandemicoutbreak < 0) / nrow(samples)
-
+# Proportion of posterior draws below zero
+samples <- as.data.frame(modelWorkLifeBalance)
+mean(samples$b_pandemicBeforethepandemicoutbreak < 0)
 ```
 
 <br>
@@ -22185,63 +22247,19 @@ Now let's check the parameter `elapsedTimeAfterPandemic`. Its posterior distribu
 
 
 ```r
-# visualizing posterior distribution of the elapsedTimeAfterPandemic parameter in the modelWorkLifeBalance
-modelWorkLifeBalance %>%
-  tidybayes::gather_draws(
-    b_elapsedTimeAfterPandemic
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable,
-      levels = c("b_elapsedTimeAfterPandemic"),
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the elapsedTimeAfterPandemic parameter\nin the modelWorkLifeBalance"
-    )
-
+posterior_plot(modelWorkLifeBalance, "work-life balance", slope = TRUE)
 ```
 
-![](./segmentedregression/unnamed-chunk-14-1.png)
+![The 95% credible interval for the monthly change in the work-life balance trend includes zero.](./segmentedregression/unnamed-chunk-14-1.png)
 *Graph 7: Visualization of the posterior distribution of the `elapsedTimeAfterPandemic` parameter in the modelWorkLifeBalance.*
 
 <br>
 
 ```r
-# visualizing posterior distribution of the elapsedTimeAfterPandemic parameter in the modelWellBeing
-modelWellBeing %>%
-  tidybayes::gather_draws(
-    b_elapsedTimeAfterPandemic
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable,
-      levels = c("b_elapsedTimeAfterPandemic"),
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the elapsedTimeAfterPandemic parameter\nin the modelWellBeing"
-    )
-
+posterior_plot(modelWellBeing, "well-being", slope = TRUE)
 ```
 
-![](./segmentedregression/unnamed-chunk-15-1.png)
+![The 95% credible interval for the monthly change in the well-being trend includes zero.](./segmentedregression/unnamed-chunk-15-1.png)
 *Graph 8: Visualization of the posterior distribution of the `elapsedTimeAfterPandemic` parameter in the modelWellBeing.*
 
 <br>

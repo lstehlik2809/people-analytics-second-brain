@@ -71,10 +71,10 @@ dfAll <- dfWorkLifeBalance %>%
     ) %>%
   # creating new variable month
   dplyr::mutate(
-    month = lubridate::month(date,label = TRUE, abbr = TRUE),
-    month = factor(month, 
-                   levels = c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), 
-                   labels = c("Jan","Feb","Mar","Apr","May", "Jun","Jul","Aug","Sep","Oct","Nov","Dec"), 
+    month = lubridate::month(date, locale = "C", label = TRUE, abbr = TRUE),
+    month = factor(month,
+                   levels = c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+                   labels = c("Jan","Feb","Mar","Apr","May", "Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
                    ordered = FALSE)
     ) %>%
   # arranging data in ascending order by date
@@ -100,7 +100,6 @@ dfAll <- dfWorkLifeBalance %>%
   dplyr::select(
     date, workLifeBalance, wellBeing, elapsedTime, month, pandemic, elapsedTimeAfterPandemic
     )
-
 ```  
   
   
@@ -152,7 +151,7 @@ Since we are dealing with correlated and truncated data, we should also include 
 
 Now let’s fit the models to the data and check what they tell us about the effect of pandemic on people’s search interest in work-life balance and well-being. We will use [brms r package](https://cran.r-project.org/web/packages/brms/vignettes/brms_overview.pdf) that enables making inferences about statistical models’ parameters within Bayesian inferential framework.  Because of that, we also need to specify some additional parameters (e.g. `chains`, `iter` or `warmup`) of [the Markov Chain Monte Carlo (MCMC) algorithm](https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo) that will generate posterior samples of our models’ parameters.  
 
-Bayesian framework also enables us to specify priors for estimated parameter and through them include our domain knowledge in the analysis. The specified priors are important for both parameter estimation and hypothesis testing as they define our starting information state before we take into account our data. Here we will use rather wide, uninformative, and only mildly regularizing priors (it means that the results of the inference will be very close to the results of standard, frequentist parameter estimation/hypothesis testing). 
+Bayesian framework also enables us to specify priors for estimated parameter and through them include our domain knowledge in the analysis. The specified priors are important for both parameter estimation and hypothesis testing as they define our starting information state before we take into account our data. Here we will use rather wide, uninformative, and only mildly regularizing priors (it means that the results of the inference will be very close to the results of standard, frequentist parameter estimation/hypothesis testing).
 
 ```r
 # uploading library for Bayesian statistical inference
@@ -172,10 +171,12 @@ brms::get_prior(
 ```
 
 ```r
+# Fitted with brms 2.23.0 and the cmdstanr backend (CmdStan 2.39.0).
+# To reproduce that setup, run options(brms.backend = "cmdstanr") first.
 # uploading library for Bayesian statistical inference
 library(brms)
 
-# specifying wide, uninformative, and only mildly regularizing priors for predictors in both models 
+# specifying wide, uninformative, and only mildly regularizing priors for predictors in both models
 priors <- c(set_prior("normal(0,50)", class = "b", coef = "elapsedTime"),
             set_prior("normal(0,50)", class = "b", coef = "elapsedTimeAfterPandemic"),
             set_prior("normal(0,50)", class = "b", coef = "pandemicBeforethepandemicoutbreak"),
@@ -216,7 +217,6 @@ modelWellBeing <- brms::brm(
   seed = 678910,
   sample_prior = TRUE
   )
-
 ```  
   
   
@@ -227,83 +227,114 @@ modelWellBeing <- brms::brm(
 Before making any inferences, we should make some sanity checks to be sure that the mechanics of the MCMC algorithm worked well and that we can use generated posterior samples for making inferences about our models’ parameters. There are many ways for doing that, but here we will use only visual check of the MCMC chains. We want plots of these chains look like hairy caterpillar which would indicate convergence of the underlying Markov chain to stationarity and convergence of Monte Carlo estimators to population quantities, respectively. As can be seen in Graph 1 and 2 below, in case of both models we can observe wanted characteristics of the MCMC chains described above. (For additional MCMC diagnostics procedures, see for example [Bayesian Notes](https://jrnold.github.io/bayesian_notes/mcmc-diagnostics.html) from Jeffrey B. Arnold.)     
 
 ```r
-# uploading library for plotting Bayesian models
-library(bayesplot)
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
-# plotting the MCMC chains for the modelWorkLifeBalance 
-bayesplot::mcmc_trace(
-  modelWorkLifeBalance,
-  facet_args = list(nrow = 6)
-  ) +
-  ggplot2::labs(
-    title = "Plots of the MCMC chains used for estimation of the modelWorkLifeBalance's parameters"
-    )
+# Inspect the four post-warmup chains for each fitted parameter.
+trace_plot <- function(fit, topic) {
+  pars <- c("b_Intercept", "b_elapsedTime", "b_pandemicBeforethepandemicoutbreak",
+            "b_elapsedTimeAfterPandemic", "ar[1]", "sigma", paste0("b_month", month.abb[-1]))
+  labels <- c("Intercept", "Time", "Level contrast", "Slope change",
+              "AR(1)", "Residual SD", month.abb[-1])
+  chains <- posterior::as_draws_df(fit) %>%
+    as_tibble() %>%
+    select(.chain, .iteration, all_of(pars)) %>%
+    pivot_longer(all_of(pars), names_to = "term") %>%
+    mutate(term = factor(term, levels = pars, labels = labels))
 
+  ggplot(chains, aes(.iteration, value, colour = factor(.chain))) +
+    geom_line(linewidth = 0.18, alpha = 0.45) +
+    facet_wrap(~ term, ncol = 3, scales = "free_y") +
+    scale_colour_manual(values = c(teal, "#AD481C", "#65468D", "#3676AE")) +
+    scale_x_continuous(breaks = c(1, 1000, 2000)) +
+    scale_y_continuous(breaks = scales::breaks_pretty(n = 3)) +
+    guides(colour = guide_legend(override.aes = list(linewidth = 1.4, alpha = 1))) +
+    labs(title = paste("MCMC chains for", topic), colour = "Chain",
+         x = "Iteration after warmup", y = NULL) +
+    style +
+    theme(legend.position = "top", legend.justification = "left",
+          axis.text = element_text(size = 10), panel.grid.major.x = element_blank())
+}
+
+trace_plot(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-5-1.png)  
+![Traces for all four chains of the work-life balance model overlap across 2,000 post-warmup iterations.](./segmentedregression/unnamed-chunk-5-1.png)
 *Graph 1: Trace plots of Markov chains for individual parameters of the modelWorkLifeBalance.*  
 
 <br>
 
 ```r
-# plotting the MCMC chains for the modelWellBeing 
-bayesplot::mcmc_trace(
-  modelWellBeing,
-  facet_args = list(nrow = 6)
-  ) +
-  ggplot2::labs(
-    title = "Plots of the MCMC chains used for estimation of the modelWellBeing's parameters"
-    )
-
+trace_plot(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-6-1.png)
-*Graph 2: Trace plots of Markov chains for individual parameters of the modelWellBeing.* 
+![Four overlapping chains for the well-being model show no sustained separation over 2,000 post-warmup iterations.](./segmentedregression/unnamed-chunk-6-1.png)
+*Graph 2: Trace plots of Markov chains for individual parameters of the modelWellBeing.*
 
 <br>
 
 It is also important to check how well the models fit the data. We can use for this purpose posterior predictive checks that use specified number of sampled posterior values of models' parameters and show how well the fitted models predict observed data. We can see in Graphs 3 and 4 that both models fit the observed data reasonably well.   
 
 ```r
-# investigating modelWorkLifeBalance fit
+# Compare the observed search data with 1,000 replicated series.
+check_fit <- function(fit, topic) {
+  set.seed(12345)
+  sims <- posterior_predict(fit, ndraws = 1000)
+  observed <- fit$data[[all.vars(formula(fit)$formula)[1]]]
+  bw <- bw.nrd0(observed)
+  curve_at <- function(x) density(x, bw = bw, from = 0, to = 100, n = 512)$y
+  curves <- apply(sims, 1, curve_at)
+  limits <- apply(curves, 1, quantile, probs = c(0.05, 0.5, 0.95))
+  data <- tibble(index = seq(0, 100, length.out = 512),
+                 observed = curve_at(observed), low = limits[1, ],
+                 middle = limits[2, ], high = limits[3, ])
 
-# specifying the number of samples
-nsamples = 1000
+  ggplot(data, aes(index)) +
+    geom_ribbon(aes(ymin = low, ymax = high), fill = "#C7DFEA") +
+    geom_line(aes(y = middle, colour = "Simulated median"), linewidth = 0.9,
+              linetype = "dashed") +
+    geom_line(aes(y = observed, colour = "Observed"), linewidth = 1.2) +
+    scale_colour_manual(values = c("Observed" = teal, "Simulated median" = "#3D5672")) +
+    scale_x_continuous(breaks = seq(0, 100, 20)) +
+    labs(title = paste("Model check for", topic),
+         subtitle = "Shading covers the middle 90% of 1,000 simulated densities at each point.",
+         colour = NULL, x = "Google Trends index", y = "Density") +
+    style +
+    theme(legend.position = "top", legend.justification = "left",
+          legend.margin = margin(0, 0, 6, 0), panel.grid.major.x = element_blank())
+}
 
-brms::pp_check(
-  modelWorkLifeBalance, 
-  nsamples = nsamples
-  ) + 
-  ggplot2::labs(
-    title = stringr::str_glue("Posterior predictive checks for modelWorkLifeBalance (using {nsamples} samples)")
-    )
-
+check_fit(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-7-1.png)  
+![Distribution of observed work-life balance search interest compared with 1,000 simulated series and their pointwise 90% ranges.](./segmentedregression/unnamed-chunk-7-1.png)
 *Graph 3: Posterior predictive checks comparing simulated/replicated data under the fitted modelWorkLifeBalance with the observed data.*
 
 <br>
 
 
 ```r
-# investigating modelWellBeing fit
-
-# specifying the number of samples
-nsamples = 1000
-
-brms::pp_check(
-  modelWellBeing, 
-  nsamples = nsamples
-  ) + 
-  ggplot2::labs(
-    title = stringr::str_glue("Posterior predictive checks for modelWellBeing (using {nsamples} samples)")
-    )
-
+check_fit(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-8-1.png)  
+![Distribution of observed well-being search interest compared with 1,000 simulated series and their pointwise 90% ranges.](./segmentedregression/unnamed-chunk-8-1.png)
 *Graph 4: Posterior predictive checks comparing simulated/replicated data under the fitted modelWellBeing with the observed data.*
 
 <br>
@@ -312,70 +343,57 @@ brms::pp_check(
 
 Now, after having sufficient confidence that - using terminology from the [Richard McElreath's book Statistical Rethinking](https://xcelab.net/rm/statistical-rethinking/) - our "small worlds" can pretty accurately mimic the data coming from our real,"big world", we can use our models' parameters to learn something about our research questions. Our primary interest is in the coefficient value of the `pandemicBeforethepandemicoutbreak` and `elapsedTimeAfterPandemic` terms in our models. It expresses how much and in what direction people's search interest in work-life balance and well-being changed immediately after the outbreak of pandemic, and how slope of the trend changed after the pandemic, respectively.  
 
-In Graph 5 and 6 we can see posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in our two models. In both cases the posterior distribution of the pandemic term is (predominantly or completely) on the left side of the zero value, which supports the claim about existence of the effect of pandemic on people's increased search interest in work-life balance and well-being immediately after the outbreak of pandemic. As is apparent from the graphs, for well-being (Graph 6) this evidence is much stronger than for work-life balance (Graph 5), which corresponds to impression we might have when looking at the original Google Trends charts shown in Fig. 1 and 2. 
+In Graph 5 and 6 we can see posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in our two models. In both cases the posterior distribution of the pandemic term is (predominantly or completely) on the left side of the zero value, which supports the claim about existence of the effect of pandemic on people's increased search interest in work-life balance and well-being immediately after the outbreak of pandemic. As is apparent from the graphs, for well-being (Graph 6) this evidence is much stronger than for work-life balance (Graph 5), which corresponds to impression we might have when looking at the original Google Trends charts shown in Fig. 1 and 2.
 
 ```r
-# uploading library for 
-library(tidybayes)
+# The level coefficient is coded as before minus after.
+# The slope coefficient is the change in trend after the outbreak.
+posterior_plot <- function(fit, topic, slope = FALSE) {
+  term <- if (slope) "b_elapsedTimeAfterPandemic" else "b_pandemicBeforethepandemicoutbreak"
+  draws <- as.data.frame(fit)[[term]]
+  limits <- quantile(draws, c(0.025, 0.975))
+  center <- mean(draws)
+  window <- if (slope) c(-7, 7) else c(-55, 30)
+  curve <- density(draws, n = 1024, from = window[1], to = window[2])
+  df <- tibble(value = curve$x, density = curve$y)
+  title <- if (slope) "Slope change" else "Level contrast"
+  axis <- if (slope) "Change in Google Trends points per month" else
+    "Google Trends points before minus after the outbreak"
+  note <- if (slope) "Positive values indicate a higher monthly slope after the outbreak." else
+    "Negative values indicate higher search interest after the outbreak."
+  stats <- sprintf("Mean %.2f     95%% credible interval from %.2f to %.2f",
+                   center, limits[1], limits[2])
 
-# visualizing posterior distribution of the pandemicBeforethepandemicoutbreak parameter in the modelWorkLifeBalance
-modelWorkLifeBalance %>%
-  tidybayes::gather_draws(
-    b_pandemicBeforethepandemicoutbreak
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable, 
-      levels = c("b_pandemicBeforethepandemicoutbreak"), 
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the pandemicBeforethepandemicoutbreak parameter\nin the modelWorkLifeBalance"
-    )
+  ggplot(df, aes(value, density)) +
+    geom_area(fill = "#DCE6EB") +
+    geom_area(data = filter(df, between(value, limits[1], limits[2])), fill = "#79BDB2") +
+    geom_line(colour = teal, linewidth = 0.8) +
+    geom_vline(xintercept = 0, linetype = "dashed", colour = ink, linewidth = 0.7) +
+    geom_vline(xintercept = center, colour = teal, linewidth = 0.9) +
+    scale_x_continuous(breaks = if (slope) seq(-6, 6, 2) else seq(-50, 30, 10),
+                       expand = c(0, 0)) +
+    scale_y_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.04))) +
+    labs(title = paste(title, "for", topic), subtitle = stats,
+         x = axis, y = NULL, caption = note) +
+    style +
+    theme(plot.subtitle = element_text(colour = teal, face = "bold"),
+          panel.grid.major = element_blank())
+}
 
+posterior_plot(modelWorkLifeBalance, "work-life balance")
 ```
 
-![](./segmentedregression/unnamed-chunk-9-1.png)  
+![The work-life balance level contrast is about minus 14 index points. Its 95% credible interval crosses zero.](./segmentedregression/unnamed-chunk-9-1.png)
 *Graph 5: Visualization of the posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in the modelWorkLifeBalance.*  
 
 
 <br>  
 
 ```r
-# visualizing posterior distribution of the pandemicBeforethepandemicoutbreak parameter in the modelWellBeing
-modelWellBeing %>%
-  tidybayes::gather_draws(
-    b_pandemicBeforethepandemicoutbreak
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable, 
-      levels = c("b_pandemicBeforethepandemicoutbreak"), 
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the pandemicBeforethepandemicoutbreak parameter\nin the modelWellBeing"
-    )
-
+posterior_plot(modelWellBeing, "well-being")
 ```
 
-![](./segmentedregression/unnamed-chunk-10-1.png)  
+![The well-being level contrast is about minus 21 points. Its 95% credible interval lies entirely below zero.](./segmentedregression/unnamed-chunk-10-1.png)
 *Graph 6: Visualization of the posterior distribution of the `pandemicBeforethepandemicoutbreak` parameter in the modelWellBeing.*  
 
 
@@ -399,85 +417,38 @@ summary(modelWellBeing)
 ```  
 
 
-<br> 
+<br>
 
 Given that for work-life balance model the posterior distribution of pandemic term crosses the zero value, it would be useful to know how strong is the evidence in the favor of hypothesis that pandemic term is lower than zero. For that purpose we can extract posterior samples and use them for calculation of the proportion of values that are larger/smaller than zero. The resulting proportions show that the vast majority (around 92%) of posterior distribution lies below zero.
 
 ```r
-# extracting posterior samples
-samples <- brms::posterior_samples(modelWorkLifeBalance, seed = 12345)
-
-# probability of b_pandemicBeforethepandemicoutbreak coefficient being lower than 0
-sum(samples$b_pandemicBeforethepandemicoutbreak < 0) / nrow(samples)
-
+# Proportion of posterior draws below zero
+samples <- as.data.frame(modelWorkLifeBalance)
+mean(samples$b_pandemicBeforethepandemicoutbreak < 0)
 ```  
 
-<br> 
+<br>
 
 Now let's check the parameter `elapsedTimeAfterPandemic`. Its posterior distribution in both models "safely" includes zero value, which indicates that there is not huge support for positive change in trend after the outbreak of pandemic.   
 
 
 ```r
-# visualizing posterior distribution of the elapsedTimeAfterPandemic parameter in the modelWorkLifeBalance
-modelWorkLifeBalance %>%
-  tidybayes::gather_draws(
-    b_elapsedTimeAfterPandemic
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable, 
-      levels = c("b_elapsedTimeAfterPandemic"), 
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the elapsedTimeAfterPandemic parameter\nin the modelWorkLifeBalance"
-    )
-
+posterior_plot(modelWorkLifeBalance, "work-life balance", slope = TRUE)
 ```
 
-![](./segmentedregression/unnamed-chunk-14-1.png)  
-*Graph 7: Visualization of the posterior distribution of the `elapsedTimeAfterPandemic` parameter in the modelWorkLifeBalance.* 
+![The 95% credible interval for the monthly change in the work-life balance trend includes zero.](./segmentedregression/unnamed-chunk-14-1.png)
+*Graph 7: Visualization of the posterior distribution of the `elapsedTimeAfterPandemic` parameter in the modelWorkLifeBalance.*
 
 <br>  
 
 ```r
-# visualizing posterior distribution of the elapsedTimeAfterPandemic parameter in the modelWellBeing
-modelWellBeing %>%
-  tidybayes::gather_draws(
-    b_elapsedTimeAfterPandemic
-    ) %>%
-  dplyr::mutate(
-    .variable = factor(
-      .variable, 
-      levels = c("b_elapsedTimeAfterPandemic"), 
-      ordered = TRUE
-      )
-    ) %>%
-  dplyr::rename(value = .value) %>%
-  ggplot2::ggplot(
-    aes(x = value)
-    ) +
-  ggplot2::geom_density(
-    fill = "lightblue"
-  ) +
-  ggplot2::labs(
-    title = "Posterior distribution of the elapsedTimeAfterPandemic parameter\nin the modelWellBeing"
-    )
-
+posterior_plot(modelWellBeing, "well-being", slope = TRUE)
 ```
 
-![](./segmentedregression/unnamed-chunk-15-1.png)  
+![The 95% credible interval for the monthly change in the well-being trend includes zero.](./segmentedregression/unnamed-chunk-15-1.png)
 *Graph 8: Visualization of the posterior distribution of the `elapsedTimeAfterPandemic` parameter in the modelWellBeing.*
 
-<br> 
+<br>
 
 In conclusion, we can say that there is some evidence that the COVID-19 pandemic has prompted people to be more interested in topics related to work-life balance and well-being. I wish us all to be able to transform our increased interest in these topics into truly increased quality of our personal and professional lives. It would be a shame not to use that extra incentive many of us have now for making significant change in our lives.
 

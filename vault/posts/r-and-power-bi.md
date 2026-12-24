@@ -327,8 +327,8 @@ This completed the work on our local computer. You can download the final dashbo
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[interpretable-ml|Interpretable machine learning with modelStudio]]
-- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 <!-- RELATED:END -->

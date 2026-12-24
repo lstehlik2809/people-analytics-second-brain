@@ -57,7 +57,7 @@ P.S. For reproducibility, you can find the data sources, scripts, results, and s
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
-- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
+- [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 <!-- RELATED:END -->
 
 ---

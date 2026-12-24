@@ -197,50 +197,61 @@ datavizDf <- responsesDf %>%
 In the resulting graphs, we quickly see that there is one class of people who often prefer not to give their opinion in an employee survey (Class 2), one class of people with a strongly negative view of their employment experience (Class 4), one class of people with a neutral to slightly negative view of work (Class 1), and one class of people with a neutral to positive view of work (Class 3).   
 
 ```r
-# dataviz
-datavizDf %>%
-  ggplot2::ggplot(aes(x = scale, y = p, fill = choice)) +
-  ggplot2::scale_x_discrete(limits = rev) +
-  ggplot2::geom_bar(stat = "identity", position = position_fill(reverse = TRUE)) +
-  ggplot2::scale_fill_manual(values = c("Strongly Disagree"="#c00000","Disagree"="#ed7d31","Neither Agree nor Disagree"="#ffc000","Agree"="#00b050","Strongly Agree"="#4472c4","Prefer Not to Say"="#d9d4d4")) +
-  ggplot2::coord_flip() +
-  ggplot2::facet_wrap(~class,nrow = 2) +
-  ggplot2::labs(
-    x = "",
-    y = "AVERAGE PROBABILITY OF RESPONSE",
-    fill = "",
-    title = "Latent Class Analysis of responses from the employee survey"
-    ) +
-  ggplot2::theme_bw() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    strip.text = element_text(size = 12, face = "bold"),
-    strip.background = element_rect(fill = "white"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    legend.box.margin=margin(0,0,0,0),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
+ink <- "#182F3B"
+teal <- "#006D59"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
     plot.title.position = "plot",
-    plot.caption.position =  "plot",
-  ) +
-  ggplot2::guides(fill = guide_legend(nrow = 1))
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
+# Keep the six response options in survey order within each bar.
+profiles <- datavizDf %>%
+  mutate(scale = recode(scale, "Proc.Justice" = "Procedural justice",
+                        "Org.Support" = "Org. support",
+                        "Mng.Motivation" = "Mgmt. motivation",
+                        "Quitting Intentions" = "Intent to quit",
+                        "Job Satisfaction" = "Job satisfaction"))
+
+ggplot(profiles, aes(p, scale, fill = choice)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.77) +
+  facet_wrap(~ class, ncol = 2) +
+  scale_x_continuous(breaks = c(0, 0.5, 1), labels = scales::label_percent(),
+                     expand = expansion(mult = c(0, 0.01))) +
+  scale_y_discrete(limits = rev) +
+  scale_fill_manual(
+    values = c("#A74219", "#EDAC76", "#E1E5E8", "#72C3B5", teal, "#544180"),
+    labels = c("Strongly disagree", "Disagree", "Neutral",
+               "Agree", "Strongly agree", "Prefer not to say"),
+    guide = guide_legend(nrow = 2, byrow = TRUE)
+  ) +
+  labs(title = "Class 2 stands out for declining to answer",
+       subtitle = "Average response probability by survey scale and latent class",
+       x = NULL, y = NULL, fill = NULL,
+       caption = "Class sizes count employees assigned to their most likely class.") +
+  style +
+  theme(panel.grid.major = element_blank(),
+        panel.spacing = grid::unit(2.3, "lines"),
+        axis.text.y = element_text(size = 11.5),
+        strip.text = element_text(margin = margin(b = 6, t = 5)),
+        legend.position = "top", legend.justification = "left",
+        legend.margin = margin(0, 0, 6, 0),
+        legend.text = element_text(size = 11.5))
 ```
 
-![](./latent-class-analysis/unnamed-chunk-8-1.png)
+![Four classes of 386, 41, 162 and 243 employees. Class 2 frequently opts out, while Class 4 tends to disagree with positive statements.](./latent-class-analysis/unnamed-chunk-8-1.png)
 
 It would certainly be possible to delve deeper into the results, but for a basic overview of the process of LCA and its outputs, this might be sufficient. If interested, a more detailed introduction to LCA can be found, for example, in [this practitioner's guide](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7746621/).
 
@@ -250,7 +261,7 @@ It would certainly be possible to delve deeper into the results, but for a basic
 - [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
-- [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
+- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 <!-- RELATED:END -->
 
 ---
