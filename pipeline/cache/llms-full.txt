@@ -22684,85 +22684,133 @@ moneyball <- baseball %>%
 Podíváme-li se na data mezi lety 1996–2001, tj. na data z relativně nedávné minulosti (vztaženo k roku 2002, kdy se děj Moneyballu převážně odehrává), z grafického vyjádření vztahu mezi počtem vítězství v základní částí soutěže a postupem do play-off je dobře patrné, že čím více zápasů tým vyhraje v základní soutěži, tím větší je šance, že se také dostane do play-off.
 
 ```r
-# Vytvořme si graf zachycující vztah mezi počtem vítězství v základní části soutěže a postupem do play-off
-moneyball %>%
-  filter(Year < 2002 & Year > 1995) %>%
-  select (W, Playoffs) %>%
-  mutate(rnd = runif(176,0,1)) %>%
-  ggplot(aes(x = W, y = rnd, color = as.factor(Playoffs)))+
-  geom_point(size = 2)+
-  scale_x_continuous(limits=c(50,120), breaks = seq(50,120,5))+
-  scale_color_manual(values = c("#9e9e9e", "#ff1919"), labels = c("Tým nepostoupil do play-off","Tým postoupil do play-off"))+
-  ggtitle("Postupy týmů do play-off mezi lety 1996-2001")+
-  ylab("")+
-  xlab("Počet vítězství v základní části soutěže")+
-  theme(legend.position = "bottom",
-        axis.ticks.y = element_blank(),
-        axis.text.y = element_blank(),
-        axis.text.x = element_text(size=11),
-        axis.title.x = element_text(size=11),
-        legend.text = element_text(size=11),
-        legend.title = element_blank())
+# Společný vzhled pro všech pět grafů
+zelena <- "#006D59"
+seda <- "#63798C"
+styl <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(face = "bold", size = 17, colour = "#172F3A"),
+    plot.subtitle = element_text(colour = "#405361", margin = margin(b = 14)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(hjust = 0, size = 11, colour = "#455B69",
+                                margin = margin(t = 12)),
+    axis.text = element_text(colour = "#354C5B", size = 12),
+    axis.title = element_text(colour = "#243D49"),
+    axis.title.x = element_text(margin = margin(t = 8)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    plot.margin = margin(8, 10, 8, 6)
+  )
+
+# Stejný počet výher má vždy stejnou polohu na vodorovné ose.
+sezony <- moneyball %>%
+  filter(between(Year, 1996, 2001)) %>%
+  mutate(vysledek = if_else(Playoffs == 1, "Postup", "Bez postupu")) %>%
+  group_by(vysledek, W) %>%
+  mutate(radek = row_number()) %>%
+  ungroup()
+
+ggplot(sezony, aes(W, radek)) +
+  geom_tile(aes(fill = vysledek), width = 0.87, height = 0.85) +
+  scale_fill_manual(values = c("Postup" = zelena, "Bez postupu" = seda),
+                    guide = "none") +
+  facet_wrap(~ vysledek, ncol = 1,
+             labeller = as_labeller(c("Bez postupu" = "Bez postupu (128)",
+                                      "Postup" = "Postup do play-off (48)"))) +
+  geom_text(data = filter(sezony, W >= 95, Playoffs == 0),
+            label = "Cincinnati 1999 · 96 výher", nudge_y = 1.7, size = 4,
+            colour = "#354C5B", hjust = 0.12) +
+  scale_x_continuous(breaks = c(seq(50, 90, 10), 95, 100, 110, 120),
+                     limits = c(49, 121), expand = c(0, 0)) +
+  labs(title = "Postupující týmy měly nejméně 84 výher",
+       subtitle = "MLB 1996–2001  ·  Každé políčko představuje tým v jedné sezóně.",
+       x = "Počet výher v základní části", y = NULL) +
+  styl +
+  theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
+        strip.text = element_text(hjust = 0, face = "bold", size = 13),
+        panel.spacing = grid::unit(12, "pt"))
 ```
 
-![](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-3-1.png)
+![MLB 1996–2001. Ze 176 týmových výsledků vedlo 48 k postupu. Cincinnati v roce 1999 nepostoupilo ani s 96 výhrami.](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-3-1.png)
 
 S daty, která máme k dispozici, máme tu výhodu, že můžeme vztah mezi počtem vítězství v základní části soutěže a šancí na postup do play-off přesně kvantifikovat. Provedeme-li podrobnější analýzu našich dat, ukáže se, že velkou (přibližně 95%) šanci na postup do play-off má tým tehdy, když v základní části vyhraje minimálně 95 zápasů. Těchto 95 vítězství představuje dobře definovaný a kvantifikovaný cíl, kterého by se oaklandská „Áčka“ měla snažit dosáhnout.
 
 ```r
-# Vyfiltrujme si opět data mezi lety 1996-2001.
-moneyball2 <- moneyball %>%
-  filter(Year < 2002 & Year > 1995)
+# Do každého řádku zahrneme všechny týmy, které dosáhly
+# alespoň daného počtu výher v příslušné sezóně.
+postupy <- map(seq(60, 115, 5), function(hranice) {
+  tymy <- filter(sezony, W >= hranice)
+  tibble(minimum = hranice, postoupilo = sum(tymy$Playoffs),
+         celkem = nrow(tymy))
+}) %>%
+  bind_rows() %>%
+  mutate(podil = postoupilo / celkem,
+         popis = paste(postoupilo, "z", celkem))
 
-# Vytvořme si seznam několika různých hodnot počtu vítězství v základní části soutěže.
-pocet_vitezstvi <- seq(60,115,5)
-ucast_v_playoff <- vector(mode="numeric", length=length(pocet_vitezstvi))
-playoff_data <- data.frame(pocet_vitezstvi = pocet_vitezstvi, ucast_v_playoff = ucast_v_playoff)
-
-# Vypočtěme si, jaká je pravděpodobnost postupu do play-off při různém počtu vítězství v základní části soutěže.
-for(i in 1:nrow(playoff_data)){
- playoff_data$ucast_v_playoff[i] <- length(moneyball2$W[moneyball2$W >= playoff_data$pocet_vitezstvi[i] & moneyball2$Playoffs == 1])/length(moneyball2$W[moneyball2$W >= playoff_data$pocet_vitezstvi[i]])
-}
-
-# A nyní si vztah mezi počtem vyhraných zápasů v základní části soutěže a pravděpodobností účasti v play-off vizualizujme.
-ggplot(playoff_data, aes(x = pocet_vitezstvi, y = ucast_v_playoff))+
-  geom_point(size = 2)+
-  geom_line()+
-  ggtitle("Souvislost mezi počtem výher v základní části soutěže a\npravděpodobností postupu týmu do play-off (1996-2001)")+
-  ylab("Pravděpodobnost postupu týmu do play-off")+
-  xlab("Počet vítězství v základní části soutěže")+
-  scale_x_continuous(limits=c(60,115), breaks = seq(60,115,5))+
-  scale_y_continuous(limits=c(0,1), breaks = seq(0,1,0.1))+
-  theme(axis.text = element_text(size=11),
-        axis.title = element_text(size=11))
+ggplot(postupy, aes(podil, minimum)) +
+  geom_col(aes(fill = minimum == 95), width = 3.2, orientation = "y") +
+  scale_fill_manual(values = c("FALSE" = seda, "TRUE" = zelena),
+                    guide = "none") +
+  geom_text(aes(x = 1.04, label = popis, fontface = if_else(
+    minimum == 95, "bold", "plain")), hjust = 0, size = 4.2,
+    colour = "#203B48") +
+  geom_text(data = filter(postupy, minimum == 95),
+            aes(label = scales::percent(podil, accuracy = 0.1,
+                                        decimal.mark = ",", suffix = " %")),
+            hjust = 1.2, colour = "white", size = 4.3, fontface = "bold") +
+  scale_y_reverse(breaks = postupy$minimum, expand = expansion(add = 3)) +
+  scale_x_continuous(breaks = seq(0, 1, 0.25), limits = c(0, 1.24),
+                     labels = scales::label_percent(suffix = " %"),
+                     expand = c(0, 0)) +
+  labs(title = "Při 95 a více výhrách postoupilo 23 z 24 týmů",
+       subtitle = "MLB 1996–2001  ·  Vpravo je počet postupů ze všech případů v řádku.",
+       x = "Podíl týmů, které postoupily do play-off",
+       y = "Minimální počet výher v základní části") +
+  styl +
+  theme(panel.grid.major.y = element_blank())
 ```
 
-![](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-4-1.png)
+![MLB 1996–2001. Při alespoň 90 výhrách postoupilo 40 ze 43 týmů, při alespoň 95 výhrách 23 z 24 (95,8 %). Při 115 a více výhrách jde o jediný případ.](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-4-1.png)
 
 ## 3. krok: Kladení otázek a měření
 S takto definovaným a kvantifikovaným cílem si potom můžeme klást dalších otázky, na které když si dokážeme odpovědět, zvýšíme tím naše šance na to, že tohoto cíle dosáhneme. V případě oaklandských „Áček“ se můžeme ptát, díky čemu tým dosahuje v zápasech vítězství? Celkem zjevná odpověď zní, že díky tomu, že dokáže získat více bodů než jeho soupeři. Otázkou ale je, přesně o kolik bodů navíc musí tým získat, aby v základní části soutěže dosáhl na minimálně 95 vítězství. K zodpovězení této otázky opět potřebujeme historická data (údaje o vyhraných a prohraných bodech) a relativně jednoduchý statistický model zvaný [lineární regrese](https://cs.wikipedia.org/wiki/Lineární_regrese), pomocí kterého můžeme popsat vztah mezi počtem vyhraných zápasů v základní části soutěže a rozdílem mezi vyhranými a prohranými body. Z níže uvedeného grafu je zřejmé, že mezi těmito dvěma proměnnými je velice těsný vztah a že spolu velice silně [korelují](https://cs.wikipedia.org/wiki/Korelace).
 
 ```r
-# Vypočtěme si rozdíl mezi vyhranými a prohranými body
-moneyball <- moneyball %>%
-  mutate(RD = RS - RA)
+# O kolik bodů více tým získal, než kolik jich dovolil soupeřům?
+moneyball <- moneyball %>% mutate(RD = RS - RA)
+model <- lm(W ~ RD, data = moneyball)
+cil <- (95 - coef(model)[1]) / coef(model)[2]
+r <- cor(moneyball$RD, moneyball$W)
 
-# Graficky si znázorněme vztah mezi počtem vyhraných zápasů v základní části soutěže a rozdílem mezi vyhranými a prohranými body
-library(ggpubr)
-ggplot(moneyball, aes(x = RD , y = W))+
-  geom_point(alpha = 0.5, size = 2)+
-  geom_smooth(method = "lm", se = FALSE)+
-  ggtitle("Vztah mezi počtem vítězství v základní části soutěže a\nrozdílem mezi vyhranými a prohranými body")+
-  xlab("Rozdíl mezi počtem vyhraných a prohraných bodů")+
-  ylab("Počet vítězství")+
-  theme(axis.title = element_text(size = 11),
-        axis.text = element_text(size = 11))+
-  scale_x_continuous(limits = c(-350,350), breaks = seq(-350,350,50))+
-  scale_y_continuous(limits = c(40, 120), breaks = seq(40,120,10))+
-  stat_cor(method = "pearson", label.x = 175, label.y = 45)
+ggplot(moneyball, aes(RD, W)) +
+  geom_point(colour = seda, alpha = 0.48, size = 1.8) +
+  annotate("segment", x = -350, xend = cil, y = 95, yend = 95,
+           linetype = "dashed", colour = zelena) +
+  annotate("segment", x = cil, xend = cil, y = 40, yend = 95,
+           linetype = "dashed", colour = zelena) +
+  geom_abline(intercept = coef(model)[1], slope = coef(model)[2],
+              colour = zelena, linewidth = 1) +
+  annotate("point", x = cil, y = 95, colour = zelena,
+           fill = "white", shape = 21, size = 3.8, stroke = 1.4) +
+  annotate("text", x = -340, y = 102, label = "95 výher",
+           hjust = 0, fontface = "bold", colour = zelena, size = 4.4) +
+  annotate("text", x = cil + 12, y = 55, label = paste0("+", round(cil), " bodů"),
+           hjust = 0, fontface = "bold", colour = zelena, size = 4.4) +
+  scale_x_continuous(breaks = seq(-300, 300, 100)) +
+  scale_y_continuous(breaks = seq(40, 120, 20)) +
+  coord_cartesian(xlim = c(-350, 350), ylim = c(39, 120), expand = FALSE) +
+  labs(title = "95 výhrám odpovídá rozdíl zhruba 133 bodů",
+       subtitle = "MLB 1962–2001  ·  Přímka ukazuje odhad podle lineární regrese.",
+       x = "Rozdíl mezi získanými a obdrženými body",
+       y = "Počet výher v základní části",
+       caption = paste0(nrow(moneyball), " výsledků týmů za ", n_distinct(moneyball$Year),
+                        " sezón   ·   Pearsonovo r = ",
+                        format(round(r, 2), decimal.mark = ","))) +
+  styl
 ```
 
-![](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-5-1.png)
+![V datech za 36 sezón MLB v letech 1962–2001 odpovídá 95 výhrám podle lineární regrese zhruba o 133 bodů více získaných než obdržených. Skutečné výsledky se kolem přímky liší.](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-5-1.png)
 
 Při použití modelu lineární regrese můžeme vztah mezi těmito dvěma proměnnými popsat trochu podrobněji.
 
@@ -22877,44 +22925,65 @@ Výstupy provedené tzv. [pěšinkové analýzy](https://en.wikipedia.org/wiki/P
 Na základě výše uvedených zjištění začal management oaklandských „Áček“ do svého týmu vybírat hráče, kteří sice nevyhovovali tradičním kritériím, podle kterých hráčští skauti posuzovali kvalitu baseballových hráčů, ale za to vykazovali přesně ty charakteristiky, které podle DePodestových analýz předpovídaly počet vyhraných a prohraných bodů, a potažmo tedy také pravděpodobnost účasti v play-off, která byla hlavním cílem managementu. Díky tomu, že konkurenční týmy důležitost těchto hráčských statistik podceňovaly a naopak přeceňovaly jiné, méně důležité proměnné (např. míru úspěšnosti odpalů, tzv. *Batting Average*), mohl management oaklandských „Áček“ relativně levně skupovat hráče, kteří jim umožňovali dosahovat stanoveného cíle. Výsledkem bylo to, že oaklandská „Áčka“ vyhrávala zhruba o 20 zápasů za sezónu více než stejně „chudé“ týmy a přibližně stejně tolik zápasů jako 2krát až 3krát bohatší konkurence - viz graf níže.
 
 ```r
-# Načtěme si potřebná data Lahmanovy baseballové databáze, která je veřejně přístupná na adrese http://seanlahman.com/baseball-archive/statistics/
+# Lahmanova baseballová databáze
 mzdyHracu <- read_csv("salaries.csv")
 vyhryTymu <- read_csv("teams.csv")
 
-# Vypočtěme si průměrnou sumu mezd vyplácených jednotlivými týmy svým hráčům v letech 1998-2001
-prumerna_suma_MezdHracu <- mzdyHracu %>%
-  filter(yearID > 1997 & yearID < 2002) %>%
-  group_by(teamID) %>%
-  summarise(prumerna_suma_MezdHracu = sum(salary)/length(unique(yearID)))
+# Sečteme mzdy hráčů za tým a sezónu. Při změně názvu týmu
+# zachováme jeho kontinuitu pomocí identifikátoru franchID.
+rocni_vysledky <- mzdyHracu %>%
+  filter(between(yearID, 1998, 2012)) %>%
+  group_by(yearID, teamID) %>%
+  summarise(mzdy = sum(salary) / 1e6, .groups = "drop") %>%
+  left_join(select(vyhryTymu, yearID, teamID, franchID, W),
+            by = c("yearID", "teamID"))
 
-# Vypočtěme si pro jednotlivé týmy průměrný počet výher za sezónu v letech 1998-2001
-prumerny_pocet_vyher <- vyhryTymu %>%
-  filter(yearID > 1997 & yearID < 2002) %>%
-  group_by(teamID) %>%
-  summarise(prumerny_pocet_vyher = sum(W)/length(unique(yearID)))
+# V obou obdobích porovnáme stejné kluby.
+graf_mezd <- function(od, do, titulek, krok) {
+  kluby <- rocni_vysledky %>%
+    filter(between(yearID, od, do)) %>%
+    group_by(franchID) %>%
+    summarise(mzdy = mean(mzdy), vyhry = mean(W), .groups = "drop")
 
-# Vyjádřeme si graficky vztah mezi počtem výher a množstvím peněz, které týmy vynakládají na mzdy svých hráčů
-library(ggrepel)
-prumerna_suma_MezdHracu %>%
-  left_join(prumerny_pocet_vyher, "teamID") %>%
-  mutate(OAK = ifelse(teamID == "OAK", "ano", "ne")) %>%
-  ggplot(aes(x= prumerna_suma_MezdHracu, y = prumerny_pocet_vyher, fill = OAK)) +
-  geom_point()+
-  ggtitle("Mzdy hráčů a počet vítězství v letech 1998-2001")+
-  xlab("Průměrná suma mezd hráčů (USD)")+
-  ylab("Průměrný počet výher za sezónu")+
-  geom_label_repel(
-    aes(label = teamID),
-    box.padding = 0.25, point.padding = 0.25,
-    segment.color = 'grey50')+
-  theme(legend.position="none")+
-  scale_fill_manual(values = c("#ffd400", "#ffffff"),
-                        labels = c("ano","ne"))+
-  scale_y_continuous(limits=c(65,100), breaks = seq(65,100,5)) +
-  scale_x_continuous(limits=c(2e+07,9e+07), breaks = seq(2e+07,9e+07,1e+07))
+  oak <- filter(kluby, franchID == "OAK")
+  popisky <- filter(kluby, franchID %in% c("BOS", "FLA", "NYY")) %>%
+    mutate(tym = recode(franchID, BOS = "Boston", FLA = "Marlins",
+                        NYY = "Yankees"))
+
+  # V prvním období posuneme popisky mimo sousední body.
+  popisky <- popisky %>%
+    mutate(x = if_else(od == 1998 & tym == "Boston", mzdy + 6.5, mzdy),
+           y = case_when(
+             od == 1998 & tym == "Marlins" ~ vyhry - 2.2,
+             od == 1998 & tym == "Boston" ~ vyhry,
+             TRUE ~ vyhry + 2.3
+           ))
+
+  ggplot(kluby, aes(mzdy, vyhry)) +
+    geom_point(shape = 21, fill = seda, colour = "white", size = 3.2) +
+    geom_point(data = oak, shape = 23, fill = zelena,
+               colour = "white", stroke = 1, size = 5.2) +
+    geom_text(data = oak, label = "Oakland", nudge_y = 2.6,
+              fontface = "bold", colour = zelena, size = 4.7) +
+    geom_text(data = popisky, aes(x, y, label = tym),
+              colour = "#314958", size = 4.2) +
+    scale_y_continuous(breaks = seq(65, 100, 5), limits = c(64, 103),
+                       expand = c(0, 0)) +
+    scale_x_continuous(breaks = seq(0, 200, krok),
+                       expand = expansion(mult = c(0.13, 0.105))) +
+    labs(title = titulek,
+         subtitle = paste0("MLB ", od, "–", do, "  ·  Průměry za sezónu pro 30 klubů"),
+         x = "Celkové mzdy za sezónu (miliony USD)",
+         y = "Počet výher v základní části",
+         caption = paste0("Lahmanova databáze MLB  ·  Osa mezd po ", krok,
+                          " mil. USD v běžných cenách.")) +
+    styl
+}
+
+graf_mezd(1998, 2001, "Oakland držel krok s Bostonem i při nižších mzdách", 10)
 ```
 
-![](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-11-1.png)
+![Průměry za sezónu 1998–2001. Oakland měl 88,5 výhry při mzdách 27,9 milionu USD. Boston měl 88,25 výhry při 77,1 milionu USD. Marlins při podobných mzdách jako Oakland vyhráli v průměru 68,25 zápasu.](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-11-1.png)
 
 ## Omezení HR analytiky
 Přes veškerou přidanou hodnotu, kterou HR analytika pro organizaci může mít, je vhodné si vůči ní zachovat zdravou míru skepse a být si vědom jejích omezení. Níže uvádím přehled několika z nich.
@@ -22939,39 +23008,12 @@ suppressWarnings(cor.test(~ W + RankPlayoffs, data = moneyball3, method = "kenda
 * Velikost výhody, kterou nám zavedení HR analytiky dává, může být závislá na tom, zda podobné postupy využívá také naše konkurence. Opět to lze celkem dobře doložit na oaklandských „Áčkách“. Jejich výsledky se mezi lety 2002 až 2012, tj. v době po zveřejnění Moneyballu, kdy již všechny týmy měly příležitost seznámit se s principy prediktivní analytiky a zavést ji do své praxe, začaly více přibližovat výsledkům podobně „chudých“ soupeřů a naopak jejich bohatší soupeři jim svým výkonem zase trochu odskočili - viz graf níže. Z toho mimo jiné vyplývá, že s tím, jak se stále více společností bude při řízení lidských zdrojů spoléhat na výstupy z HR analytiky, přestane být HR analytika nějakou zásadní konkurenční výhodou a stane se z ní něco, co organizaci "pouze" umožní držet krok s konkurencí.
 
 ```r
-# Vypočtěme si průměrnou sumu mezd vyplácených jednotlivými týmy svým hráčům v letech 2002-2012
-prumerna_suma_MezdHracu2 <- mzdyHracu %>%
-  filter(yearID > 2001 & yearID <= 2012) %>%
-  group_by(teamID) %>%
-  summarise(prumerna_suma_MezdHracu = sum(salary)/length(unique(yearID)))
-
-# Vypočtěme si pro jednotlivé týmy průměrný počet výher za sezónu v letech 2002-2012
-prumerny_pocet_vyher2 <- vyhryTymu %>%
-  filter(yearID > 2001 & yearID <=2012) %>%
-  group_by(teamID) %>%
-  summarise(prumerny_pocet_vyher = sum(W)/length(unique(yearID)))
-
-# Vyjádřeme si graficky vztah mezi počtem výher a množstvím peněz, které týmy vynakládají na mzdy svých hráčů
-prumerna_suma_MezdHracu2 %>%
-  left_join(prumerny_pocet_vyher2, "teamID") %>%
-  mutate(OAK = ifelse(teamID == "OAK", "ano", "ne")) %>%
-  ggplot(aes(x= prumerna_suma_MezdHracu, y = prumerny_pocet_vyher, fill = OAK)) +
-  geom_point()+
-  ggtitle("Mzdy hráčů a počet vítězství v letech 2002-2012")+
-  xlab("Průměrná suma mezd hráčů (USD)")+
-  ylab("Průměrný počet výher za sezónu")+
-  geom_label_repel(
-    aes(label = teamID),
-    box.padding = 0.25, point.padding = 0.25,
-    segment.color = 'grey50')+
-  theme(legend.position="none")+
-  scale_fill_manual(values = c("#ffd400", "#ffffff"),
-                        labels = c("ano","ne")) +
-  scale_y_continuous(limits=c(65,100), breaks = seq(65,100,5)) +
-  scale_x_continuous(limits=c(3e+07,2e+08), breaks = seq(3e+07,2e+08,2e+07))
+# Použijeme stejnou funkci jako v 6. kroku.
+# Vyšším mzdám odpovídá širší rozsah vodorovné osy.
+graf_mezd(2002, 2012, "Boston vyhrával o pět zápasů víc než Oakland", 25)
 ```
 
-![](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-13-1.png)
+![Průměry za sezónu 2002–2012. Oakland měl 86 výher při mzdách 57,6 milionu USD, Boston 91 při 134 milionech USD. Náskok Oaklandu před Marlins klesl na zhruba šest výher. Osa mezd má širší rozsah.](./moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/unnamed-chunk-13-1.png)
 
 ## Závěr
 Na příkladu oaklandského baseballového mužstva jsme takto mohli sledovat obvyklý postup aplikace HR analytiky na určitý druh problému, který se snaží v dané organizaci vyřešit. Vzhledem ke specifickému předmětu podnikání oaklandských „Áček“ bylo tímto cílem dosáhnout postupu do play-off a to v situaci, kdy management neměl dostatek finančních prostředků na zaplacení hráčů považovaných dle tradičních měřítek za kvalitní a perspektivní. Od tohoto cíle se potom odvíjela řada kroků, které blíže specifikovaly jeho povahu a identifikovaly faktory (mimo jiné i ty personální), které s jeho dosažením souvisí. Na základě této znalosti potom bylo možné formulovat určité předpovědi a učinit jistá rozhodnutí, která zvýšila pravděpodobnost toho, že se podaří  vytčeného cíle dosáhnout. Přestože tento příběh o využití HR analytiky se odehrál ve světě sportu, jeho logika je platná i v kontextu tradičnějšího typu organizací. Ostatně **ve všech typech organizací jde nakonec především o to mít na správném místě a ve správný čas ty správné lidi** - jedině tak tyto organizace mohou systematicky dosahovat svých strategických cílů.
