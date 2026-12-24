@@ -17238,7 +17238,7 @@ I am well aware that there are clear risks associated with using a generic GPT f
 
 ---
 
-## Update December 26, 2026 {#update-december-2026}
+## Update (December 2026)
 
 More than three years after writing this post, I thought I’d give it another try.
 

@@ -26,7 +26,7 @@ I am well aware that there are clear risks associated with using a generic GPT f
 
 ---
 
-## Update December 26, 2026 {#update-december-2026}
+## Update (December 2026)
 
 More than three years after writing this post, I thought I’d give it another try.
 
@@ -44,8 +44,8 @@ All the original caveats still apply, including the one about the Barnum effect.
 ## Related notes
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 <!-- RELATED:END -->
 
