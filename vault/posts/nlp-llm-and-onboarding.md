@@ -26,8 +26,8 @@ If you want to check out the code behind the app, you can find it in [this GitHu
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[cv-job-match-career-site|Improving a company career site with tools from OpenAI]]
+- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
