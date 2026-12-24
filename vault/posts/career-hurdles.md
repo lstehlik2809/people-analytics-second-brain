@@ -37,7 +37,7 @@ hurdles <- read_excel("career_hurdles_95CI.xlsx") %>%
          estimate = sprintf("%.2f", rc))
 
 ink <- "#182F3B"
-teal <- "#006D59"
+petrol <- "#155D73"
 slate <- "#587187"
 style <- theme_minimal(base_size = 13) +
   theme(
@@ -61,7 +61,7 @@ ggplot(hurdles, aes(rc, item)) +
   geom_vline(xintercept = 0, colour = slate, linetype = "dashed") +
   geom_segment(aes(x = lo, xend = hi, yend = item), colour = slate,
                linewidth = 0.9, lineend = "round") +
-  geom_point(colour = teal, size = 2.7) +
+  geom_point(colour = petrol, size = 2.7) +
   geom_text(aes(x = .36, label = estimate), hjust = 1,
             colour = ink, size = 4.1) +
   facet_wrap(~ Category, ncol = 1, scales = "free_y",
@@ -80,8 +80,8 @@ ggplot(hurdles, aes(rc, item)) +
   style +
   theme(panel.spacing.y = grid::unit(14, "pt"),
         panel.grid.major.y = element_line(colour = "#EDF1F2"),
-        strip.background = element_rect(fill = "#E5F1ED", colour = NA),
-        strip.text = element_text(colour = teal, margin = margin(6, 6, 6, 6)),
+        strip.background = element_rect(fill = "#E8F0F3", colour = NA),
+        strip.text = element_text(colour = petrol, margin = margin(6, 6, 6, 6)),
         axis.text.y = element_text(hjust = 0, size = 12, lineheight = .94))
 
 ```

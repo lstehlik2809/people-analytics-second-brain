@@ -209,9 +209,9 @@ interval_plot <- function(terms, labels, title, digits) {
   ticks <- ticks[ticks >= limits[1] & ticks <= limits[2]]
   ggplot(estimates, aes(median, term)) +
     geom_vline(xintercept = 0, linewidth = .55, colour = slate) +
-    geom_segment(aes(x = low, xend = high, yend = term), colour = teal,
+    geom_segment(aes(x = low, xend = high, yend = term), colour = "#155D73",
                  linewidth = 1.3) +
-    geom_point(colour = teal, size = 3.5) +
+    geom_point(colour = "#155D73", size = 3.5) +
     geom_text(aes(x = right, label = paste0(fmt(median), "  [", fmt(low),
                                               ", ", fmt(high), "]")),
               hjust = 0, size = 4, colour = ink) +
@@ -339,8 +339,8 @@ curve <- density(as.numeric(wp))
 distribution <- tibble(wins = curve$x, height = curve$y / max(curve$y))
 
 ggplot(distribution, aes(wins, height)) +
-  geom_area(fill = "#B7DFD4") +
-  geom_line(colour = teal, linewidth = .85) +
+  geom_area(fill = "#BEDDEA") +
+  geom_line(colour = "#155D73", linewidth = .85) +
   annotate("segment", x = 95, xend = 95, y = -.38, yend = 1.06,
            linetype = "dashed", colour = slate) +
   annotate("text", x = 94.5, y = .94, label = "Target  95", hjust = 1,
@@ -350,12 +350,12 @@ ggplot(distribution, aes(wins, height)) +
   annotate("text", x = realNWins - .5, y = 1.12, hjust = 1, size = 4.4,
            label = paste("Actual ", realNWins), fontface = "bold", colour = ink) +
   geom_segment(data = intervals, aes(x = low, xend = high, y = y, yend = y),
-               linewidth = 2, colour = teal) +
+               linewidth = 2, colour = "#155D73") +
   geom_text(data = intervals, aes(x = 94, y = y, label = level),
             hjust = 1, colour = ink, size = 4.1) +
   geom_text(data = intervals, aes(x = high + .6, y = y,
               label = sprintf("%.1f–%.1f", low, high)),
-            hjust = 0, colour = teal, size = 4) +
+            hjust = 0, colour = "#155D73", size = 4) +
   scale_x_continuous(breaks = seq(80, 140, 5)) +
   coord_cartesian(xlim = c(85, 125)) +
   labs(title = "Oakland won 103 games in 2002",

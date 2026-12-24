@@ -53,19 +53,19 @@ def performance_chart(scores, score, title, xlabel, bins, ticks, labels, note, u
     bars = pd.DataFrame({"start": bins[:-1], "end": bins[1:],
                          "share": 100 * counts / len(scores)})
     high = bars["share"].max()
-    teal, ink = "#006D59", "#182F3B"
+    petrol, ink = "#155D73", "#182F3B"
     return (
         ggplot(bars)
         + geom_rect(aes(xmin="start", xmax="end", ymax="share"),
                     ymin=0, fill="#94B9C9", color="white", size=0.25)
         + annotate("segment", x=score, xend=score, y=0, yend=1.07*high,
-                   color=teal, size=1.2)
+                   color=petrol, size=1.2)
         + annotate("segment", x=left, xend=right, y=1.4*high, yend=1.4*high,
                    color="#DCE5E9", size=2)
         + annotate("segment", x=left, xend=marker, y=1.4*high, yend=1.4*high,
-                   color=teal, size=2)
-        + annotate("point", x=marker, y=1.4*high, color=teal, size=3.5)
-        + annotate("text", x=left, y=1.6*high, ha="left", size=12, color=teal,
+                   color=petrol, size=2)
+        + annotate("point", x=marker, y=1.4*high, color=petrol, size=3.5)
+        + annotate("text", x=left, y=1.6*high, ha="left", size=12, color=petrol,
                    fontweight="bold", label=f"Profile ranks above {rank:.1f}% of 10,000 simulated people")
         + annotate("text", x=left, y=1.235*high, label="0%", ha="left", size=10)
         + annotate("text", x=right, y=1.235*high, label="100%", ha="right", size=10)
@@ -78,14 +78,14 @@ def performance_chart(scores, score, title, xlabel, bins, ticks, labels, note, u
                 plot_title=element_text(size=16, weight="bold", color=ink, ha="left"),
                 axis_text=element_text(size=11, color=ink),
                 axis_title=element_text(size=12, color=ink),
-                plot_caption=element_text(size=10, color=teal, ha="left"),
+                plot_caption=element_text(size=10, color=petrol, ha="left"),
                 panel_grid_major_x=element_blank(), panel_grid_minor=element_blank())
     )
 
 plot = performance_chart(
     data["sum"], profile_normal, "Adding skills puts the profile near the middle",
     "Sum of skill scores", np.linspace(0, 7, 36), range(8), list(map(str, range(8))),
-    f"Green line = profile score of {profile_normal:.3f}. Each bar spans 0.2 points."
+    f"Dark line = profile score of {profile_normal:.3f}. Each bar spans 0.2 points."
 )
 plot.draw(show=True)
 ```
@@ -100,7 +100,7 @@ plot = performance_chart(
     "Multiplying skills puts it in the bottom quarter",
     "Product of skill scores", np.linspace(0, 0.052, 27),
     [0, 0.01, 0.02, 0.03, 0.04, 0.051], ["0", "0.01", "0.02", "0.03", "0.04", "0.05+"],
-    f"Green line = {profile_powerlaw:.7f}. Bars span 0.002, except for the open last bin.", upper=upper
+    f"Dark line = {profile_powerlaw:.7f}. Bars span 0.002, except for the open last bin.", upper=upper
 )
 plot.draw(show=True)
 ```

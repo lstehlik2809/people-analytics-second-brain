@@ -43,80 +43,68 @@ HR analytika pomáhá optimalizovat nastavení tohoto mechanismu tím, že umož
 Právě posledně jmenovaný způsob využití HR analytiky často představuje jeden z prvních druhů HR analytických projektů, kterými se ve firmách s HR analytikou začíná, a to z dobře pochopitelného důvodu. S **nežádoucími odchody zaměstnanců** jsou totiž spojené [vysoké přímé i nepřímé náklady](http://login.bersin.com/uploadedFiles/021517-calculating-true-cost-voluntary-turnover.pdf), takže i poměrně mírné snížení odchodovosti zaměstnanců může představovat značnou úsporu, kterou ocení management každé firmy. Naléhavost tohoto problému navíc ještě zvyšuje současná fáze ekonomického cyklu s rekordně nízkou mírou nezaměstnanosti, která v kombinaci s různými on-line platformami na zprostředkování práce motivuje mnoho lidí k hledání nového místa, kde, jak doufají, bude práce zajímavější, smysluplnější a lépe placená a kde kolegové budou sympatičtější a šéfové inspirativnější. Viz také graf níže, který na datech z USA názorně dokládá těsnost vztahu mezi mírou nezaměstnanosti a mírou dobrovolné odchodovosti zaměstnanců (*r* = -0,95, *p* < 0,001 ).
 
 ```r
-# Nacteni dat ----------------------------------------------------
-
-# Nacteni potrebnych knihoven
 library(readxl)
 library(tidyverse)
 
-# Nacteni dat po jejich stazeni z https://www.bls.gov/news.release/jolts.t18.htm , resp. 
-# https://data.bls.gov/pdq/SurveyOutputServlet
-unmpl_data <- read_xlsx("./BLS_Unemployment_Rates.xlsx", sheet = "Unemployment Rate", col_names = TRUE)
+# Archivované tabulky BLS. Čísla měsíců získáme bez závislosti na jazyce systému.
+nezam <- read_xlsx("BLS_Unemployment_Rates.xlsx", sheet = "Unemployment Rate",
+                   skip = 1) %>%
+  mutate(datum = lubridate::make_date(as.integer(str_sub(Month, -4)),
+                                      match(substr(Month, 1, 3), month.abb))) %>%
+  select(datum, nezamestnanost = Total)
 
-quits_data <- read_xlsx("./BLS_Quits_Rates.xlsx")
+odchody <- read_xlsx("BLS_Quits_Rates.xlsx", skip = 11) %>%
+  pivot_longer(Jan:Dec, names_to = "mesic", values_to = "odchody",
+               values_drop_na = TRUE) %>%
+  mutate(datum = lubridate::make_date(Year, match(mesic, month.abb))) %>%
+  select(datum, odchody)
 
-# Priprava dat pro vizualizaci ------------------------------------
+data <- inner_join(nezam, odchody, by = "datum", relationship = "one-to-one") %>%
+  arrange(datum)
+stopifnot(!anyNA(data), all(data$datum == seq(min(data$datum), max(data$datum), by = "month")))
+r <- cor(data$nezamestnanost, data$odchody)
+graf <- data %>%
+  pivot_longer(-datum, names_to = "ukazatel", values_to = "mira") %>%
+  mutate(ukazatel = factor(ukazatel, c("nezamestnanost", "odchody"),
+                            c("Míra nezaměstnanosti", "Míra dobrovolné odchodovosti")))
 
-# Data k mire nezamestnanosti
-# Prejmenovani sloupcu
-colnames(unmpl_data) <- c("Date", "Unmpl_Rate")
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
 
-# Odstraneni prvniho radku
-unmpl_data <- unmpl_data[-1,]
+ggplot(graf, aes(datum, mira, colour = ukazatel)) +
+  geom_line(linewidth = 0.9) +
+  facet_wrap(~ ukazatel, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c(slate, petrol)) +
+  scale_y_continuous(labels = scales::label_number(suffix = " %", decimal.mark = ","),
+                     breaks = scales::breaks_pretty(n = 4)) +
+  scale_x_date(breaks = as.Date(paste0(seq(2001, 2017, 2), "-01-01")),
+               date_labels = "%Y", expand = expansion(mult = c(0.03, 0.02))) +
+  labs(title = "Při vyšší nezaměstnanosti lidé méně často odcházeli",
+       subtitle = paste0("USA   ·   prosinec 2000 až leden 2018   ·   sezónně očištěno   ·   r = ",
+                         formatC(r, digits = 2, format = "f", decimal.mark = ",")),
+       x = NULL, y = NULL,
+       caption = "Zdroj   U.S. Bureau of Labor Statistics   ·   Každý panel má vlastní stupnici.") +
+  style +
+  theme(legend.position = "none", panel.grid.major.x = element_blank(),
+        panel.spacing = grid::unit(1.2, "lines"))
 
-# Zmena typu dat
-library(lubridate)
-unmpl_data <- unmpl_data %>%
-  mutate(Unmpl_Rate = as.numeric(Unmpl_Rate),
-         Date = myd(Date, truncated = 1))
-
-# Data k dobrovolne odchodovosti zamestnancu
-# Prejmenovani sloupcu
-colnames(quits_data) <- quits_data[11,]
-
-# Odstraneni prvnich 11 radku
-quits_data <- quits_data[-1:-11,]
-
-# Zmena typu data a formatu dat z sirokeho na dlouhy
-quits_data <- quits_data %>%
-  gather(Month, Quits_Rate, Jan:Dec, factor_key= FALSE) %>%
-  na.omit() %>%
-  mutate(Year = as.integer(Year),
-         Quits_Rate = as.numeric(Quits_Rate)) %>%
-  mutate(Date = paste(Month, " ", Year)) %>%
-  mutate(Date = myd(Date, truncated = 1)) %>%
-  select(Date, Quits_Rate) %>%
-  arrange(Date)
-  
-# Spojeni obou souboru dat do jednoho
-mydata <- quits_data %>%
-  inner_join(unmpl_data, by = "Date")
-
-# Vizualizace dat -----------------------------------------------
-library(scales)
-
-# Vytvoreni grafu
-mydata %>%
-  ggplot(aes(x = Date)) +
-  geom_line(aes(y = Quits_Rate, color = "Míra dobrovolné odchodovosti (po statistickém odstranění sezónní komponenty)"), size = 1.5) +
-  geom_line(aes(y = Unmpl_Rate/5, color = "Míra nezaměstnanosti (po statistickém odstranění sezónní komponenty)"), size = 1.5) +
-  scale_y_continuous(sec.axis = sec_axis(~.*5, name = "Měsíční míra nezaměstnanosti [%]")) +
-  scale_x_date(date_breaks = "12 months",
-               labels=date_format("%m/%y")) +
-  scale_colour_manual(values = c("#0A9BD0", "orange")) +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position="bottom", 
-        legend.direction = "vertical") +
-  labs(title = "Vztah mezi mírou nezaměstnanosti a mírou dobrovolné odchodovosti",
-       subtitle = "Údaje pro USA mezi lety 2001 a 2018",
-       caption = "Zdroj dat: Bureau of Labor Statistics",
-       y = "Měsíční míra dobrovolné odchodovosti [%]",
-       x = "Měsíc a rok",
-       colour = "")
-
-# Korelace mezi mirou nezamestnanosti a dobrovolne odchodovosti zamestnancu
-# cor.test(mydata$Quits_Rate, mydata$Unmpl_Rate)$estimate
-# cor.test(mydata$Quits_Rate, mydata$Unmpl_Rate)$p.value
 ```
 
 Vzhledem k palčivosti tohoto problému, který trápí nejednu firmu, není žádným velkým překvapením, že se tématu odchodovosti zaměstnanců věnovalo a stále věnuje velké množství různých studií. Takto např. na konci roku 2017 vyšla rozsáhlá meta-analýza od autorů [Rubensteina, Eberlyové a Leeho](https://onlinelibrary.wiley.com/doi/abs/10.1111/peps.12226), kteří syntetizovali výsledky více než 300 dílčích výzkumů týkajících se prediktorů odchodovosti. Můžeme se tak oprávněně ptát, co nového nám může přinést HR analytika zaměřená na odchodovost zaměstnanců realizovaná pouze v jediné organizaci. Nebylo vše podstatné k tomuto tématu již objeveno? (K této otázce viz např. [tento inspirativní a trochu provokativní článek](https://www.linkedin.com/pulse/predicting-turnover-stating-bleedin-obvious-hedegaard-rasmussen/) od [Thomase Rasmussena](https://www.linkedin.com/in/thomas-hedegaard-rasmussen-9b26043/).) Je pravda, že není příliš pravděpodobné, že při analýze vašich vlastních dat narazíte na nějaký naprosto nový faktor související s odchodovostí. Na druhou stranu je rovněž pravda, že každá organizace je v něčem jedinečná, takže některé z retenčních faktorů pro danou organizaci budou pravděpodobně více a jiné méně důležité. Tato informace o relativní důležitosti jednotlivých retenčních faktorů je potom klíčová při nastavování retenčního plánu a HR analytika může být při tomto velice nápomocná.
@@ -162,15 +150,15 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 
 ## Figures
 
-![](./hr-analytika-a-odchodovost-zamstnanc/unnamed-chunk-2-1.png)
+![V USA se při růstu nezaměstnanosti snižovala míra dobrovolných odchodů. Měsíční řady mají korelaci −0,95.](./hr-analytika-a-odchodovost-zamstnanc/unnamed-chunk-2-1.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
+- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 <!-- RELATED:END -->
 
 ---

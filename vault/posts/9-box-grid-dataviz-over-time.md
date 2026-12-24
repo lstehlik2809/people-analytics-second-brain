@@ -12,7 +12,7 @@ In one of my projects, I’m really struggling to find an effective and intuitiv
 
 Putting aside all the conceptual and philosophical objections to the 9-box - has anyone come across a good way to visualize this? Or had a good experience with something that worked?
 
-I tried a Sankey chart, which usually does a great job at showing transitions, but in this case it didn’t preserve the “2D logic” behind the grid - or at least I couldn’t figure out how to make it work. 
+I tried a Sankey chart, which usually does a great job at showing transitions, but in this case it didn’t preserve the “2D logic” behind the grid - or at least I couldn’t figure out how to make it work.
 
 The best idea I’ve got so far is shown below, including the R code behind it. It sort of does the job, but only if I visualize it cell by cell, which isn’t ideal, especially outside the dashboard environment 🫤
 
@@ -32,7 +32,7 @@ start_pot_filter <- 1
 # Set a seed for reproducibility of the random data
 set.seed(42)
 
-n_employees <- 1000 
+n_employees <- 1000
 
 # Helper function to generate scores
 generate_scores <- function(n) {
@@ -87,90 +87,75 @@ new_hires_data <- tibble(
 # Combine original data with new hires
 talent_data_wide <- bind_rows(talent_data_wide, new_hires_data)
 
-# Filter for employees who started in the source cell and have data for both years ("Movers")
-movers_data <- talent_data_wide %>%
-  filter(id %in% source_employee_ids, !is.na(year2_perf))
+# Compare destinations only for people who started in the selected cell
+# and have both ratings. New hires and leavers are reported separately.
+rated <- talent_data_wide %>%
+  filter(id %in% source_employee_ids, !is.na(year2_perf), !is.na(year2_pot))
+n_rated <- nrow(rated)
+stopifnot(n_rated > 0, n_rated + n_leavers == length(source_employee_ids))
 
-# Calculate transition percentages for labels based only on "Movers"
-total_movers <- nrow(movers_data)
+cells <- rated %>%
+  count(year2_perf, year2_pot) %>%
+  complete(year2_perf = 1:3, year2_pot = 1:3, fill = list(n = 0L)) %>%
+  mutate(same = year2_perf == start_perf_filter & year2_pot == start_pot_filter,
+         shade = case_when(same ~ "Same", n > 0 ~ "Moved", TRUE ~ "Empty"),
+         share = n / n_rated,
+         detail = case_when(
+           same ~ sprintf("%.1f%% stayed", 100 * share),
+           n > 0 ~ sprintf("%.1f%% moved", 100 * share),
+           TRUE ~ ""
+         ))
+stayed <- sum(cells$n[cells$same])
+levels_3 <- c("Low", "Medium", "High")
+stopifnot(sum(cells$n) == n_rated, sum(cells$same) == 1)
 
-label_data <- movers_data %>%
-  group_by(year2_perf, year2_pot) %>%
-  summarise(count = n(), .groups = 'drop') %>%
-  mutate(
-    percentage = count / total_movers * 100,
-    label_text = sprintf("%.1f%%", percentage),
-    x_pos = year2_perf - 0.1,
-    y_pos = year2_pot - 0.1
-  )
-
-# Prepare data for plotting trajectories (only for "Movers")
-jitter_amount <- 0.3
-movers_long <- movers_data %>%
-  pivot_longer(cols = -id, names_to = c("year", ".value"), names_pattern = "year(.)_(.*)") %>%
-  mutate(
-    perf_jitter = perf - 0.5 + runif(n(), -jitter_amount, jitter_amount),
-    pot_jitter = pot - 0.5 + runif(n(), -jitter_amount, jitter_amount),
-    year = factor(year, levels = c("1", "2"), labels = c("2024", "2025"))
-  )
-
-# Prepare data for plotting new hires in 2025
-new_hires_long <- new_hires_data %>%
-  pivot_longer(cols = -id, names_to = c("year", ".value"), names_pattern = "year(.)_(.*)") %>%
-  filter(!is.na(perf)) %>%
-  mutate(
-    perf_jitter = perf - 0.5 + runif(n(), -jitter_amount, jitter_amount),
-    pot_jitter = pot - 0.5 + runif(n(), -jitter_amount, jitter_amount),
-    year = "2025"
-  )
-
-# --- 4. CHART GENERATION ---
-axis_labels <- c("Low", "Medium", "High")
-axis_breaks <- c(0.5, 1.5, 2.5)
-
-ggplot() +
-  geom_vline(xintercept = c(0, 1, 2, 3), color = "grey85", linetype = "dashed") +
-  geom_hline(yintercept = c(0, 1, 2, 3), color = "grey85", linetype = "dashed") +
-  
-  # Add connector lines and points for "Movers"
-  geom_line(data = movers_long, aes(x = perf_jitter, y = pot_jitter, group = id), color = "grey50", alpha = 0.5) +
-  geom_point(data = movers_long, aes(x = perf_jitter, y = pot_jitter, color = year), size = 3, alpha = 0.6) +
-  
-  # Add points for "New Hires" in 2025 (using a different shape)
-  geom_point(data = new_hires_long, aes(x = perf_jitter, y = pot_jitter), color = "#d62728", shape = 17, size = 4, alpha = 0.8) +
-  
-  # Add percentage labels
-  geom_text(
-    data = label_data, aes(x = x_pos, y = y_pos, label = label_text),
-    fontface = "bold", color = "black", size = 4, hjust = 1, vjust = 1
-  ) +
-  
-  scale_color_manual(values = c("2024" = "#007acc", "2025" = "#d62728")) +
-  scale_x_continuous(name = "Performance", limits = c(0, 3), breaks = axis_breaks, labels = axis_labels) +
-  scale_y_continuous(name = "Potential", limits = c(0, 3), breaks = axis_breaks, labels = axis_labels) +
-  
-  labs(
-    title = "Talent Trajectories",
-    subtitle = sprintf("Visualizing movement from Perf: %s / Pot: %s \n(N=%d Movers, %d Leavers, %d New Hires)", 
-                       axis_labels[start_perf_filter], axis_labels[start_pot_filter],
-                       total_movers, n_leavers, n_new_hires),
-    caption = "Note: Percentages in cells refer to the destination of 'Movers' only.\nNew Hires in 2025 are shown as triangles.",
-    color = "Year"
-  ) +
-  theme_minimal() +
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
   theme(
-    plot.title = element_text(size = 18, face = "bold"),
-    plot.subtitle = element_text(size = 12, color = "grey30"),
-    legend.position = "top",
-    panel.grid.major = element_blank(),
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
     panel.grid.minor = element_blank(),
-    aspect.ratio = 1,
-    plot.background = element_rect(fill="white", color = "white")
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
   )
+
+ggplot(cells, aes(year2_perf, year2_pot)) +
+  geom_tile(aes(fill = shade), width = 0.96, height = 0.94) +
+  geom_text(aes(label = n, colour = shade), nudge_y = 0.10, size = 7,
+            fontface = "bold") +
+  geom_text(aes(label = detail, colour = shade), nudge_y = -0.19, size = 4.2) +
+  scale_fill_manual(values = c(Same = petrol, Moved = "#D2E5EF", Empty = "#F2F5F6")) +
+  scale_colour_manual(values = c(Same = "white", Moved = ink, Empty = "#667C89")) +
+  scale_x_continuous(breaks = 1:3, labels = levels_3, expand = c(0, 0)) +
+  scale_y_continuous(breaks = 1:3, labels = levels_3, expand = c(0, 0)) +
+  labs(
+    title = sprintf("%d stayed in the same box and %d moved", stayed, n_rated - stayed),
+    subtitle = sprintf("In 2024, %d people started with %s performance and %s potential.\nThe grid shows 2025 ratings for the %d who remained.",
+                       length(source_employee_ids), tolower(levels_3[start_perf_filter]),
+                       tolower(levels_3[start_pot_filter]), n_rated),
+    x = "Performance in 2025", y = "Potential in 2025",
+    caption = sprintf("Simulated data. Shares exclude %d leavers and %d new hires.\nNew hires entered the selected starting box in 2025.",
+                      n_leavers, n_new_hires)
+  ) +
+  style +
+  theme(legend.position = "none", panel.grid.major = element_blank(),
+        axis.title.y = element_text(margin = margin(r = 8)),
+        plot.subtitle = element_text(size = 12.5, lineheight = 1.15),
+        plot.caption = element_text(lineheight = 1.1))
 
 ```
 
-![](./9-box-grid-dataviz-over-time/unnamed-chunk-1-1.png)
+![Of 92 people rated again, 61 stayed in the low performance and low potential box and 31 moved. The percentages exclude leavers and new hires.](./9-box-grid-dataviz-over-time/unnamed-chunk-1-1.png)
 
 Would be super grateful for any tips or suggestions on dataviz tools or approaches worth exploring 🙏
 
@@ -180,7 +165,7 @@ Would be super grateful for any tips or suggestions on dataviz tools or approach
 - [[org-chart-and-collaboration|Org chart and collaboration]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
+- [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 <!-- RELATED:END -->
 
 ---

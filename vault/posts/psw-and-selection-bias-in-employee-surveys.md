@@ -89,7 +89,7 @@ fig, ax = survey_axes("Most initial scores are near the top of the scale",
                       "10,000 simulated employees  ·  Share in each half-point bin", 3.7)
 ax.hist(raw_engagement, bins=np.arange(0, 10.5, .5),
         weights=np.ones(len(raw_engagement)) / len(raw_engagement),
-        color=teal, edgecolor="white", linewidth=1)
+        color="#155D73", edgecolor="white", linewidth=1)
 _ = ax.set_xlim(0, 10)
 _ = ax.set_xticks(range(11))
 _ = ax.set_yticks([0, .05, .10, .15])

@@ -20,152 +20,105 @@ If you’re curious about how to get from survival function to average remaining
 First, let's upload the dummy data and create functions that allow us to estimate and display the survival curve and the corresponding expected remaining time curve.
 
 ```python
-# libraries used
+import numpy as np
 import pandas as pd
+from pathlib import Path
 from plotnine import *
 from sksurv.nonparametric import kaplan_meier_estimator
 
-# uploading the data
-data_bulb = pd.read_csv('./attrition_data_bulb.csv')
-data_wine = pd.read_csv('./attrition_data_wine.csv')
+def load_team(team):
+    filename = f"attrition_data_{team}.csv"
+    base = "https://blog-about-people-analytics.netlify.app/posts/2024-02-26-expected-remaining-time/"
+    data = pd.read_csv(filename if Path(filename).exists() else base + filename)
+    assert data.event.dtype == bool and data.tenure_years.ge(0).all()
+    return data
 
-# function for estimating and plotting the survival function 
-def survival_function_estimation_plotting(data, plot_name = 'chart'):    
-    # estimating the survival function using the Kaplan-Meier estimator
-    time, survival_prob, conf_int = kaplan_meier_estimator(data["event"], data["tenure_years"], conf_level=0.95, conf_type="log-log")
-    
-    # supp df for dataviz
-    supp_df = pd.DataFrame({
-        'time': time,
-        'survival_prob': survival_prob,
-        'lower_ci': conf_int[0],
-        'upper_ci': conf_int[1]
-    })
-    
-    # dataviz
-    plot = (
-        ggplot(supp_df, aes(x='time')) +
-        geom_step(aes(y='survival_prob'), color='#23004C', size=1) +
-        geom_ribbon(aes(ymin='lower_ci', ymax='upper_ci'), alpha=0.25) +
-        scale_y_continuous(limits=[0,1]) +
-        labs(
-            title="Probability of staying over time since joining the company",
-            x='TIME (IN YEARS)', 
-            y='ESTIMATED PROBABILITY OF STAYING'
-        ) +
-        theme_bw() +
-        theme(
-            plot_title=element_text(size=20, margin={'b': 12}, ha='left'),
-            axis_title_x=element_text(size=15, margin={'t': 15}),
-            axis_title_y=element_text(size=15, margin={'r': 15}),
-            axis_text_x=element_text(size=10),
-            axis_text_y=element_text(size=10),
-            strip_text_x=element_text(size=14, weight='bold'),
-            panel_grid_major=element_blank(),
-            panel_grid_minor=element_blank(),
-            figure_size=(12, 6.5)
-        ) 
+data_bulb = load_team("bulb")
+data_wine = load_team("wine")
+
+ink, petrol = "#182F3B", "#155D73"
+
+def curve_chart(df, title, subtitle, ylabel, ticks, note, limits, labels, highlight):
+    return (
+        ggplot(df, aes("year", "estimate"))
+        + geom_ribbon(aes(ymin="low", ymax="high"), fill="#C8E1EB")
+        + geom_vline(xintercept=2, color="#607583", linetype="dashed", size=0.6)
+        + geom_line(color=petrol, size=1.1)
+        + annotate("point", x=2, y=highlight, color=petrol, size=3.5)
+        + scale_x_continuous(breaks=ticks, expand=(0.015, 0))
+        + scale_y_continuous(breaks=labels[0], labels=labels[1], expand=(0, 0))
+        + coord_cartesian(ylim=limits)
+        + labs(title=title, subtitle=subtitle, x="Years since joining", y=ylabel, caption=note)
+        + theme_minimal()
+        + theme(figure_size=(6.9, 4.55), dpi=192,
+                plot_title=element_text(size=14, weight="bold", color=ink, ha="left"),
+                plot_subtitle=element_text(size=11.5, color=petrol, ha="left"),
+                plot_caption=element_text(size=9.8, color="#435969", ha="left"),
+                axis_title=element_text(size=11.5, color=ink),
+                axis_text=element_text(size=11, color=ink),
+                panel_grid_major_x=element_blank(), panel_grid_minor=element_blank())
     )
-    
-    # saving the plot
-    # ggsave(plot=plot, filename=f'survival_curve_{plot_name}.png', width=12, height=6, dpi=500)
-    
-    # printing the plot
-    print(plot)
 
-
-
-# function for computing the average remaining time in the company
-def remaining_time(data):    
-    results = []
-    # iterating over each time point in the data's index
-    for t in data.index:
-        if data.loc[t, "survival_prob"] > 0:
-            # calculating the conditional survival probabilities from time t onwards
-            # by dividing the survival probabilities by the survival probability at time t
-            conditional_df = data.loc[t:, "survival_prob"] / data.loc[t, "survival_prob"]
-            
-            # removing the survival probability at time t from the calculations 
-            # as it's not needed for the expected additional time calculation
-            conditional_df = conditional_df.iloc[1:]
-            
-            # calculating the expected additional time by taking the weighted average 
-            # of the time points, using the conditional survival probabilities as weights
-            expected_additional_time = sum(conditional_df.values * (conditional_df.index - t)) / conditional_df.sum()
-            result = {
-                "time": t, 
-                "expected_additional_time": expected_additional_time
-            }
-            
-            # adding the result to the results list
-            results.append(result)
-        else:
-            pass
-    
-    # converting the results list to a DataFrame
-    return pd.DataFrame(results)
-
-
-
-# function for estimating the uncertainty using the bootstrapping technique and for plotting the results
-def remaining_time_bootstraping_plotting(data, n_bootstrap=100, plot_name='chart'):    
-    # calculating the expected remaining time using all the data
-    time, survival_prob = kaplan_meier_estimator(data["event"], data["tenure_years"])
-    supp_df_all = pd.DataFrame({'time': time, 'survival_prob': survival_prob})
-    supp_df_all = supp_df_all .set_index('time')
-    all_results_df = remaining_time(supp_df_all) 
-
-    # estimating the uncertainty using the bootstrapping technique
-    all_curves = []
-    
-    for i in range(n_bootstrap):
-        # resampling the data with replacement
-        bootstrap_sample = data.sample(n=len(data), replace=True)
-        # estimating the survival function using the Kaplan-Meier estimator
-        time, survival_prob = kaplan_meier_estimator(bootstrap_sample["event"], bootstrap_sample["tenure_years"])
-        # supp df for further calculations
-        supp_df = pd.DataFrame({'time': time, 'survival_prob': survival_prob})
-        supp_df  = supp_df.set_index('time')
-        # calculating the expected remaining time
-        remaining_time_bootstrap = remaining_time(supp_df)
-        # adding a column to identify the bootstrap iteration
-        remaining_time_bootstrap['bootstrap_id'] = i
-        # adding the result to the all_curves list
-        all_curves.append(remaining_time_bootstrap)
-    
-    # concatenating all bootstrap results into a single df
-    bootstrap_results_df = pd.concat(all_curves)
-    
-    # dataviz
-    plot = (
-        ggplot() +
-        geom_step(bootstrap_results_df, aes(x='time', y='expected_additional_time', group='bootstrap_id'), color='grey', alpha=0.1) +
-        geom_step(all_results_df, aes(x='time', y='expected_additional_time'), color='#23004C', size=1) +
-        labs(
-            title="Average remaining time in the company",
-            x='TIME SINCE JOINING THE COMPANY (IN YEARS)', 
-            y='AVERAGE REMAINING TIME (IN YEARS)'
-        ) +
-        theme_bw() +
-        theme(
-            plot_title=element_text(size=20, margin={'b': 12}, ha='left'),
-            axis_title_x=element_text(size=15, margin={'t': 15}),
-            axis_title_y=element_text(size=15, margin={'r': 15}),
-            axis_text_x=element_text(size=10),
-            axis_text_y=element_text(size=10),
-            strip_text_x=element_text(size=14, weight='bold'),
-            panel_grid_major=element_blank(),
-            panel_grid_minor=element_blank(),
-            figure_size=(12, 6.5)
-        ) 
+def survival_plot(data, team):
+    t, s, ci = kaplan_meier_estimator(data.event, data.tenure_years, conf_type="log-log",
+                                      conf_level=0.95)
+    # Duplicate the knots so both the curve and its bounds are step functions.
+    year = np.repeat(np.r_[0, t], 2)[1:]
+    def steps(values):
+        return np.repeat(np.r_[1, values], 2)[:-1]
+    df = pd.DataFrame(dict(year=year, estimate=steps(s), low=steps(ci[0]), high=steps(ci[1])))
+    at_two = s[np.searchsorted(t, 2, side="right") - 1]
+    last = int(t.max())
+    at_risk = (data.tenure_years >= last).sum()
+    ticks = range(0, last + 1, 1 if last <= 4 else 2)
+    plot = curve_chart(
+        df, f"{team}  ·  Probability of staying",
+        f"An estimated {at_two:.0%} remain after 2 years.",
+        "Probability of staying", ticks,
+        f"Kaplan–Meier estimate with pointwise 95% confidence intervals.\n"
+        f"{len(data):,} simulated employees. At year {last}, {at_risk} are still at risk.",
+        (-0.01, 1.02), (np.arange(6)/5, [f"{i*20}%" for i in range(6)]), at_two
     )
-    
-    # saving the plot
-    # ggsave(plot=plot, filename=f'remaining_time_curve_{plot_name}.png', width=12, height=6, dpi=500)
-    
-    # printing the plot
-    print(plot)
+    plot.draw(show=True)
 
+def remaining_time(data, starts, horizon=2):
+    # Restricted mean remaining time, conditional on staying past each start.
+    # Integrate S(u) from t to t + horizon and divide by S(t).
+    t, s = kaplan_meier_estimator(data.event, data.tenure_years)
+    if starts.max() + horizon > t[-1]:
+        raise ValueError("The chosen window extends past follow-up.")
+    # S is right-continuous. Include the interval before the first event.
+    t, s = np.r_[0, t], np.r_[1, s]
+    areas = np.r_[0, np.cumsum(np.diff(t) * s[:-1])]
+    def integral_at(u):
+        j = np.searchsorted(t, u, side="right") - 1
+        return areas[j] + s[j] * (u - t[j])
+    at_start = s[np.searchsorted(t, starts, side="right") - 1]
+    if np.any(at_start <= 0):
+        raise ValueError("Conditional survival is undefined at this tenure.")
+    return 12 * (integral_at(starts + horizon) - integral_at(starts)) / at_start
+
+def remaining_plot(data, team, last_start, n_boot=500):
+    # Same 24-month horizon in both teams. Stop before follow-up runs out.
+    starts = np.arange(12 * last_start + 1) / 12
+    estimates = remaining_time(data, starts)
+    rng = np.random.default_rng(42)
+    boot = np.array([
+        remaining_time(data.iloc[rng.integers(len(data), size=len(data))], starts)
+        for _ in range(n_boot)
+    ])
+    low, high = np.quantile(boot, [0.025, 0.975], axis=0)
+    df = pd.DataFrame(dict(year=starts, estimate=estimates, low=low, high=high))
+    two = estimates[24]
+    plot = curve_chart(
+        df, f"{team}  ·  Expected stay over the next 24 months",
+        f"At 2 years of tenure, the estimate is {two:.1f} of the next 24 months.",
+        "Expected months at the company", np.arange(0, last_start + 0.1, 0.5 if last_start == 2 else 2),
+        f"For those still employed. A 24-month window cannot establish NBUE or NWUE.\n"
+        f"Shading shows pointwise 95% bootstrap intervals ({n_boot} resamples).",
+        (14, 24.15), (range(14, 25, 2), [str(n) for n in range(14, 25, 2)]), two
+    )
+    plot.draw(show=True)
 
 ```
 
@@ -173,35 +126,35 @@ def remaining_time_bootstraping_plotting(data, n_bootstrap=100, plot_name='chart
 Now let's estimate and visualize these two curves for a "light bulb" team (i.e., a team exhibiting the NBUE characteristic)...
 
 ```python
-survival_function_estimation_plotting(data=data_bulb)
-remaining_time_bootstraping_plotting(data=data_bulb)
+survival_plot(data_bulb, "Light bulbs")
+remaining_plot(data_bulb, "Light bulbs", last_start=2)
 
 ```
 
 ... and now for a "wine" team (i.e., a team exhibiting, at least partially, the NWUE characteristic).
 
 ```python
-survival_function_estimation_plotting(data=data_wine)
-remaining_time_bootstraping_plotting(data=data_wine)
+survival_plot(data_wine, "Wines")
+remaining_plot(data_wine, "Wines", last_start=10)
 
 ```
 
 ## Figures
 
-![](./expected-remaining-time/bulb-1.png)
+![About 60% of the light bulb team remain after two years. Uncertainty rises near the end of follow-up.](./expected-remaining-time/bulb-1.png)
 
-![](./expected-remaining-time/bulb-2.png)
+![For people still employed after two years, the expected time at the company over the following 24 months is 20.9 months.](./expected-remaining-time/bulb-2.png)
 
-![](./expected-remaining-time/wine-5.png)
+![About 82% of the wine team remain after two years. Follow-up extends to nearly thirteen years.](./expected-remaining-time/wine-5.png)
 
-![](./expected-remaining-time/wine-6.png)
+![For people still employed after two years, the expected time at the company over the following 24 months is 23.4 months.](./expected-remaining-time/wine-6.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
+- [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
 <!-- RELATED:END -->
 

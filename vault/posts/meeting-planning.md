@@ -11,69 +11,82 @@ One of the recommended ways to save time in meetings is to plan them better in t
 
 For this reason, [Steven Rogelberg](https://www.linkedin.com/in/rogelberg/) suggests in his book [The Surprising Science of Meetings](https://www.amazon.com/Surprising-Science-Meetings-Lead-Performance/dp/0190689218) that all meeting times should be reduced by 5-10 percent by default.
 
-To assess whether you have room for improvement in this regard, it is useful to compare actual and planned meeting lengths. For illustration, the attached chart shows the distribution of the typical differences between actual and planned meeting lengths for each of our teams organizing online meetings over the course of a year. It clearly shows that a large proportion of teams are organizing meetings longer than necessary, by an average of 4 minutes. So in the case of our company [Time is Ltd.](https://www.timeisltd.com/), there definitely seems to be room for implementing Steven Rogelberg's suggestion. 
+To assess whether you have room for improvement in this regard, it is useful to compare actual and planned meeting lengths. For illustration, the attached chart shows the distribution of the typical differences between actual and planned meeting lengths for each of our teams organizing online meetings over the course of a year. It clearly shows that a large proportion of teams are organizing meetings longer than necessary, by an average of 4 minutes. So in the case of our company [Time is Ltd.](https://www.timeisltd.com/), there definitely seems to be room for implementing Steven Rogelberg's suggestion.
 
 ```r
-# uploading package
 library(tidyverse)
 
-# uploading data
-data <- readRDS("./tardiness.rds")
-
-# preparing data for density plot
-mydata <- with(density(data %>% pull(tardiness)), data.frame(x, y)) %>%
-  mutate(col = ifelse(x >= 0, "A", "B"))
-
-# visualizing data
-mydata %>%
-  ggplot() +
-  geom_rug(data = filter(data, tardiness >=0), aes(x = tardiness), color = "#4d009d", size = 0.55, alpha = 1, position = "identity") +
-  geom_rug(data = filter(data, tardiness <0), aes(x = tardiness), color = "#4d009d", size = 0.55, alpha = 0.5, position = "identity") +
-  
-  geom_area(data = filter(mydata, col == 'A'), aes(x = x, y = y), fill = '#4d009d', alpha = 1) + 
-  geom_area(data = filter(mydata, col == 'B'), aes(x = x, y = y),  fill = '#4d009d', alpha = 0.5) +
-  
-  geom_label(aes( x=-15.25, y=0.06, label=" Shorter than planned "), fill = "#a67fce", color="white", size=4.5 , fontface="bold",  family = "Nunito Sans",  label.padding = unit(0.5, "lines")) +
-  geom_label(aes( x=10.5, y=0.04, label=" Longer than planned "), fill = "#4d009d", color="white", size=4.5 , fontface="bold",  family = "Nunito Sans",  label.padding = unit(0.5, "lines")) +
-
-  labs(
-    x = "TYPICAL DIFFERENCE BETWEEN ACTUAL AND PLANNED LENGTHS OF MEETINGS",
-    y = "DENSITY",
-    title = "Do our online meetings end on time?",
-    subtitle = str_glue("On average, our teams organize online meetings {round(abs(mean(data$tardiness)),1)} minutes longer than necessary."),
-    caption = "\nPositive values indicate that online meetings tend to overrun; negative values indicate that online meetings are planned longer than they need to be."
-  ) +
-  scale_x_continuous(labels = scales::label_number(suffix = " min"), breaks =  seq(-40, 20, 10)) +
-  theme(plot.title = element_text(color = '#2C2F46', face = "bold", family = "URW Geometric", size = 20, margin=margin(0,0,12,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", family = "URW Geometric", size = 16, margin=margin(0,0,20,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 12, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position=c(.2,.98),
-        legend.key = element_rect(fill = "white"),
-        legend.key.size = unit(0, "cm"),
-        legend.margin = margin(-0.8,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 10, lineheight = 16),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
+# Download the original meeting-level data if they are not in the working directory.
+path <- "tardiness.rds"
+if (!file.exists(path)) {
+  path <- tempfile(fileext = ".rds")
+  download.file(
+    "https://raw.githubusercontent.com/lstehlik2809/People_Analytics_Blog/master/_posts/2022-01-30-meeting-planning/tardiness.rds",
+    path, mode = "wb", quiet = TRUE
   )
+}
+meetings <- readRDS(path)
+stopifnot(all(is.finite(meetings$tardiness)))
+
+# Each dot is one meeting. Bin by two minutes, keeping zero as a boundary.
+dots <- meetings %>%
+  mutate(midpoint = 2 * floor(tardiness / 2) + 1,
+         direction = if_else(tardiness < 0, "Shorter", "Longer")) %>%
+  group_by(midpoint) %>%
+  mutate(position = row_number()) %>%
+  ungroup()
+stopifnot(!any(meetings$tardiness == 0))
+shorter <- sum(meetings$tardiness < 0)
+longer <- sum(meetings$tardiness > 0)
+average <- mean(meetings$tardiness)
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+style <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", colour = ink),
+    plot.subtitle = element_text(colour = "#395160", margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(size = 11, colour = "#435969",
+                                hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title = element_text(colour = ink),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(colour = "#DFE6EA"),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    plot.margin = margin(8, 12, 8, 8)
+  )
+
+ggplot(dots, aes(midpoint, position)) +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_point(aes(colour = direction), size = 2.45) +
+  scale_colour_manual(values = c(Shorter = petrol, Longer = "#AD491C")) +
+  annotate("text", x = -17, y = max(dots$position) + 3.5,
+           label = sprintf("%d shorter than planned", shorter),
+           colour = petrol, fontface = "bold", size = 4.1) +
+  annotate("text", x = 8.5, y = max(dots$position) + 3.5,
+           label = sprintf("%d longer", longer),
+           colour = "#AD491C", fontface = "bold", size = 4.1) +
+  scale_x_continuous(breaks = seq(-40, 15, 5), limits = c(-41, 16),
+                     labels = scales::label_number(style_positive = "plus")) +
+  scale_y_continuous(breaks = NULL, expand = expansion(add = c(1, 2))) +
+  labs(title = sprintf("%d of %d meetings were shorter than planned", shorter, nrow(meetings)),
+       subtitle = sprintf("Meetings lasted %.1f minutes less than planned on average.",
+                          abs(average)),
+       x = "Actual minus planned meeting length (minutes)", y = NULL,
+       caption = "Each dot is one meeting. Differences are grouped in 2-minute intervals.") +
+  style +
+  theme(legend.position = "none", panel.grid.major = element_blank(),
+        axis.line.x = element_line(colour = "#9EADB6"))
 
 ```
 
-![](./meeting-planning/unnamed-chunk-1-1.png)
+![Each dot is one meeting. Of 165 meetings, 120 were shorter than planned and 45 were longer. The mean difference was minus four minutes.](./meeting-planning/unnamed-chunk-1-1.png)
 
-It is also worth noting the reverse situation where meetings take longer than planned, as a late end to one meeting becomes a late start to the next meeting. 
+It is also worth noting the reverse situation where meetings take longer than planned, as a late end to one meeting becomes a late start to the next meeting.
 
 How do you feel about finishing meetings too early or too late? Are both similarly unpleasant for you? And isn't actually having a shorter meeting than planned something positive?
 

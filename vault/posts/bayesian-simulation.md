@@ -91,18 +91,18 @@ def posterior_chart(draws, title, xlabel, percent=False, rollout=False):
         fmt = ".1%" if percent else ".2f"
         summary = (f"Mean {center:{fmt}}   ·   95% HDI from {lo:{fmt}} to {hi:{fmt}}")
 
-    ink, teal = "#182F3B", "#006D59"
+    ink, petrol = "#182F3B", "#155D73"
     fig, ax = plt.subplots(figsize=(6.9, 4.25))
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.23, top=0.77)
     fig.text(0.02, 0.91, title, fontsize=15, color=ink, weight="bold")
-    fig.text(0.02, 0.825, summary, fontsize=12, color=teal, weight="bold")
+    fig.text(0.02, 0.825, summary, fontsize=12, color=petrol, weight="bold")
     # Include the exact interval boundaries among the histogram edges.
     edges = np.unique(np.r_[np.linspace(x.min(), x.max(), 43), lo, hi])
     heights, _, bars = ax.hist(x, bins=edges, density=True, color="#C6D5DD")
     for bar, left, right in zip(bars, edges[:-1], edges[1:]):
         if left >= lo and right <= hi:
-            bar.set_facecolor("#6FBBAE")
-    ax.axvline(center, color=teal, lw=2)
+            bar.set_facecolor("#71AABD")
+    ax.axvline(center, color=petrol, lw=2)
     ax.spines[:].set_visible(False)
     ax.set_yticks([])
     ax.tick_params(length=0, colors=ink, labelsize=11, pad=6)

@@ -366,17 +366,17 @@ posterior_plot <- function(fit, topic, slope = FALSE) {
 
   ggplot(df, aes(value, density)) +
     geom_area(fill = "#DCE6EB") +
-    geom_area(data = filter(df, between(value, limits[1], limits[2])), fill = "#79BDB2") +
-    geom_line(colour = teal, linewidth = 0.8) +
+    geom_area(data = filter(df, between(value, limits[1], limits[2])), fill = "#81B3C5") +
+    geom_line(colour = "#155D73", linewidth = 0.8) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = ink, linewidth = 0.7) +
-    geom_vline(xintercept = center, colour = teal, linewidth = 0.9) +
+    geom_vline(xintercept = center, colour = "#155D73", linewidth = 0.9) +
     scale_x_continuous(breaks = if (slope) seq(-6, 6, 2) else seq(-50, 30, 10),
                        expand = c(0, 0)) +
     scale_y_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.04))) +
     labs(title = paste(title, "for", topic), subtitle = stats,
          x = axis, y = NULL, caption = note) +
     style +
-    theme(plot.subtitle = element_text(colour = teal, face = "bold"),
+    theme(plot.subtitle = element_text(colour = "#155D73", face = "bold"),
           panel.grid.major = element_blank())
 }
 

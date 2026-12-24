@@ -15,7 +15,7 @@ Their study analyzed 607 effect sizes from 23,663 observations and found that wh
 
 <div style="text-align:center">
 
-![](./feedback-effect-on-performance/effects_distribution.png)
+![Distribution of 607 feedback effects on performance, measured with Cohen’s d.](./feedback-effect-on-performance/effects_distribution.PNG)
 
 </div>
 

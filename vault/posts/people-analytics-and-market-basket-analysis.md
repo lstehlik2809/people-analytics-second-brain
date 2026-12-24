@@ -26,9 +26,9 @@ The long wait was probably simply because the PA problems I’d worked on hadn�
 ## Related notes
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
-- [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 <!-- RELATED:END -->
 
 ---

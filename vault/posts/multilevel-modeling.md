@@ -23,7 +23,7 @@ library(patchwork)
 
 data <- read_csv("data.csv")
 ink <- "#182F3B"
-teal <- "#006D59"
+petrol <- "#155D73"
 slate <- "#587187"
 style <- theme_minimal(base_size = 13) +
   theme(
@@ -60,7 +60,7 @@ overall <- support_plot(data, "black") +
 
 units <- split(data, data$Unit)
 panels <- imap(units, function(part, name) {
-  support_plot(part, teal) +
+  support_plot(part, petrol) +
     ggtitle(sprintf("%s  ·  n = %d", name, nrow(part)))
 })
 
@@ -169,9 +169,9 @@ note <- if (sum(divergences) > 0) {
 }
 
 ggplot(predictions, aes(oneonones, median)) +
-  geom_ribbon(aes(ymin = lower95, ymax = upper95), fill = "#DDEDE9") +
-  geom_ribbon(aes(ymin = lower80, ymax = upper80), fill = "#A9D6C9") +
-  geom_ribbon(aes(ymin = lower50, ymax = upper50), fill = "#6AB4A3") +
+  geom_ribbon(aes(ymin = lower95, ymax = upper95), fill = "#DEECF2") +
+  geom_ribbon(aes(ymin = lower80, ymax = upper80), fill = "#B2D3E1") +
+  geom_ribbon(aes(ymin = lower50, ymax = upper50), fill = "#76AEC3") +
   geom_line(colour = ink, linewidth = 1.1) +
   facet_wrap(~model, nrow = 1) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +

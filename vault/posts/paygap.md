@@ -305,7 +305,7 @@ library(patchwork)
 
 # Stejné pořadí kategorií a barvy v celé analýze.
 ink <- "#182F3B"
-teal <- "#006D59"
+petrol <- "#155D73"
 slate <- "#587187"
 style <- theme_minimal(base_size = 13) +
   theme(
@@ -323,7 +323,7 @@ style <- theme_minimal(base_size = 13) +
     strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
     plot.margin = margin(8, 12, 8, 8)
   )
-barvy <- c(Female = teal, Male = "#A14B1B")
+barvy <- c(Female = petrol, Male = "#A14B1B")
 pohlavi <- c(Female = "Ženy", Male = "Muži")
 stupne <- c("High School", "College", "Masters", "PhD")
 castka <- function(x, desetinna = 0) {
@@ -361,10 +361,10 @@ test <- statsExpressions::two_sample_test(mydata, gender, basePay, type = "bayes
 rozdil <- ggplot(test, aes(estimate, 0)) +
   geom_vline(xintercept = 0, colour = slate, linetype = "dashed") +
   geom_segment(aes(x = conf.low, xend = conf.high, yend = 0),
-               colour = teal, linewidth = 1.8) +
-  geom_point(size = 4, colour = teal) +
+               colour = petrol, linewidth = 1.8) +
+  geom_point(size = 4, colour = petrol) +
   geom_text(aes(label = paste(castka(estimate), "USD")), nudge_y = .35,
-            fontface = "bold", colour = teal, size = 4.5) +
+            fontface = "bold", colour = petrol, size = 4.5) +
   geom_text(aes(x = conf.low, label = castka(conf.low)), nudge_y = -.35, size = 4) +
   geom_text(aes(x = conf.high, label = castka(conf.high)), nudge_y = -.35, size = 4) +
   scale_x_continuous(limits = c(-14000, 1000), breaks = seq(-12000, 0, 4000),
@@ -396,9 +396,9 @@ mediany <- vzdelani %>% group_by(edu) %>%
 ggplot(vzdelani, aes(basePay / 1000, edu)) +
   geom_point(position = position_jitter(width = 0, height = .21, seed = 12),
              size = 1.5, colour = slate, alpha = .4) +
-  geom_boxplot(width = .18, colour = teal, outlier.shape = NA, linewidth = .75) +
+  geom_boxplot(width = .18, colour = petrol, outlier.shape = NA, linewidth = .75) +
   geom_text(data = mediany, aes(x = mzda / 1000, label = paste(castka(mzda), "USD")),
-            nudge_y = .36, colour = teal, fontface = "bold", size = 4.1) +
+            nudge_y = .36, colour = petrol, fontface = "bold", size = 4.1) +
   osa_platu() +
   scale_y_discrete(expand = expansion(add = c(.4, .6))) +
   labs(title = "S úrovní vzdělání roste i medián mzdy",
@@ -563,7 +563,7 @@ replikace <- tibble(mzda = as.vector(sim) / 1000,
                     vzorek = rep(seq_len(nrow(sim)), ncol(sim)))
 
 ggplot(replikace, aes(mzda)) +
-  geom_density(aes(group = vzorek), colour = "#689BA1", alpha = .24, linewidth = .5) +
+  geom_density(aes(group = vzorek), colour = "#6D98A9", alpha = .24, linewidth = .5) +
   geom_density(data = mydata, aes(x = basePay / 1000), colour = ink, linewidth = 1.2) +
   scale_x_continuous(breaks = seq(0, 250, 50)) +
   labs(title = "Jak dobře model vystihuje rozdělení mezd?",
@@ -617,14 +617,14 @@ hustota <- tibble(x = krivka$x, y = krivka$y / max(krivka$y))
 
 ggplot(hustota, aes(x, y)) +
   geom_area(fill = "#D2DDE4") +
-  geom_area(data = filter(hustota, x >= 0), fill = "#A2D8C8") +
-  geom_line(colour = teal, linewidth = .9) +
+  geom_area(data = filter(hustota, x >= 0), fill = "#ACD0DF") +
+  geom_line(colour = petrol, linewidth = .9) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = ink) +
   annotate("segment", x = meze[1], xend = meze[2], y = -.13, yend = -.13,
-           linewidth = 1.7, colour = teal) +
-  annotate("point", x = mean(beta), y = -.13, colour = teal, size = 4) +
+           linewidth = 1.7, colour = petrol) +
+  annotate("point", x = mean(beta), y = -.13, colour = petrol, size = 4) +
   annotate("text", x = meze, y = -.24, label = castka(meze), colour = ink, size = 4) +
-  annotate("text", x = mean(beta), y = 1.10, fontface = "bold", colour = teal,
+  annotate("text", x = mean(beta), y = 1.10, fontface = "bold", colour = petrol,
            label = paste(castka(mean(beta)), "USD"), size = 4.5) +
   scale_x_continuous(breaks = seq(-10000, 15000, 5000),
                      labels = scales::label_number(big.mark = " ")) +
@@ -704,7 +704,7 @@ odsun <- position_dodge(width = .46, reverse = TRUE, orientation = "y")
 prace <- ggplot(pozice, aes(estimate__ / 1000, pozice)) +
   geom_linerange(aes(xmin = lower__ / 1000, xmax = upper__ / 1000),
                  colour = slate, linewidth = 1.2) +
-  geom_point(colour = teal, size = 3.2) +
+  geom_point(colour = petrol, size = 3.2) +
   geom_text(aes(label = castka(estimate__ / 1000, 1), x = 124),
             colour = ink, hjust = 1, size = 4) +
   osa + labs(title = "Pracovní pozice při referenčních hodnotách (ženy)",

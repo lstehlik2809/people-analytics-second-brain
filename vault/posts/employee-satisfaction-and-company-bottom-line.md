@@ -29,8 +29,8 @@ Despite not being free of potential biases, these results add more weight to the
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
 - [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[performance-vs-motivation|Motivation vs. Performance: What causes what?]]
-- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[job-insecurity-and-behavioral-outcomes|Does a stick work?]]
+- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 <!-- RELATED:END -->
 
 ---
