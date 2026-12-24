@@ -15164,17 +15164,11 @@ Last but not least, a big "thank you" goes to AIHR and all the contributing auth
 
 ## Update (December 2026)
 
-A little over three years after writing this post, I got back to playing around with the app.
+I’ve updated the app and called it <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Explorer</a>. Type in a question and click on <strong>Ask AI</strong> to search for relevant passages across the collection.
 
-One of the things I wanted to be able to do was to pick an article or two from the search results, do another search, add an article I came across there and then ask a question about all of them.
+If you’re just browsing, try the <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/#map" target="_blank" rel="noopener noreferrer" data-router-ignore="true">topic map</a>. Click on a dot to see which other articles cover similar ground. You can pick up to four articles from the map, your search results or both. Click on <strong>Select</strong> next to each one and then on <strong>Ask about selection</strong> to see, for instance, how different authors tackled the same problem.
 
-You can now do this in the updated version of the app, which I’ve called <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">People Analytics Explorer</a>. Click on <strong>Select</strong> next to the articles you’re interested in (up to four) and then on <strong>Ask about selection</strong>. You can also pick articles from the topic map or from the ones you’ve saved for later.
-
-You can ask your own questions or use one of the suggestions to get a summary, compare the articles or see how you might put some of the ideas into practice.
-
-Incidentally, if the app can’t answer your question, it doesn’t necessarily mean that the answer isn’t in any of the articles. GPT-6.1 Terra works with brief notes on each of the 184 articles currently in the database, so the bit you’re interested in may simply have been left out. Click on any of the numbered references to see the notes and follow the link to the original article.
-
-If you give it a try, I’d be curious to hear how it works for you.
+GPT-6.1 Terra answers your question using my notes on individual sections of the articles. Click on a numbered reference to see the notes behind that part of the answer and, in most cases, go straight to the relevant section of the original article.
 
 <a href="https://people-analytics-explorer.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![People Analytics Explorer homepage with the search field, Ask AI button and a preview of the topic map.](./searching-and-querying-aihr-blog-posts/people-analytics-explorer.png)</a>
 

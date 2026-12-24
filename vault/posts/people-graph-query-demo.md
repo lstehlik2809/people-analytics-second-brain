@@ -30,10 +30,10 @@ If you’re thinking about where a graph could fit your own people analytics use
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[directionally-correct-podcast-topic-explorer|Turning 152 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---
