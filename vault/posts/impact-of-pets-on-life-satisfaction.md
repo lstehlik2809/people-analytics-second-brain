@@ -43,7 +43,7 @@ P.S. For our household, the causal model is simpler: *Child wants cat → parent
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[car-accidents-near-home|Before you blame the driver, check the denominator]]
+- [[happiness-and-income|Happy today, richer tomorrow?]]
 <!-- RELATED:END -->
 
 ---

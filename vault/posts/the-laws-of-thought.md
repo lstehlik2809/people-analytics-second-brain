@@ -40,7 +40,7 @@ Methodological note on the knowledge graph: The relationships were not inferred 
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 <!-- RELATED:END -->
 
 ---

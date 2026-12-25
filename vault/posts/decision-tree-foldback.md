@@ -22,19 +22,20 @@ So I was thinking about how to make these ideas easier to use (or remove the fri
 One option I gave a try is Foldback, a simple app where you build the tree by typing into cards or by answering one question at a time (it asks for the two ends of each range before the most likely value, so you're less tempted to anchor on a single number):
 
 * You type the options (e.g., keep, coach, exit), what could happen after each, and the chances and costs.
-* Not sure about a number? Type a range, e.g. "-37k to -25k", and it gets simulated across 10,000 plausible worlds.
+* Not sure about a number? Type a range, e.g. "-37k to -25k", and the app runs 10,000 simulations. It shows how many have valid probabilities and uses those runs to compare the options.
 * You see which option leads, by how much, how often it comes out best across those worlds, and whether that makes the lead safe or far from settled.
 * For key estimates, you see the value that would change your mind, flagged when it falls inside your own range. IMO, this is the number the discussion should be about.
 * It tells you which estimate is most worth pinning down first, and whether a "diagnostic month" (e.g., a month of coaching with a clear check-in) is worth its cost.
 * You get a plain-text note to paste into meeting minutes or an email.
 
-<video controls preload="metadata" style="width: 100%; display: block; margin-bottom: 1.5rem;">
-  <source src="./decision-tree-foldback/foldback_demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
+<video controls playsinline preload="metadata" poster="./decision-tree-foldback/foldback-poster.jpg" aria-label="Foldback walkthrough with the Sam and Petra examples" data-external="1" style="width:100%;height:auto;display:block;margin-bottom:1.5rem;aspect-ratio:16/9;">
+  <source src="./decision-tree-foldback/foldback_demo.mp4" data-external="1" type="video/mp4">
+  <track kind="captions" src="./decision-tree-foldback/foldback-demo.vtt" srclang="en" label="English" data-external="1">
+  <a href="./decision-tree-foldback/foldback_demo.mp4">Watch the Foldback walkthrough</a>
 </video>
 ⚠️ A few things to keep in mind: The app catches mechanical slips (chances that don't add up to 100% stop the result instead of giving you a confident verdict), but it doesn't make your inputs any better - as Andrew puts it, a confident, narrow, invented range produces a confident, narrow, invented answer, only a more rigorous-looking one. It works with averages only, treats your estimates as independent, allows one decision at the start of the tree, and prices only what you put into it, so fairness or the impact on people stays outside unless you add it. And as Andrew stresses, the tree should be built with the decision-maker, not presented at them. Andrew, who saw an early version, also thinks users will need a knowledgeable facilitator, and the step-by-step guide may not be enough on its own: it makes the tree easier to build, but it won't tell you that you've missed an option or that your ranges are too narrow.
 
-Everything runs in your browser, nothing you type is sent anywhere, and the tree is gone when you close the tab, which is probably not unimportant when the tree is about a real person.
+Everything runs in your browser. The app keeps the tree in memory until you close the tab. If you want to come back to it, export it as a JSON file and import it next time. That file includes your inputs, so take care where you save it if the tree is about a real person.
 
 If you want to play with it, go 👉 [here](https://lstehlik2809.github.io/foldback/).
 
@@ -43,10 +44,10 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[manager-effect-lab|Good manager or lucky team?]]
 - [[job-comparator|A bet on a new job]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 <!-- RELATED:END -->
 
 ---

@@ -158,7 +158,7 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
-- [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 <!-- RELATED:END -->
 
 ---

@@ -37,10 +37,15 @@ You enter your Big Five percentiles and the app converts them into standardized 
 
 Under the hood, it uses a Pearson correlation across the five traits, based on the study’s centred regression profiles. Overall personality elevation is shown separately, and there’s also an optional exploratory regression view that includes both level and pattern effects.
 
-In the default view, what you get is a ranking of how closely your profile resembles the research profiles.
+The app opens with an example you can edit. In the default view, Ingenuity comes out on top for that profile. Switch to Combined model and Accomplishment takes first place. To try your own scores, select My profile and paste all five percentiles at once.
 
 If you want to try it, go 👉 [here](https://lstehlik2809.github.io/life-success-profile-match/).
 
+<div>
+
+<a href="https://lstehlik2809.github.io/life-success-profile-match/" target="_blank" rel="noopener">![The Big Five example profile, ranked by shape similarity to ten forms of life success, with Ingenuity selected.](./life-success-personality-profiles/life-success-preview.png)</a>
+<details style="margin-top:1rem"><summary style="cursor:pointer">View the 4-page walkthrough (PDF)</summary>
+<p><a href="./life-success-personality-profiles/life-success-linkedin-carousel.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
 <object
   data="./life-success-personality-profiles/life-success-linkedin-carousel.pdf"
   type="application/pdf"
@@ -53,6 +58,9 @@ If you want to try it, go 👉 [here](https://lstehlik2809.github.io/life-succes
 
   </p>
 </object>
+</details>
+
+</div>
 <br>
 
 ⚠️ A few caveats are worth keeping in mind. Most of the evidence in the study is cross-sectional and correlational. A strong match may suggest greater aptitude for that form of success, but it doesn’t give you a precise probability of achieving it, and it doesn’t mean that changing a personality trait would cause a particular outcome.
@@ -67,7 +75,7 @@ I’d treat it as something useful for reflection and conversation, rather than 
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 - [[collaboration-and-personality|Collaboration and personality]]
-- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
+- [[personality-frameworks-contest|A showdown between the Big Five, Enneagram, MBTI, and astrology]]
 <!-- RELATED:END -->
 
 ---

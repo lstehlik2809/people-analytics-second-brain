@@ -51,11 +51,11 @@ Do any of these findings surprise you - or do they mostly support your existing 
 
 ⚠️ Note: Interesting as these patterns may be, they should be interpreted cautiously. The Hofstede dimensions are intercorrelated, hidden confounders may remain, the sample covers only 37 countries, and WFH was measured specifically among full-time, college-educated workers.
 
-P.S. If interested in exploring the data visually, visit [this dashboard](https://lstehlik2809.github.io/hofstede-wfh/).
+P.S. To explore the raw country-level correlations and see where your country falls, visit [this dashboard](https://lstehlik2809.github.io/hofstede-wfh/).
 
 <div style="text-align:center">
 
-![](./hofstede-wfh/hofstede-wfh_dashboard.png)
+[![Working from home and individualism across 37 countries, with the Czech Republic highlighted in the scatterplot and maps.](./hofstede-wfh/hofstede-wfh_dashboard.png)](https://lstehlik2809.github.io/hofstede-wfh/)
 
 </div>
 

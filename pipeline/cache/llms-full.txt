@@ -671,9 +671,9 @@ What does querying a people graph actually look like?
 
 People graphs keep popping up in conversations about skills and internal mobility. The idea is to store employees, roles, skills, courses and teams as one connected network, so a question like “which roles could I realistically move to next?” becomes a walk along relationships instead of a stack of SQL joins. I wanted a better feel for how that works, so I let Claude build me a small interactive demo. Maybe you’ll find it useful (and fun) too 🤓
 
-It’s a fictional company with 1,000 employees and about 20,000 relationships between them. You pick one of eight questions, such as a skills gap to a target role, reachable career paths, internal talent for a role, a succession bench or who bridges two departments, and watch the query hop through the graph step by step. Next to it, you see the same query written in Cypher for a graph database and in SQL for a data warehouse. You can also click any person, role or skill to see what it’s connected to.
+It’s a fictional company with 1,000 employees and about 20,000 relationships between them. You pick one of eight questions, such as a skills gap to a target role, reachable career paths, internal talent for a role, a succession bench or who bridges two departments, and see the result straight away. Click Replay to watch the query move through the graph, or pick a step and switch between Cypher and SQL to compare the two versions. You can also click any person, role or skill to see what it’s connected to.
 
-![Animated walkthrough of the people graph demo, showing a query moving through connected people, roles and skills alongside Cypher and SQL examples.](./people-graph-query-demo/people-graph-demo.gif)
+<a href="https://lstehlik2809.github.io/people-graph-query-demo/" target="_blank" rel="noopener">![Follow a skills gap query from an employee to a target role in five steps, then compare the Cypher and SQL examples.](./people-graph-query-demo/people-graph-demo.gif)</a>
 
 Playing with it, I noticed that for a lot of typical people analytics questions, a graph doesn’t buy you much over good old SQL. It starts to pay off on paths of unknown length, like career moves, reporting lines or chains of course prerequisites, and on open-ended exploration. That matches what I found last year when I [swapped recursive code for a graph library to compute org stats](https://blog-about-people-analytics.netlify.app/posts/2025-10-31-org-stats-and-graph-analysis/). It’s also the part that could help with [exploring skill adjacency](https://blog-about-people-analytics.netlify.app/posts/2025-06-20-ona-skills-exploration/), which I mused about a while ago.
 
@@ -1031,11 +1031,11 @@ This seems especially useful for people analytics, where we often work with rela
 
 To try this out, I built a [small site](https://lstehlik2809.github.io/bayes-in-your-browser/) inspired by [Andrew Marritt’s free online book, Bayesian Thinking for People Analytics](https://bayesian-thinking.andrewmarritt.ch/), which [I recommended here recently](https://blog-about-people-analytics.netlify.app/posts/2026-09-16-bayesian-thinking-for-people-analytics/).
 
-![](./bayes-in-your-browser/bayes-in-your-browser-demo.gif)
+[![Estimate attrition by department and compare job roles before and after partial pooling in the Bayesian income model.](./bayes-in-your-browser/bayes-in-your-browser-demo.gif)](https://lstehlik2809.github.io/bayes-in-your-browser/)
 
 It uses the familiar [IBM attrition dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) and lets you estimate attrition proportions, compare income between groups, and fit linear and logistic regressions. It also includes ordinal regression for satisfaction ratings and a hierarchical income model that makes partial pooling across groups visible.
 
-You choose the variables, run the model, and inspect posterior distributions, credible intervals and results tables. You can follow the sampling progress, and diagnostics help you spot when a fit needs more attention.
+The first model runs as soon as you open the page. Try changing the prior or estimating attrition separately by department, then run it again and compare the posterior distributions and credible intervals. You can follow the sampling progress, and diagnostics help you spot when a fit needs more attention.
 
 The calculations run in your browser. The site is plain HTML, CSS and JavaScript hosted on GitHub Pages, with a background worker handling the sampling so the interface stays responsive. There’s no model-fitting server to set up or pay for.
 
@@ -1065,9 +1065,9 @@ The part that stuck with me was the second study. Running this with human teams 
 
 So I built a playful version you can try yourself 🤓
 
-![](./manager-effect-lab/app-landing-page-screenshot.png)
+[![Manager Effect Lab setup with three game lengths and a choice of live AI or scripted teammates.](./manager-effect-lab/app-landing-page-screenshot.png)](https://lstehlik2809.github.io/manager-effect-lab/)
 
-You lead three AI teammates through "hidden profile" puzzles. Everyone holds some clues, the decisive ones are scattered across the team, and nobody can solve it alone. Your job is to get the right information out of people and put it together. The Quick demo takes 10-15 minutes, no sign-up, no API key - but two puzzles are only a taste, not a measurement. For a fuller reading, try Standard (20-25 minutes) or Extended (about 40 minutes), which runs the study's full set of six team puzzles.
+You can choose between live AI teammates and scripted replies. Either way, you lead a team of three through "hidden profile" puzzles. Everyone holds some clues, the decisive ones are scattered across the team, and nobody can solve it alone. Your job is to get the right information out of people and put it together. The Quick demo takes 10-15 minutes, no sign-up, no API key - but two puzzles are only a taste, not a measurement. For a fuller reading, try Standard (20-25 minutes) or Extended (about 40 minutes), which runs the study's full set of six team puzzles.
 
 At the end you get feedback based on your own chat - which question drew out which clue, which clues stayed hidden and who was sitting on them - plus a leading score that counts only the points lost in leading the team, not in your own reasoning, rough ratings on the three habits the study linked to effective leaders (asking questions, back-and-forth, drawing out hidden information) and a slightly tongue-in-cheek leadership style. Facilitator? Collector? Or a Broadcaster who keeps asking everyone for everything? 😉
 
@@ -1083,7 +1083,7 @@ For the people analytics and research crowd, there's also a toolkit behind the t
 
 If you give it a go, I'd love to hear whether the feedback felt fair and where the AI teammates behaved weirdly - there are two quick ratings at the end, and you can send them anonymously with one click. Bug reports welcome too. And feel free to drop your result card in the comments - I'll go first 👇
 
-![](./manager-effect-lab/result-card-facilitator.png)
+[![My original Facilitator result with a leading score of 88 out of 100, a team score of 84 and 16 of 18 decisive clues uncovered.](./manager-effect-lab/result-card-facilitator.png)](https://lstehlik2809.github.io/manager-effect-lab/)
 
 
 ---
@@ -1252,19 +1252,20 @@ So I was thinking about how to make these ideas easier to use (or remove the fri
 One option I gave a try is Foldback, a simple app where you build the tree by typing into cards or by answering one question at a time (it asks for the two ends of each range before the most likely value, so you're less tempted to anchor on a single number):
 
 * You type the options (e.g., keep, coach, exit), what could happen after each, and the chances and costs.
-* Not sure about a number? Type a range, e.g. "-37k to -25k", and it gets simulated across 10,000 plausible worlds.
+* Not sure about a number? Type a range, e.g. "-37k to -25k", and the app runs 10,000 simulations. It shows how many have valid probabilities and uses those runs to compare the options.
 * You see which option leads, by how much, how often it comes out best across those worlds, and whether that makes the lead safe or far from settled.
 * For key estimates, you see the value that would change your mind, flagged when it falls inside your own range. IMO, this is the number the discussion should be about.
 * It tells you which estimate is most worth pinning down first, and whether a "diagnostic month" (e.g., a month of coaching with a clear check-in) is worth its cost.
 * You get a plain-text note to paste into meeting minutes or an email.
 
-<video controls preload="metadata" style="width: 100%; display: block; margin-bottom: 1.5rem;">
-  <source src="./decision-tree-foldback/foldback_demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
+<video controls playsinline preload="metadata" poster="./decision-tree-foldback/foldback-poster.jpg" aria-label="Foldback walkthrough with the Sam and Petra examples" data-external="1" style="width:100%;height:auto;display:block;margin-bottom:1.5rem;aspect-ratio:16/9;">
+  <source src="./decision-tree-foldback/foldback_demo.mp4" data-external="1" type="video/mp4">
+  <track kind="captions" src="./decision-tree-foldback/foldback-demo.vtt" srclang="en" label="English" data-external="1">
+  <a href="./decision-tree-foldback/foldback_demo.mp4">Watch the Foldback walkthrough</a>
 </video>
 ⚠️ A few things to keep in mind: The app catches mechanical slips (chances that don't add up to 100% stop the result instead of giving you a confident verdict), but it doesn't make your inputs any better - as Andrew puts it, a confident, narrow, invented range produces a confident, narrow, invented answer, only a more rigorous-looking one. It works with averages only, treats your estimates as independent, allows one decision at the start of the tree, and prices only what you put into it, so fairness or the impact on people stays outside unless you add it. And as Andrew stresses, the tree should be built with the decision-maker, not presented at them. Andrew, who saw an early version, also thinks users will need a knowledgeable facilitator, and the step-by-step guide may not be enough on its own: it makes the tree easier to build, but it won't tell you that you've missed an option or that your ranges are too narrow.
 
-Everything runs in your browser, nothing you type is sent anywhere, and the tree is gone when you close the tab, which is probably not unimportant when the tree is about a real person.
+Everything runs in your browser. The app keeps the tree in memory until you close the tab. If you want to come back to it, export it as a JSON file and import it next time. That file includes your inputs, so take care where you save it if the tree is about a real person.
 
 If you want to play with it, go 👉 [here](https://lstehlik2809.github.io/foldback/).
 
@@ -1460,15 +1461,15 @@ A few things it shows:
 
 <figure style="text-align:center;">
 
-  ![](./turnover-signal-and-noise/app_pic.png)
+  <a href="https://lstehlik2809.github.io/turnover-signal-noise/" target="_blank" rel="noopener">![With a constant 10% turnover rate, annualized monthly figures vary much more than annual figures across 1,000 simulated years.](./turnover-signal-and-noise/app_pic.png)</a>
 
 </figure>
 
-The second part is a game: 24 monthly readings, half the time with a hidden real change, and a scoreboard comparing your calls with the XmR rules. After answering, you can hide or show a rolling 12-month line beside the true rate to explore smoothing and the gradual response to change. Telling signal from noise by eye is hard, yet an approximate model that knows the true baseline and how rounds are generated gets ~94% right by combining evidence across months.
+After looking at one year and then replaying many years, you get to play a game with 24 monthly readings, half the time with a hidden real change, and a scoreboard comparing your calls with the XmR rules. After answering, you can hide or show a rolling 12-month line beside the true rate to explore smoothing and the gradual response to change. Telling signal from noise by eye is hard, yet an approximate model that knows the true baseline and how rounds are generated gets ~94% right by combining evidence across months.
 
 <figure style="text-align:center;">
 
-  ![](./turnover-signal-and-noise/app_pic2.png)
+  <a href="https://lstehlik2809.github.io/turnover-signal-noise/" target="_blank" rel="noopener">![Turnover fell in month 7. The chart shows the monthly readings, the true rate and the gradual response of the rolling 12-month rate.](./turnover-signal-and-noise/app_pic2.png)</a>
 
 </figure>
 
@@ -1863,10 +1864,15 @@ You enter your Big Five percentiles and the app converts them into standardized 
 
 Under the hood, it uses a Pearson correlation across the five traits, based on the study’s centred regression profiles. Overall personality elevation is shown separately, and there’s also an optional exploratory regression view that includes both level and pattern effects.
 
-In the default view, what you get is a ranking of how closely your profile resembles the research profiles.
+The app opens with an example you can edit. In the default view, Ingenuity comes out on top for that profile. Switch to Combined model and Accomplishment takes first place. To try your own scores, select My profile and paste all five percentiles at once.
 
 If you want to try it, go 👉 [here](https://lstehlik2809.github.io/life-success-profile-match/).
 
+<div>
+
+<a href="https://lstehlik2809.github.io/life-success-profile-match/" target="_blank" rel="noopener">![The Big Five example profile, ranked by shape similarity to ten forms of life success, with Ingenuity selected.](./life-success-personality-profiles/life-success-preview.png)</a>
+<details style="margin-top:1rem"><summary style="cursor:pointer">View the 4-page walkthrough (PDF)</summary>
+<p><a href="./life-success-personality-profiles/life-success-linkedin-carousel.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
 <object
   data="./life-success-personality-profiles/life-success-linkedin-carousel.pdf"
   type="application/pdf"
@@ -1879,6 +1885,9 @@ If you want to try it, go 👉 [here](https://lstehlik2809.github.io/life-succes
 
   </p>
 </object>
+</details>
+
+</div>
 <br>
 
 ⚠️ A few caveats are worth keeping in mind. Most of the evidence in the study is cross-sectional and correlational. A strong match may suggest greater aptitude for that form of success, but it doesn’t give you a precise probability of achieving it, and it doesn’t mean that changing a personality trait would cause a particular outcome.
@@ -2691,6 +2700,11 @@ The result is a webpage where you can explore 165 episodes published between Apr
 
 Here is a [link to the webpage](https://lstehlik2809.github.io/directionally-correct-topic-map/) *(see the update below)*.
 
+<div>
+
+<a href="https://lstehlik2809.github.io/directionally-correct-topic-map/" target="_blank" rel="noopener">![Explore 165 Directionally Correct episodes by topic, cluster, date and guest. Larger circles mark topics covered in more episodes.](./directionally-correct-podcast-topic-explorer/illustrative_pic.png)</a>
+<details style="margin-top:1rem"><summary style="cursor:pointer">View the 10-page walkthrough (PDF)</summary>
+<p><a href="./directionally-correct-podcast-topic-explorer/directionally_correct_topic_map_carousel_pdf.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
 <object
   data="./directionally-correct-podcast-topic-explorer/directionally_correct_topic_map_carousel_pdf.pdf"
   type="application/pdf"
@@ -2703,6 +2717,9 @@ Here is a [link to the webpage](https://lstehlik2809.github.io/directionally-cor
 
   </p>
 </object>
+</details>
+
+</div>
 <br>
 
 ⚠️ The topic assignments, topic syntheses, cluster labels, structured summaries, and related-episode recommendations were created with the help of GenAI. That makes it possible to process this amount of material, but it also means there will almost inevitably be some mistakes and imprecisions. So, treat the explorer as a tool for exploration rather than a substitute for the original episodes, which are linked throughout the app.
@@ -2711,7 +2728,7 @@ Have a look and let me know whether it helps you get more out of the podcast - w
 
 P.S. To be clear: any mistakes, omissions, or rough edges in the topic assignments, summaries, methodology, recommendations, or visualizations are mine alone 🙋
 
-P.P.S. The [repo](https://github.com/lstehlik2809/directionally-correct-topic-map) for this explorer is public, with an asterisk: it contains the deployed app and browser-ready data, but not the raw transcripts or local processing code. The stack used was fairly lean: Apify for YouTube transcripts, the OpenAI API for structured idea extraction, controlled topic tagging, embeddings, and evidence-linked syntheses, and Codex for building the pipeline and interface. The explorer itself is React/TypeScript with a force-graph library, hosted on GitHub Pages. For more details, check a proper pipeline write-up in the README.
+P.P.S. The [repo](https://github.com/lstehlik2809/directionally-correct-topic-map) for this explorer is public, with an asterisk: it contains the deployed app and browser-ready data, but not the raw transcripts or local processing code. The stack used was fairly lean: Apify for YouTube transcripts, the OpenAI API for structured idea extraction, controlled topic tagging, embeddings, and evidence-linked syntheses, and Codex for building the pipeline and interface. The explorer runs on GitHub Pages and uses React, D3 and SVG for the interactive map. For more details, check a proper pipeline write-up in the README.
 
 ---
 
@@ -2741,11 +2758,11 @@ The resulting view gives an employee an easy-to-digest helicopter view of their 
 
 Of course, this is only one relatively limited use of ONA methodology, and for a full-fledged, company-wide ONA you would still need the help of experienced vendors or internal teams with the right expertise and resources. But still, the fact that you can set up something like this in two or three hours and make the potentially useful insights it generates broadly accessible is pretty amazing. And who knows how quickly AI will become capable of safely and reliably supporting the more ambitious and larger-scale ONA use cases as well 🤔
 
-P.S. To get a better sense of how the app works, you can check it out [here](https://lstehlik2809.github.io/calendar-ego-network-app/) using sample calendar data.
+P.S. To get a better sense of how the app works, you can check it out [here](https://lstehlik2809.github.io/calendar-ego-network-app/) using sample calendar data. Click Explore sample network to open it directly. Then switch to Without me and see which groups stay connected.
 
 <div style="text-align:center">
 
-![](./meeting-ego-network-app/meeting_network_app_demo_light.gif)
+<a href="https://lstehlik2809.github.io/calendar-ego-network-app/" target="_blank" rel="noopener">![The sample calendar network with and without its owner, followed by a closer look at one contact and their shared meetings.](./meeting-ego-network-app/meeting_network_app_demo_light.gif)</a>
 
 </div>
 
@@ -4116,11 +4133,11 @@ To be clear, none of this is a deep or original result. For anyone comfortable w
 
 Being a psychologist by training, this reminded me of a mix between the fundamental attribution error and base-rate neglect. The attribution-error part is the instinct to explain the pattern through the driver's mental state: fatigue, overconfidence, relaxation, distraction. The base-rate-neglect part is forgetting the denominator: how much driving actually happens at each distance from home. And it gets forgotten for a specific reason - exposure is a "merely statistical" base rate with no story attached, so it quietly loses out to the vivid causal one about the tired, overconfident driver. [Kahneman & Tversky](https://www.cambridge.org/core/books/abs/judgment-under-uncertainty/causal-schemas-in-judgments-under-uncertainty/2AF53FA85B49717E1B4C23598B1EB5BC) 👋
 
-P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/) to play with this idea. It lets you simulate a "null hypothesis world" where accident risk per unit of driving is constant, while trip lengths follow different distributions. A gamma distribution is a reasonable starting point for everyday driving, because most trips are short and a smaller number are much longer, but you can swap in others. The point is not that the null model is true. It obviously leaves out many real-world factors. And the concentration near home is not an artefact of any one distribution: it shows up whatever trip-length distribution you choose. That is the whole point. Even this stripped-down model already produces accident concentration near home. You can try it [here](https://lstehlik2809.github.io/Car-Travel-Simulator/).
+P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/) to play with this idea. It lets you simulate a "null hypothesis world" where accident risk per unit of driving is constant, while trip lengths follow different distributions. A gamma distribution is a reasonable starting point for everyday driving, because most trips are short and a smaller number are much longer, but you can swap in others. The point is not that the null model is true. It obviously leaves out many real-world factors. Try switching from accident counts to kilometres driven and then to accidents per 1,000 km. The same trips can give you a cluster of accidents near home even when the risk per kilometre is constant. I set the rate deliberately high so you can see the pattern in a few hundred trips. You can try it [here](https://lstehlik2809.github.io/Car-Travel-Simulator/).
 
 <div style="text-align:center">
 
-![](./car-accidents-near-home/car-travel-sim-cut.gif)
+[![Compare accident counts, kilometres driven and accidents per 1,000 km by distance from home for the same 500 trips.](./car-accidents-near-home/car-travel-sim-cut.gif)](https://lstehlik2809.github.io/Car-Travel-Simulator/)
 
 </div>
 
@@ -4293,11 +4310,11 @@ Do any of these findings surprise you - or do they mostly support your existing 
 
 ⚠️ Note: Interesting as these patterns may be, they should be interpreted cautiously. The Hofstede dimensions are intercorrelated, hidden confounders may remain, the sample covers only 37 countries, and WFH was measured specifically among full-time, college-educated workers.
 
-P.S. If interested in exploring the data visually, visit [this dashboard](https://lstehlik2809.github.io/hofstede-wfh/).
+P.S. To explore the raw country-level correlations and see where your country falls, visit [this dashboard](https://lstehlik2809.github.io/hofstede-wfh/).
 
 <div style="text-align:center">
 
-![](./hofstede-wfh/hofstede-wfh_dashboard.png)
+[![Working from home and individualism across 37 countries, with the Czech Republic highlighted in the scatterplot and maps.](./hofstede-wfh/hofstede-wfh_dashboard.png)](https://lstehlik2809.github.io/hofstede-wfh/)
 
 </div>
 
@@ -4647,11 +4664,11 @@ These seem to combine several strong attention drivers: the promise of learning 
 
 Methodological note: Results are based on Whova data from the three main conference days. Topics were identified through an LLM-assisted active-learning loop using only session titles, and topics are not mutually exclusive. Poster sessions were excluded because they likely come from a different data-generating process compared with other session types.
 
-P.S. If interested, you can check out [this simple interactive dashboard](https://lstehlik2809.github.io/siop-2026-reflection/), where you can explore the topics from other perspectives and drill down to individual sessions by topic and topic combinations.
+P.S. If interested, you can check out [this simple interactive dashboard](https://lstehlik2809.github.io/siop-2026-reflection/), where you can compare the topic rankings, explore the topic map and select multiple topics to find sessions tagged with all of them.
 
 <div style="text-align:center">
 
-![](./siop-2026-reflection/plot.png)
+[![Map of 30 topics across 473 SIOP sessions. Green and orange show interest above and below the baseline for the day and time.](./siop-2026-reflection/plot.png)](https://lstehlik2809.github.io/siop-2026-reflection/)
 
 </div>
 
@@ -4901,17 +4918,17 @@ If you'd like to explore it yourself, [here it is](https://lstehlik2809.github.i
 
 <div style="text-align:center">
 
-![](./david-green-hr-people-sna-network/ona_david_green.png)
+[![Twenty names appear in at least 30 editions of the newsletter. The 39 lines show pairs mentioned together in at least 30 editions.](./david-green-hr-people-sna-network/ona_david_green.png)](https://lstehlik2809.github.io/david-green-hr-people-network/)
 
 </div>
 
 A few tips for navigating the network:
 
-* Nodes = people mentioned in articles; node size & color reflect total appearances across 60 articles
-* Edges = co-occurrence in the same monthly article; edge thickness = number of months co-occurring
-* Use the slider to adjust the minimum appearances threshold
-* Hover over nodes/edges for details; click a node to highlight its connections
-* Scroll to zoom in/out; use the search box (top right) to find a specific person
+* Larger, darker circles mean a name appeared in more of the 60 editions.
+* Thicker lines mean two names appeared together in more editions. They may never have met.
+* Use the two sliders to set the minimum number of editions for a name and the minimum number shared by a pair.
+* Search all 2,571 names or click a name to see just its pairs.
+* Scroll to zoom and drag to pan. If the network gets crowded, switch to the Pairs table.
 
 P.S. You can consider this a prequel to the People Analytics Network Census (PANC), which is about to wrap up its second wave. If you haven't participated yet, sign up [here](https://lnkd.in/dSVT34sf) 🙂
 

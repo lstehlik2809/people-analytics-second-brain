@@ -25,9 +25,9 @@ I know of at least two aspects of my personality that are unnecessarily costing 
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[job-personality-fit|Do people’s personalities vary across different jobs?]]
+- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 <!-- RELATED:END -->

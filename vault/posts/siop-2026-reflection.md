@@ -42,11 +42,11 @@ These seem to combine several strong attention drivers: the promise of learning 
 
 Methodological note: Results are based on Whova data from the three main conference days. Topics were identified through an LLM-assisted active-learning loop using only session titles, and topics are not mutually exclusive. Poster sessions were excluded because they likely come from a different data-generating process compared with other session types.
 
-P.S. If interested, you can check out [this simple interactive dashboard](https://lstehlik2809.github.io/siop-2026-reflection/), where you can explore the topics from other perspectives and drill down to individual sessions by topic and topic combinations.
+P.S. If interested, you can check out [this simple interactive dashboard](https://lstehlik2809.github.io/siop-2026-reflection/), where you can compare the topic rankings, explore the topic map and select multiple topics to find sessions tagged with all of them.
 
 <div style="text-align:center">
 
-![](./siop-2026-reflection/plot.png)
+[![Map of 30 topics across 473 SIOP sessions. Green and orange show interest above and below the baseline for the day and time.](./siop-2026-reflection/plot.png)](https://lstehlik2809.github.io/siop-2026-reflection/)
 
 </div>
 

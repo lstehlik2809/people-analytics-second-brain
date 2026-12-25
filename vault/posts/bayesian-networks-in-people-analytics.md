@@ -24,8 +24,8 @@ However, when searching for information about this method, we found that it is n
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[bayes-in-your-browser|Bayes in your browser]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
+- [[bayes-in-your-browser|Bayes in your browser]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]

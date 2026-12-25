@@ -154,8 +154,8 @@ remaining_plot(data_wine, "Wines", last_start=10)
 - [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
+- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
-- [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
 <!-- RELATED:END -->
 
 ---

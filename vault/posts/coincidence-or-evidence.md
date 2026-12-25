@@ -138,8 +138,8 @@ P.P.S. The project also included Czech pilot localizations of five psychometric 
 ## Related notes
 - [[the-coincidence-audit|The Coincidence Audit: my PhD dissertation, now with aliens]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[car-accidents-near-home|Before you blame the driver, check the denominator]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
+- [[car-accidents-near-home|Before you blame the driver, check the denominator]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
 <!-- RELATED:END -->
 

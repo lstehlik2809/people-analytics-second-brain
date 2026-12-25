@@ -148,8 +148,8 @@ P.S. If interested, feel free to check out [one of my earlier apps](https://blog
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
-- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 <!-- RELATED:END -->

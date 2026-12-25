@@ -700,7 +700,7 @@ render_comparison_gif()
 - [[cat-and-irt-demo|An interactive demo of Computerized Adaptive Testing]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
-- [[visual-inference-statistics|Visual statistical inference]]
+- [[bayes-in-your-browser|Bayes in your browser]]
 <!-- RELATED:END -->
 
 ---

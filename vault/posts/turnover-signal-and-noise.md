@@ -24,15 +24,15 @@ A few things it shows:
 
 <figure style="text-align:center;">
 
-  ![](./turnover-signal-and-noise/app_pic.png)
+  <a href="https://lstehlik2809.github.io/turnover-signal-noise/" target="_blank" rel="noopener">![With a constant 10% turnover rate, annualized monthly figures vary much more than annual figures across 1,000 simulated years.](./turnover-signal-and-noise/app_pic.png)</a>
 
 </figure>
 
-The second part is a game: 24 monthly readings, half the time with a hidden real change, and a scoreboard comparing your calls with the XmR rules. After answering, you can hide or show a rolling 12-month line beside the true rate to explore smoothing and the gradual response to change. Telling signal from noise by eye is hard, yet an approximate model that knows the true baseline and how rounds are generated gets ~94% right by combining evidence across months.
+After looking at one year and then replaying many years, you get to play a game with 24 monthly readings, half the time with a hidden real change, and a scoreboard comparing your calls with the XmR rules. After answering, you can hide or show a rolling 12-month line beside the true rate to explore smoothing and the gradual response to change. Telling signal from noise by eye is hard, yet an approximate model that knows the true baseline and how rounds are generated gets ~94% right by combining evidence across months.
 
 <figure style="text-align:center;">
 
-  ![](./turnover-signal-and-noise/app_pic2.png)
+  <a href="https://lstehlik2809.github.io/turnover-signal-noise/" target="_blank" rel="noopener">![Turnover fell in month 7. The chart shows the monthly readings, the true rate and the gradual response of the rolling 12-month rate.](./turnover-signal-and-noise/app_pic2.png)</a>
 
 </figure>
 
@@ -47,9 +47,9 @@ P.S. The first part of the app builds on a neat Monte Carlo illustration credite
 ## Related notes
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
+- [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

@@ -28,21 +28,21 @@ To be clear, none of this is a deep or original result. For anyone comfortable w
 
 Being a psychologist by training, this reminded me of a mix between the fundamental attribution error and base-rate neglect. The attribution-error part is the instinct to explain the pattern through the driver's mental state: fatigue, overconfidence, relaxation, distraction. The base-rate-neglect part is forgetting the denominator: how much driving actually happens at each distance from home. And it gets forgotten for a specific reason - exposure is a "merely statistical" base rate with no story attached, so it quietly loses out to the vivid causal one about the tired, overconfident driver. [Kahneman & Tversky](https://www.cambridge.org/core/books/abs/judgment-under-uncertainty/causal-schemas-in-judgments-under-uncertainty/2AF53FA85B49717E1B4C23598B1EB5BC) 👋
 
-P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/) to play with this idea. It lets you simulate a "null hypothesis world" where accident risk per unit of driving is constant, while trip lengths follow different distributions. A gamma distribution is a reasonable starting point for everyday driving, because most trips are short and a smaller number are much longer, but you can swap in others. The point is not that the null model is true. It obviously leaves out many real-world factors. And the concentration near home is not an artefact of any one distribution: it shows up whatever trip-length distribution you choose. That is the whole point. Even this stripped-down model already produces accident concentration near home. You can try it [here](https://lstehlik2809.github.io/Car-Travel-Simulator/).
+P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/) to play with this idea. It lets you simulate a "null hypothesis world" where accident risk per unit of driving is constant, while trip lengths follow different distributions. A gamma distribution is a reasonable starting point for everyday driving, because most trips are short and a smaller number are much longer, but you can swap in others. The point is not that the null model is true. It obviously leaves out many real-world factors. Try switching from accident counts to kilometres driven and then to accidents per 1,000 km. The same trips can give you a cluster of accidents near home even when the risk per kilometre is constant. I set the rate deliberately high so you can see the pattern in a few hundred trips. You can try it [here](https://lstehlik2809.github.io/Car-Travel-Simulator/).
 
 <div style="text-align:center">
 
-![](./car-accidents-near-home/car-travel-sim-cut.gif)
+[![Compare accident counts, kilometres driven and accidents per 1,000 km by distance from home for the same 500 trips.](./car-accidents-near-home/car-travel-sim-cut.gif)](https://lstehlik2809.github.io/Car-Travel-Simulator/)
 
 </div>
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
-- [[people-related-metrics-distribution|It's perfectly normal not to be normal]]
-- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
+- [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
+- [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
+- [[people-related-metrics-distribution|It's perfectly normal not to be normal]]
 <!-- RELATED:END -->
 
 ---

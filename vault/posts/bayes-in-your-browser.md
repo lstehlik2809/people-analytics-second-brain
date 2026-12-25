@@ -18,11 +18,11 @@ This seems especially useful for people analytics, where we often work with rela
 
 To try this out, I built a [small site](https://lstehlik2809.github.io/bayes-in-your-browser/) inspired by [Andrew Marritt’s free online book, Bayesian Thinking for People Analytics](https://bayesian-thinking.andrewmarritt.ch/), which [I recommended here recently](https://blog-about-people-analytics.netlify.app/posts/2026-09-16-bayesian-thinking-for-people-analytics/).
 
-![](./bayes-in-your-browser/bayes-in-your-browser-demo.gif)
+[![Estimate attrition by department and compare job roles before and after partial pooling in the Bayesian income model.](./bayes-in-your-browser/bayes-in-your-browser-demo.gif)](https://lstehlik2809.github.io/bayes-in-your-browser/)
 
 It uses the familiar [IBM attrition dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) and lets you estimate attrition proportions, compare income between groups, and fit linear and logistic regressions. It also includes ordinal regression for satisfaction ratings and a hierarchical income model that makes partial pooling across groups visible.
 
-You choose the variables, run the model, and inspect posterior distributions, credible intervals and results tables. You can follow the sampling progress, and diagnostics help you spot when a fit needs more attention.
+The first model runs as soon as you open the page. Try changing the prior or estimating attrition separately by department, then run it again and compare the posterior distributions and credible intervals. You can follow the sampling progress, and diagnostics help you spot when a fit needs more attention.
 
 The calculations run in your browser. The site is plain HTML, CSS and JavaScript hosted on GitHub Pages, with a background worker handling the sampling so the interface stays responsive. There’s no model-fitting server to set up or pay for.
 

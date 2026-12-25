@@ -24,9 +24,9 @@ The part that stuck with me was the second study. Running this with human teams 
 
 So I built a playful version you can try yourself 🤓
 
-![](./manager-effect-lab/app-landing-page-screenshot.png)
+[![Manager Effect Lab setup with three game lengths and a choice of live AI or scripted teammates.](./manager-effect-lab/app-landing-page-screenshot.png)](https://lstehlik2809.github.io/manager-effect-lab/)
 
-You lead three AI teammates through "hidden profile" puzzles. Everyone holds some clues, the decisive ones are scattered across the team, and nobody can solve it alone. Your job is to get the right information out of people and put it together. The Quick demo takes 10-15 minutes, no sign-up, no API key - but two puzzles are only a taste, not a measurement. For a fuller reading, try Standard (20-25 minutes) or Extended (about 40 minutes), which runs the study's full set of six team puzzles.
+You can choose between live AI teammates and scripted replies. Either way, you lead a team of three through "hidden profile" puzzles. Everyone holds some clues, the decisive ones are scattered across the team, and nobody can solve it alone. Your job is to get the right information out of people and put it together. The Quick demo takes 10-15 minutes, no sign-up, no API key - but two puzzles are only a taste, not a measurement. For a fuller reading, try Standard (20-25 minutes) or Extended (about 40 minutes), which runs the study's full set of six team puzzles.
 
 At the end you get feedback based on your own chat - which question drew out which clue, which clues stayed hidden and who was sitting on them - plus a leading score that counts only the points lost in leading the team, not in your own reasoning, rough ratings on the three habits the study linked to effective leaders (asking questions, back-and-forth, drawing out hidden information) and a slightly tongue-in-cheek leadership style. Facilitator? Collector? Or a Broadcaster who keeps asking everyone for everything? 😉
 
@@ -42,14 +42,14 @@ For the people analytics and research crowd, there's also a toolkit behind the t
 
 If you give it a go, I'd love to hear whether the feedback felt fair and where the AI teammates behaved weirdly - there are two quick ratings at the end, and you can send them anonymously with one click. Bug reports welcome too. And feel free to drop your result card in the comments - I'll go first 👇
 
-![](./manager-effect-lab/result-card-facilitator.png)
+[![My original Facilitator result with a leading score of 88 out of 100, a team score of 84 and 16 of 18 decisive clues uncovered.](./manager-effect-lab/result-card-facilitator.png)](https://lstehlik2809.github.io/manager-effect-lab/)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[decision-tree-foldback|What probability would change your mind about Sam?]]
+- [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 

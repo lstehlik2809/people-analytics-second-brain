@@ -35,8 +35,8 @@ I wonder if anyone in the people analytics space has tried applying this method 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[manager-effect-lab|Good manager or lucky team?]]
+- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 <!-- RELATED:END -->

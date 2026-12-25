@@ -21,11 +21,11 @@ The resulting view gives an employee an easy-to-digest helicopter view of their 
 
 Of course, this is only one relatively limited use of ONA methodology, and for a full-fledged, company-wide ONA you would still need the help of experienced vendors or internal teams with the right expertise and resources. But still, the fact that you can set up something like this in two or three hours and make the potentially useful insights it generates broadly accessible is pretty amazing. And who knows how quickly AI will become capable of safely and reliably supporting the more ambitious and larger-scale ONA use cases as well 🤔
 
-P.S. To get a better sense of how the app works, you can check it out [here](https://lstehlik2809.github.io/calendar-ego-network-app/) using sample calendar data.
+P.S. To get a better sense of how the app works, you can check it out [here](https://lstehlik2809.github.io/calendar-ego-network-app/) using sample calendar data. Click Explore sample network to open it directly. Then switch to Without me and see which groups stay connected.
 
 <div style="text-align:center">
 
-![](./meeting-ego-network-app/meeting_network_app_demo_light.gif)
+<a href="https://lstehlik2809.github.io/calendar-ego-network-app/" target="_blank" rel="noopener">![The sample calendar network with and without its owner, followed by a closer look at one contact and their shared meetings.](./meeting-ego-network-app/meeting_network_app_demo_light.gif)</a>
 
 </div>
 
@@ -35,7 +35,7 @@ P.S. To get a better sense of how the app works, you can check it out [here](htt
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 <!-- RELATED:END -->
 
 ---

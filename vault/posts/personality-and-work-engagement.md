@@ -54,8 +54,8 @@ In short, personality matters, but it seems to be far from the one-ideal-persona
 ## Related notes
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
-- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
+- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 <!-- RELATED:END -->
 

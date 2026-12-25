@@ -50,7 +50,7 @@ P.S. You can still find the code for the original Streamlit version [here](https
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
-- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[agentic-workflow-for-causal-inference|Agentic workflow for causal inference]]
 <!-- RELATED:END -->
 
 ---

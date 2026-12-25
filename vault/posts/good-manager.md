@@ -42,7 +42,7 @@ P.S. In a [later update](https://rework.withgoogle.com/blog/the-evolution-of-pro
 - [[overloaded-employees|Warning system for overloaded employees]]
 - [[managerial-quality|Unexpected protective effect of having a good manager?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[managers-and-performance-evaluations|"A new broom sweeps clean"]]
+- [[manager-effect-lab|Good manager or lucky team?]]
 <!-- RELATED:END -->
 
 ---

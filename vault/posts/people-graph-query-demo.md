@@ -17,9 +17,9 @@ What does querying a people graph actually look like?
 
 People graphs keep popping up in conversations about skills and internal mobility. The idea is to store employees, roles, skills, courses and teams as one connected network, so a question like “which roles could I realistically move to next?” becomes a walk along relationships instead of a stack of SQL joins. I wanted a better feel for how that works, so I let Claude build me a small interactive demo. Maybe you’ll find it useful (and fun) too 🤓
 
-It’s a fictional company with 1,000 employees and about 20,000 relationships between them. You pick one of eight questions, such as a skills gap to a target role, reachable career paths, internal talent for a role, a succession bench or who bridges two departments, and watch the query hop through the graph step by step. Next to it, you see the same query written in Cypher for a graph database and in SQL for a data warehouse. You can also click any person, role or skill to see what it’s connected to.
+It’s a fictional company with 1,000 employees and about 20,000 relationships between them. You pick one of eight questions, such as a skills gap to a target role, reachable career paths, internal talent for a role, a succession bench or who bridges two departments, and see the result straight away. Click Replay to watch the query move through the graph, or pick a step and switch between Cypher and SQL to compare the two versions. You can also click any person, role or skill to see what it’s connected to.
 
-![Animated walkthrough of the people graph demo, showing a query moving through connected people, roles and skills alongside Cypher and SQL examples.](./people-graph-query-demo/people-graph-demo.gif)
+<a href="https://lstehlik2809.github.io/people-graph-query-demo/" target="_blank" rel="noopener">![Follow a skills gap query from an employee to a target role in five steps, then compare the Cypher and SQL examples.](./people-graph-query-demo/people-graph-demo.gif)</a>
 
 Playing with it, I noticed that for a lot of typical people analytics questions, a graph doesn’t buy you much over good old SQL. It starts to pay off on paths of unknown length, like career moves, reporting lines or chains of course prerequisites, and on open-ended exploration. That matches what I found last year when I [swapped recursive code for a graph library to compute org stats](https://blog-about-people-analytics.netlify.app/posts/2025-10-31-org-stats-and-graph-analysis/). It’s also the part that could help with [exploring skill adjacency](https://blog-about-people-analytics.netlify.app/posts/2025-06-20-ona-skills-exploration/), which I mused about a while ago.
 
@@ -31,9 +31,9 @@ If you’re thinking about where a graph could fit your own people analytics use
 ## Related notes
 - [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
+- [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
 <!-- RELATED:END -->
 
 ---
