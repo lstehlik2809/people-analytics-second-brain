@@ -24,8 +24,8 @@ Would you consider such a visualization useful if you were engaged in organizati
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
-- [[good-manager|Signals of a good manager]]
 - [[9-box-grid-dataviz-over-time|Tracking talent moves in the (in)famous 9-box grid over time]]
+- [[good-manager|Signals of a good manager]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 <!-- RELATED:END -->
