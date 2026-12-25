@@ -9,7 +9,7 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-recommender/
 ---
 
-**Update** · I retired the SIOP 2026 Recommender after the conference. The app is no longer available, but you can still see how it worked in the four screenshots below.
+**Update** · RIP, SIOP 2026 Recommender. You served us well 🫡 I took the app offline after the conference. Thanks to everyone who tried it - it was fun building this.
 
 Attending SIOP for the first time this year confronted me with something that more seasoned attendees are probably already used to and may even have a few tricks for handling.
 
@@ -31,9 +31,7 @@ It made planning my first SIOP a lot easier 🤓
 
 ⚠️ As is often the case with AI, the recommendations were best treated as inspiration and checked against a reliable source such as the official SIOP schedule. The app worked only with session titles, not abstracts. Errors may have occurred during information extraction, and the embedding model didn’t capture every semantic nuance. So there was plenty of room for mistakes.
 
-RIP, SIOP 2026 Recommender. You served us well 🫡 Thanks to everyone who tried it - it was fun building this.
-
-Select any screenshot to open the full-size image in a new tab.
+Here’s what the app looked like in action. Select any screenshot to open the full-size image in a new tab.
 
 <figure style="margin:1.75rem 0;">
 
@@ -71,9 +69,9 @@ Select any screenshot to open the full-size image in a new tab.
 ## Related notes
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
+- [[siop-2025-conference-events|What topics might you encounter at the SIOP 2025 conference?]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---
