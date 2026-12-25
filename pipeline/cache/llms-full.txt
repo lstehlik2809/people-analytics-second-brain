@@ -4735,7 +4735,7 @@ Select any screenshot to open the full-size image in a new tab.
 
 <figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>1. Profile</strong> · I told the app what I wanted to learn and which topics to avoid.</figcaption>
 
-<a href="./siop-2026-recommender/page-01.png" target="_blank" rel="noopener" title="Open Profile at full size in a new tab">![A sample profile focused on auditing algorithmic hiring assessments for validity, fairness and adverse impact.](./siop-2026-recommender/page-01.png)</a>
+<a href="./siop-2026-recommender/page-01.png" data-router-ignore="true" target="_blank" rel="noopener" title="Open Profile at full size in a new tab">![A sample profile focused on auditing algorithmic hiring assessments for validity, fairness and adverse impact.](./siop-2026-recommender/page-01.png)</a>
 
 </figure>
 
@@ -4743,7 +4743,7 @@ Select any screenshot to open the full-size image in a new tab.
 
 <figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>2. Recommendations</strong> · I could adjust the weights and see which sessions overlapped.</figcaption>
 
-<a href="./siop-2026-recommender/page-02.png" target="_blank" rel="noopener" title="Open Recommendations at full size in a new tab">![Ranked sessions with relevance scores, dates, times and a column showing schedule conflicts.](./siop-2026-recommender/page-02.png)</a>
+<a href="./siop-2026-recommender/page-02.png" data-router-ignore="true" target="_blank" rel="noopener" title="Open Recommendations at full size in a new tab">![Ranked sessions with relevance scores, dates, times and a column showing schedule conflicts.](./siop-2026-recommender/page-02.png)</a>
 
 </figure>
 
@@ -4751,7 +4751,7 @@ Select any screenshot to open the full-size image in a new tab.
 
 <figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>3. My Agenda</strong> · The planner left time to get from one session to the next.</figcaption>
 
-<a href="./siop-2026-recommender/page-03.png" target="_blank" rel="noopener" title="Open My Agenda at full size in a new tab">![A suggested Thursday agenda with a ten-minute travel buffer between sessions.](./siop-2026-recommender/page-03.png)</a>
+<a href="./siop-2026-recommender/page-03.png" data-router-ignore="true" target="_blank" rel="noopener" title="Open My Agenda at full size in a new tab">![A suggested Thursday agenda with a ten-minute travel buffer between sessions.](./siop-2026-recommender/page-03.png)</a>
 
 </figure>
 
@@ -4759,7 +4759,7 @@ Select any screenshot to open the full-size image in a new tab.
 
 <figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>4. Explore Map</strong> · I could follow the links from a recommended session to others on similar topics.</figcaption>
 
-<a href="./siop-2026-recommender/page-04.png" target="_blank" rel="noopener" title="Open Explore Map at full size in a new tab">![Network of conference sessions with recommendations highlighted in green and related sessions connected by lines.](./siop-2026-recommender/page-04.png)</a>
+<a href="./siop-2026-recommender/page-04.png" data-router-ignore="true" target="_blank" rel="noopener" title="Open Explore Map at full size in a new tab">![Network of conference sessions with recommendations highlighted in green and related sessions connected by lines.](./siop-2026-recommender/page-04.png)</a>
 
 </figure>
 
