@@ -45,8 +45,8 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 ## Related notes
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[job-comparator|A bet on a new job]]
-- [[bayes-in-your-browser|Bayes in your browser]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[bayes-in-your-browser|Bayes in your browser]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 <!-- RELATED:END -->
 

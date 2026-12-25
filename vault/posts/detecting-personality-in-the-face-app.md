@@ -23,27 +23,28 @@ The catch was that trying it meant cloning a repo and installing deepface, which
 
 I wanted to give Fable 5.2, the new model from Anthropic, a try, and this looked like a nice test case: take my old script and turn it into an app anyone can open. It took two prompts in Claude Code. The first got me [a working app](https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/) hosted on GitHub Pages, and the second added cropping and a nicer design.
 
-**Update (December 2026).** Apparently, I can make myself look more conscientious by cropping my photo a little tighter. 😉
+When you open the app, it’s my face you get to play with. Take extraversion, for example. The rather blurry face on the left is what you get when you average the faces of 15 men who scored low on extraversion. Do the same for 15 men who scored high and you get the face on the right. Apparently, I look more like the former.
 
-The app now opens with two crops of my photo. I kept the centre fixed and made the second crop 10% smaller in both dimensions. With the male composites, the gap in cosine similarity for conscientiousness went from +0.067 to +0.100. In all five pairs, the model picked the same composite both times. I wouldn’t read too much into those three decimal places.
+<a href="https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/" target="_blank" rel="noopener">![My photo alongside five pairs of male composite faces. For extraversion, FaceNet puts me closer to the men who scored low.](./detecting-personality-in-the-face-app/faces-and-the-big-five-example.png)</a>
 
-<a href="https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/" target="_blank" rel="noopener">![Two crops of my photo compared with five pairs of male composite faces. The biggest change is for conscientiousness, from +0.067 to +0.100.](./detecting-personality-in-the-face-app/faces-and-the-big-five.png)</a>
+To try it on yourself, upload a photo or take one with your webcam and pick the male or female set of composites. The app finds your face and crops the photo for you. You can also do the cropping yourself.
 
-What the app does:
+FaceNet-512, the same model I used in the Python script via deepface, turns the photos into embeddings. For each of the five traits, you can then see which of the two composite faces yours is more similar to and by how much (in terms of cosine similarity).
 
-* Choose “Try your own photo” to open a file or take a picture with your webcam. You can adjust the crop before running the comparison.
-* You pick the male or female set of composites.
-* FaceNet-512, the same model the original script used via deepface, turns your face and the composites into embeddings. For each trait, you can see which composite is closer to each crop and by how much. Select “See all cosine similarities” for the numbers behind the chart.
+The first time you try it with your own photo, your browser downloads the model (about 45 MB) and the software to run it. Your photo never leaves your device.
 
-The example uses precomputed results. The first time you try your own photo, your browser downloads FaceNet (about 45 MB) and the software to run it. Your photo stays on your device.
+I tried the app and the original script on the same photo and got the same verdict on all five traits. The actual numbers differed slightly, as the two use different face detectors.
 
-When I first compared the app with the original script using the same test photo, all five verdicts matched, although the specific numbers differed slightly because the app uses a different face detector from the script.
+For some of the pairs, the two cosine similarities were so close that I wondered if just cropping my photo a bit differently would be enough to reverse the verdict.
 
-⚠️ Caveats from the original post still apply, and I'm adding a few new ones:
+You can try this yourself. “Tighter” automatically trims 5% off each edge of the crop you started with. Select “Both” and you’ll see what difference, if any, it makes.
+
+In my case (using the male composites), all five verdicts stayed the same. For conscientiousness, though, the difference in cosine similarity went from +0.067 to +0.100. As far as I know, my conscientiousness remained pretty much the same throughout the exercise. 😉
+
+⚠️ A few caveats before you try it out.
 
 * I'm definitely not claiming this is a valid and reliable way to measure anyone's personality. There may be some signal in faces, but it's so weak and noisy that it's not very practical.
 * The composites average just 15 faces each, all from students around 20 years old who, judging by the images, look white (the paper doesn't report ethnicity). The further your face is from that group, the less the comparison means, and it didn't mean much to begin with.
-* The app's verdicts rest on small gaps in cosine similarity, and those gaps move when you crop the same photo differently. In my test they shifted by up to about 0.03, which is a lot when the whole gap is 0.05.
 * It worked relatively well for me and a few friends with the original script, but I still haven't tested it more widely.
 * Try it on your own face, for fun. Please don't use it on candidates, colleagues or anyone else who didn't ask for it.
 
@@ -57,7 +58,7 @@ If you give it a shot, let me know how far off it was 😉
 - [[face-reader|What does my face do in meetings?]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
-- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
+- [[ona-and-face-similarity|When facial similarity meets Network Science]]
 <!-- RELATED:END -->
 
 ---

@@ -206,8 +206,8 @@ Would be super grateful for any tips or suggestions on dataviz tools or approach
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[org-chart-and-collaboration|Org chart and collaboration]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
-- [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
+- [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 <!-- RELATED:END -->
 
 ---

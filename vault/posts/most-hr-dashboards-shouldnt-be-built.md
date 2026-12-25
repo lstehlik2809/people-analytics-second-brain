@@ -20,10 +20,10 @@ It's a staffing board for a contact centre, running on [NYC 311 call data](https
 
 What's on it:
 
-- Four rules, each with a defined response, an owner and a deadline
+- Four rules, each with a defined response, an owner and a deadline. Only tomorrow's roster can call for a change today; later days are just listed to watch
 - Each day judged against the range the model expected the day before
 - The forecast drawn as a range, with no line to second-guess
-- The peak-hour roster decision up front, followed by a chart showing agents spare or short for each of the next seven days
+- The peak-hour roster decision up front, followed only by what needs somebody's attention that day. When nothing does, the board is almost empty
 - Statements written by an LLM from numbers computed in code, with every number [checked by code before publishing](https://github.com/lstehlik2809/staffing-board-311), and each statement labelled and logged
 - The same data shown the ordinary way (a tile with an arrow, a traffic light), next to what each would have flagged
 - How often the board would have said "act" over the past months, replayed from forecasts that had no later data
@@ -31,11 +31,15 @@ What's on it:
 
 <figure class="l-body-outset">
 
-![The 311 Staffing Board in Case B, with the roster recommendation and follow-up checks above charts for staffing and daily calls.](./most-hr-dashboards-shouldnt-be-built/board_screenshot.png)
+![The 311 Staffing Board in invented Case B: keep 138 agents, two follow-ups with owners and deadlines, and charts showing the roster fits and one day of calls above its expected range.](./most-hr-dashboards-shouldnt-be-built/board_screenshot.png)
 
 </figure>
 
-The Bayesian model behind it is [refitted in your browser](https://blog-about-people-analytics.netlify.app/posts/2026-10-27-bayes-in-your-browser/) in a few seconds, so you can check it matches the published forecast.
+The board itself shows only what the planner needs. [Why it looks like this](https://lstehlik2809.github.io/staffing-board-311/#page=why) explains the design in five short steps, and [Method](https://lstehlik2809.github.io/staffing-board-311/#page=method) has the full charts, settings and checks.
+
+*Update, 25 December 2026: I split the original single page into these three, because it was trying to run the meeting and teach the ideas at the same time.*
+
+The Bayesian model behind it is [refitted in your browser](https://blog-about-people-analytics.netlify.app/posts/2026-10-27-bayes-in-your-browser/) in a few seconds when you open Method, so you can check it matches the published forecast.
 
 Check it out here 👉 [https://lstehlik2809.github.io/staffing-board-311/](https://lstehlik2809.github.io/staffing-board-311/)
 
@@ -48,10 +52,10 @@ P.S. Thanks, Andrew, for writing (again) a great and very educative series. It c
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
-- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
-- [[value-added-modeling|Goals saved above expected… for managers?]]
+- [[decision-tree-foldback|What probability would change your mind about Sam?]]
 <!-- RELATED:END -->
 
 ---
