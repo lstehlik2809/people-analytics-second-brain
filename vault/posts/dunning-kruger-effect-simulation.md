@@ -19,7 +19,7 @@ Within two or three iterations, in about 5 minutes total, the simulator was good
 
 <div style="text-align:center;">
 
-  <a href="https://lstehlik2809.github.io/Dunning-Kruger-Effect-Statistical-Artifact/index.html" target="_blank">![Claude artifact preview](./dunning-kruger-effect-simulation/app_pic.png)</a>
+  <a href="https://lstehlik2809.github.io/Dunning-Kruger-Effect-Statistical-Artifact/index.html" target="_blank">![Open the Dunning–Kruger simulator to compare test scores and self-ratings across four quartiles.](./dunning-kruger-effect-simulation/app_pic.png)</a>
 
 </div>
 
@@ -32,8 +32,8 @@ If you’ve come across or built simple simulators, demos, or visualizations tha
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[gai-simulation-work-habits|Does GenAI make me a better (more rational) thinker?]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
 - [[ai-as-friction|AI as friction]]
-- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 <!-- RELATED:END -->
 
 ---

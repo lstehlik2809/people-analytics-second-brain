@@ -26,8 +26,8 @@ What about you? What work habits has GenAI changed in your case, if any?
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[dunning-kruger-effect-simulation|Making abstract ideas digestible with knobs and sliders]]
+- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 <!-- RELATED:END -->
