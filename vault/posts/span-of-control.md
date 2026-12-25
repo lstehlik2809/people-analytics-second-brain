@@ -32,7 +32,7 @@ What factors do you typically consider when determining the optimal span of cont
 - [[org-chart-and-collaboration|Org chart and collaboration]]
 - [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
 - [[good-manager|Signals of a good manager]]
-- [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
+- [[team-design-creativity-innovation|How should teams be designed to be creative and innovative?]]
 <!-- RELATED:END -->
 
 ---

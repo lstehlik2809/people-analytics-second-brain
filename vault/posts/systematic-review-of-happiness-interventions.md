@@ -20,87 +20,92 @@ A recent systematic review by [Folk & Dunn (2024)](https://www.annualreviews.org
 Key Takeaway: Many popular happiness strategies aren't backed by strong evidence. The most reliable path might be simpler: be more social, smile more genuinely, seek novel experiences, and if possible, help provide financial security to those in need. Having said that, we should not expect miracles as effect sizes for happiness interventions are typically small (d ≈ 0.20; see attached charts below with four major outcome variables for illustration).
 
 ```r
-# libraries for data manipulationan and dataviz
 library(tidyverse)
-library(patchwork)
 
-# uploading table with size effects based on results presented in the research paper (only for four major outcomes)
-data <- readxl::read_excel("results.xlsx")
-
-# plotting function
-plot_effect <- function(df, var_name, desc = FALSE, title) {
-  
-  var_sym <- sym(var_name)
-  
-  chart <- df %>%
-    select(intervention, !!var_sym) %>%
-    drop_na(!!var_sym) %>%
-    group_by(intervention) %>%
-    mutate(med = median(!!var_sym)) %>%
-    ungroup() %>%
-    ggplot(aes(
-      x = fct_reorder(intervention, med, .desc = desc),
-      y = !!var_sym
-    )) +
-    geom_point(size=2) +
-    coord_flip() +
-    geom_hline(yintercept = 0, linetype='dashed') +
-    labs(
-      x = NULL,
-      y = "EFFECT SIZE (COHEN'S D)",
-      title = title  
-    ) +
-    ggplot2::theme(
-      plot.title = element_text(face = "bold", size = 18, margin = margin(0, 0, 10, 0)),
-      plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin = margin(0, 0, 20, 0)),
-      plot.caption = element_text(color = '#2C2F46', face = "plain", size = 10, hjust = 0),
-      axis.title.x.bottom = element_text(margin = margin(t = 15), color = '#2C2F46', face = "plain", size = 13, hjust = 0),
-      axis.title.y.left = element_text(margin = margin(r = 15), color = '#2C2F46', face = "plain", size = 13),
-      axis.text.y = element_text(size = 12, lineheight = 1.2),  
-      axis.line = element_line(colour = "#E0E1E6"),
-      legend.position = "top", 
-      legend.box = "horizontal",
-      legend.justification = "right",
-      legend.key = element_blank(),
-      legend.text = element_text(size = 12),
-      panel.background = element_blank(),
-      panel.grid.major.y = element_blank(),
-      panel.grid.major.x = element_blank(),
-      panel.grid.minor = element_blank(),
-      axis.ticks = element_line(color = "#E0E1E6"),
-      plot.margin = unit(c(5, 5, 5, 5), "mm"), 
-      plot.title.position = "plot",
-      plot.caption.position = "plot"
-    )
-  
-  return(chart)
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2025-05-06-systematic-review-of-happiness-interventions/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
 }
 
-# creating plots for four major outcomes
-g1 <- plot_effect(data, "positive_affect", desc = FALSE, title = "Positive Affect")
-g2 <- plot_effect(data, "negative_affect", desc = TRUE, title = "Negative Affect")
-g3 <- plot_effect(data, "life_general_satisfaction", desc = FALSE,title = "Life & General Satisfaction")
-g4 <- plot_effect(data, "happiness", desc = FALSE, title = "Happiness")
+data <- readxl::read_xlsx(data_file("results.xlsx"))
 
-# combining the plots into 2x2 matrix
-g <- (g1 | g2) / (g3 | g4)
+outcomes <- c("positive_affect", "negative_affect",
+              "life_general_satisfaction", "happiness")
+labels <- c("Positive affect", "Negative affect", "Life & general satisfaction", "Happiness")
+# Keep source order across all four panels, including rows without estimates.
+observations <- data %>%
+  mutate(row = match(intervention, rev(unique(intervention)))) %>%
+  pivot_longer(all_of(outcomes), names_to = "measure", values_to = "d") %>%
+  mutate(outcome = factor(measure, outcomes, labels),
+         decrease = measure == "negative_affect")
+missing_rows <- observations %>%
+  group_by(outcome, row) %>% summarise(empty = all(is.na(d)), .groups = "drop") %>%
+  filter(empty)
 
-# adding whole plot annotations
-g <- g + 
-  plot_annotation(
-    title    = "The Science of Happiness: Comparing Intervention Effects from Preregistered Experiments",
-    caption  = "Individual dots represent effect size estimates from the reviewed studies.\nIn each chart—except for the one on negative affect—interventions are listed in descending order of median effect size.\nSource: 'How Can People Become Happier? A Systematic Review of Preregistered Experiments' by Dunigan Folk and Elizabeth Dunn (2024)",
-    theme = theme(
-      plot.title   = element_text(face = "bold", size = 20),
-      plot.caption = element_text(size = 10, hjust = 1, face = 'italic')
-    )
+# Stack nearby dots vertically without changing their effect sizes.
+stack_dots <- function(x) {
+  lane <- integer(length(x))
+  for (j in seq_along(x)) {
+    near <- which(abs(x - x[j]) < 0.073 & seq_along(x) < j)
+    lane[j] <- min(setdiff(seq_along(x), lane[near]))
+  }
+  (lane - mean(range(lane))) * 0.174
+}
+points <- observations %>%
+  drop_na(d) %>% arrange(d) %>% group_by(outcome, row) %>%
+  mutate(y = row + stack_dots(d)) %>% ungroup()
+stopifnot(nrow(points) == 95, max(abs(points$y - points$row)) < 0.45)
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(g)
+ggplot(points, aes(d, y)) +
+  geom_hline(yintercept = 1:12, colour = "#E8EEF1") +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_point(aes(colour = decrease), size = 1.72) +
+  geom_text(data = missing_rows, aes(y = row), x = 1.18, label = "n/a",
+            inherit.aes = FALSE, size = 3.8, colour = slate) +
+  facet_wrap(~outcome, ncol = 2, axes = "all_x") +
+  scale_colour_manual(values = c("FALSE" = petrol, "TRUE" = rust)) +
+  scale_x_continuous(breaks = seq(-0.5, 1, 0.5), limits = c(-0.65, 1.35)) +
+  scale_y_continuous(breaks = 1:12, labels = str_wrap(rev(unique(data$intervention)), 24),
+                     expand = expansion(add = 0.55)) +
+  labs(title = "How do interventions affect well-being?",
+       subtitle = "Each dot is one study estimate. Zero means no difference.\nLower negative affect is better. For the other outcomes, higher is better.",
+       x = "Effect size (Cohen’s d)", y = NULL,
+       caption = "n/a means no estimate was available for that outcome.\nSource  Folk & Dunn (2024), review of preregistered experiments.") +
+  style +
+  theme(panel.spacing = grid::unit(1.2, "lines"),
+        axis.text.y = element_text(size = 11.5, lineheight = 0.96),
+        strip.text = element_text(size = 12, face = "bold", hjust = 0))
 
 ```
 
-![](./systematic-review-of-happiness-interventions/unnamed-chunk-1-1.png)
+![Study estimates for 12 interventions across four outcomes. Lower negative affect and higher values on the other three outcomes are favorable. Missing results are marked n/a.](./systematic-review-of-happiness-interventions/unnamed-chunk-1-1.png)
 
 *Note: I put the charts together myself using data from the paper—so any slip-ups in the visuals are on me.*
 
@@ -110,8 +115,8 @@ print(g)
 ## Related notes
 - [[happiness-and-income|Happy today, richer tomorrow?]]
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
-- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[nudge-effectiveness|Signal vs. Noise: Why we can’t yet identify effective nudges]]
+- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[micro-breaks|Effectiveness of micro-breaks at work]]
 <!-- RELATED:END -->
 

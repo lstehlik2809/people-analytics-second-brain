@@ -39,16 +39,53 @@ edges = [('Years of experience', 'Productivity'),
 
 G.add_edges_from(edges)
 
-# drawing DAG
-pos = nx.fruchterman_reingold_layout(G, seed=5, iterations = 500, k = 2)
-labels = {node: node for node in G.nodes()}
-nx.draw(G, pos, with_labels=True, labels=labels, node_color='lightblue', font_weight='bold', node_size=1500, font_size=10)
-plt.title("DAG")
+# Fix the layout so all nine arrows remain visible.
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+pos = {"Cognitive ability": (1.55, 4.8), "Years of experience": (5, 4.8),
+       "Job_fit": (8.45, 4.8), "Training": (1.55, 2.85),
+       "Productivity": (5, 2.85), "Resources": (8.45, 2.85),
+       "Satisfaction": (5, 0.9)}
+labels = {"Job_fit": "Job fit", "Years of experience": "Years of\nexperience",
+          "Cognitive ability": "Cognitive\nability"}
+ink, petrol, rust = "#182F3B", "#155D73", "#AD491C"
+def draw_dag():
+    fig, ax = plt.subplots(figsize=(6.9, 4.95), dpi=192)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.09, top=0.84)
+    _ = ax.set(xlim=(0, 10), ylim=(0.2, 5.55))
+    _ = ax.axis("off")
+    fig.text(0.025, 0.91, "Training and productivity", fontsize=18,
+             weight="bold", color=ink)
+    fig.text(0.025, 0.847, "Arrows show the assumed direction of each causal effect.",
+             fontsize=12, color="#395160")
+    boxes = {}
+    for node in G.nodes:
+        x, y = pos[node]
+        fill = {"Training": petrol, "Productivity": rust}.get(node, "#EBF3F6")
+        box = FancyBboxPatch((x - 1.33, y - 0.46), 2.66, 0.92,
+                             boxstyle="round,pad=0.06,rounding_size=0.13",
+                             facecolor=fill, edgecolor="none")
+        boxes[node] = ax.add_patch(box)
+        ax.text(x, y, labels.get(node, node), ha="center", va="center",
+                fontsize=12.5, weight="bold", color=ink if fill == "#EBF3F6" else "white")
+
+    for a, b in G.edges:
+        focus = (a, b) == ("Training", "Productivity")
+        ax.add_patch(FancyArrowPatch(
+            pos[a], pos[b], patchA=boxes[a], patchB=boxes[b],
+            shrinkA=1, shrinkB=2, arrowstyle="-|>", mutation_scale=14,
+            linewidth=2.3 if focus else 1.5, color=petrol if focus else "#587187"
+        ))
+    fig.text(0.025, 0.045, "Cognitive ability affects both training and productivity.",
+             fontsize=12, color=ink)
+    return fig
+
+figure = draw_dag()
 plt.show()
 
 ```
 
-![](./dag-and-double-ml/unnamed-chunk-1-1.png)
+![Cognitive ability affects training and productivity. Experience, job fit, resources and training also point to productivity. Training, productivity and resources point to satisfaction.](./dag-and-double-ml/unnamed-chunk-1-1.png)
 
 Now let’s generate synthetic data corresponding to this DAG.
 
@@ -195,7 +232,7 @@ print("The estimated Average Treatment Effect is:", sum(estimates)/len(estimates
 
 ```
 
-Despite the simplicity of the example presented, I think it nicely demonstrates that by using fancy ML algorithms like XGBoost, we are not relieved of the need to have a plausible model of the data-generating process when estimating causal effects from observational data, and we can't just blindly rely on some magical powers of ML to squeeze what we need out of whatever input we give it. 
+Despite the simplicity of the example presented, I think it nicely demonstrates that by using fancy ML algorithms like XGBoost, we are not relieved of the need to have a plausible model of the data-generating process when estimating causal effects from observational data, and we can't just blindly rely on some magical powers of ML to squeeze what we need out of whatever input we give it.
 
 Just a side note: If you want to make your life a little bit easier when using Double ML, you can use [the DoubleML library for Python and R](https://docs.doubleml.org/stable/index.html). The code below illustrates this library in action on our synthetic data.
 
@@ -231,8 +268,8 @@ dml_plr_xgb.confint()
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[mixed-level-ml|Beyond the “flat Earth”]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[randomized-trial-vs-observational-estimates|Can observational estimates get close to randomized trial results?]]
 - [[causal-identification-and-feature-selection|A way to make prediction models more precise and interpretable at the same time?]]
 <!-- RELATED:END -->

@@ -56,7 +56,7 @@ Have you seen similar patterns in your data? Where did the investigation lead, a
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[visual-inference-statistics|Visual statistical inference]]
+- [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
 <!-- RELATED:END -->
 
 ---

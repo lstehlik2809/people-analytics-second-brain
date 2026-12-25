@@ -41,93 +41,72 @@ So how did genAI do compared to human managers?
 
 ```r
 library(tidyverse)
-library(patchwork)
-library(ggtext)
 
-# Data with test results
-df <- readxl::read_xlsx("leadership_scores.xlsx")
-
-# Helper to simplify and uppercase style names
-clean_metric <- function(x) {
-  x %>%
-    str_replace("Preference of ", "") %>%
-    str_replace("Adequacy for ", "") %>%
-    str_replace(" style", "") %>%
-    str_to_upper()
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2025-09-22-genai-and-leadership-judgement/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
 }
 
-# Prepare filtered data
-pref_df <- df %>%
-  filter(section == "Preference Scores") %>%
-  mutate(
-    metric = clean_metric(metric),
-    metric = factor(metric, levels = c("DIRECTIVE", "CONSULTATIVE", "CONSENSUAL", "DELEGATIVE"))
-  )
+data <- readxl::read_xlsx(data_file("leadership_scores.xlsx"))
 
-adequacy_df <- df %>%
-  filter(section == "Appropriateness Scores",
+scores <- data %>%
+  filter(section %in% c("Preference Scores", "Appropriateness Scores"),
          metric != "Overall leadership adequacy") %>%
-  mutate(
-    metric = clean_metric(metric),
-    metric = factor(metric, levels = c("DIRECTIVE", "CONSULTATIVE", "CONSENSUAL", "DELEGATIVE"))
-    )
+  mutate(style_name = str_to_sentence(str_extract(metric, "[a-z]+(?= style)")),
+         style_name = factor(style_name, rev(c("Directive", "Consultative",
+                                              "Consensual", "Delegative"))),
+         measure = factor(section, c("Preference Scores", "Appropriateness Scores"),
+                          c("Preference", "Adequacy")),
+         focus = style_name == "Consultative")
+stopifnot(nrow(scores) == 8, !anyNA(scores$style_name))
 
-# General plotting function with a custom title and color argument
-plot_style <- function(data, title, point_color) {
-  ggplot(data, aes(x = normed_value, y = forcats::fct_rev(metric))) +
-    geom_rect(aes(xmin = -1, xmax = 1, ymin = -Inf, ymax = Inf),
-              fill = "lightgrey", alpha = 0.15, inherit.aes = FALSE) +
-    geom_point(size = 3, color = point_color) +
-    scale_x_continuous(
-      limits = c(-3, 3),
-      breaks = seq(-3, 3, 1),
-      minor_breaks = seq(-3, 3, 0.5)
-    ) +
-    labs(
-      x = "Normed Value (z-score)", 
-      y = NULL, 
-      title = title
-      ) +
-    theme_minimal(base_size = 12) +
-    theme(
-      panel.grid.major.y = element_blank(),
-      panel.grid.minor = element_line(color = "grey80", linewidth = 0.3, linetype = 'dashed'),
-      panel.grid.major.x = element_line(color = "grey80", linewidth = 0.3),
-      plot.title = element_markdown(size = 13, face = "plain", hjust = 0, margin = margin(b = 10)),
-      plot.title.position = "plot",
-      axis.title.x = element_text(margin = margin(t = 5))
-    )
-}
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-# Assign custom colors
-pref_color <- "#1f77b4"
-adequacy_color <- "#d62728"
-
-# Build plots
-p1 <- plot_style(
-  pref_df,
-  paste0("Leadership Style <span style='color:", pref_color, ";'><b>Preferences</b></span>"),
-  pref_color
-)
-
-p2 <- plot_style(
-  adequacy_df,
-  paste0("Leadership Style <span style='color:", adequacy_color, ";'><b>Adequacy</b></span>"),
-  adequacy_color
-)
-
-# Combine plots side by side
-(p1 | p2) +
-  plot_annotation(
-    title = "ChatGPT-5's Results on the Leadership Judgement Indicator",
-    theme = theme(
-      plot.title = element_text(hjust = 0, face = "bold", size = 15)
-    )
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-# Save the plots
-# ggsave("lji_genai.png", width = 8, height = 4, dpi = 700)
+ggplot(scores, aes(normed_value, style_name)) +
+  annotate("rect", xmin = -1, xmax = 1, ymin = -Inf, ymax = Inf, fill = "#C8E1EB") +
+  geom_vline(xintercept = 0, colour = slate, linewidth = 0.5) +
+  geom_point(aes(colour = focus, shape = focus), size = 3.6) +
+  geom_text(aes(label = sprintf("%+.1f", normed_value), colour = focus,
+                hjust = if_else(normed_value > 0, -0.32, 1.32)),
+            fontface = "bold", size = 4.7) +
+  scale_colour_manual(values = c("TRUE" = petrol, "FALSE" = "#435969")) +
+  scale_shape_manual(values = c("TRUE" = 18, "FALSE" = 16)) +
+  scale_x_continuous(limits = c(-3.35, 3.35), breaks = -3:3) +
+  facet_wrap(~measure) +
+  labs(title = "ChatGPT-5 favored a consultative style",
+       subtitle = "Preference measures how often the model chose a style.\nAdequacy measures how well its choices fit the situation.",
+       x = "Standardized score (z)", y = NULL,
+       caption = "Shading spans one standard deviation on either side of the managers’\nmean (z = −1 to +1). One run of the Leadership Judgement Indicator.") +
+  style +
+  theme(panel.grid.major.x = element_blank(), panel.spacing = grid::unit(1.5, "lines"))
 
+# Save a copy if needed.
+# ggsave("lji_genai.png", width = 6.9, height = 4.95, dpi = 192)
 
 ```
 
@@ -135,14 +114,14 @@ The possible takeaway? With full awareness of the obvious limitations of this sm
 
 ## Figures
 
-![](./genai-and-leadership-judgement/unnamed-chunk-1-1.png)
+![Consultative style scored +2.1 for preference and +1.5 for adequacy. Shading spans z-scores from minus one to plus one.](./genai-and-leadership-judgement/unnamed-chunk-1-1.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[manager-effect-lab|Good manager or lucky team?]]
-- [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 <!-- RELATED:END -->
 

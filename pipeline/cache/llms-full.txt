@@ -6877,93 +6877,72 @@ So how did genAI do compared to human managers?
 
 ```r
 library(tidyverse)
-library(patchwork)
-library(ggtext)
 
-# Data with test results
-df <- readxl::read_xlsx("leadership_scores.xlsx")
-
-# Helper to simplify and uppercase style names
-clean_metric <- function(x) {
-  x %>%
-    str_replace("Preference of ", "") %>%
-    str_replace("Adequacy for ", "") %>%
-    str_replace(" style", "") %>%
-    str_to_upper()
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2025-09-22-genai-and-leadership-judgement/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
 }
 
-# Prepare filtered data
-pref_df <- df %>%
-  filter(section == "Preference Scores") %>%
-  mutate(
-    metric = clean_metric(metric),
-    metric = factor(metric, levels = c("DIRECTIVE", "CONSULTATIVE", "CONSENSUAL", "DELEGATIVE"))
-  )
+data <- readxl::read_xlsx(data_file("leadership_scores.xlsx"))
 
-adequacy_df <- df %>%
-  filter(section == "Appropriateness Scores",
+scores <- data %>%
+  filter(section %in% c("Preference Scores", "Appropriateness Scores"),
          metric != "Overall leadership adequacy") %>%
-  mutate(
-    metric = clean_metric(metric),
-    metric = factor(metric, levels = c("DIRECTIVE", "CONSULTATIVE", "CONSENSUAL", "DELEGATIVE"))
-    )
+  mutate(style_name = str_to_sentence(str_extract(metric, "[a-z]+(?= style)")),
+         style_name = factor(style_name, rev(c("Directive", "Consultative",
+                                              "Consensual", "Delegative"))),
+         measure = factor(section, c("Preference Scores", "Appropriateness Scores"),
+                          c("Preference", "Adequacy")),
+         focus = style_name == "Consultative")
+stopifnot(nrow(scores) == 8, !anyNA(scores$style_name))
 
-# General plotting function with a custom title and color argument
-plot_style <- function(data, title, point_color) {
-  ggplot(data, aes(x = normed_value, y = forcats::fct_rev(metric))) +
-    geom_rect(aes(xmin = -1, xmax = 1, ymin = -Inf, ymax = Inf),
-              fill = "lightgrey", alpha = 0.15, inherit.aes = FALSE) +
-    geom_point(size = 3, color = point_color) +
-    scale_x_continuous(
-      limits = c(-3, 3),
-      breaks = seq(-3, 3, 1),
-      minor_breaks = seq(-3, 3, 0.5)
-    ) +
-    labs(
-      x = "Normed Value (z-score)",
-      y = NULL,
-      title = title
-      ) +
-    theme_minimal(base_size = 12) +
-    theme(
-      panel.grid.major.y = element_blank(),
-      panel.grid.minor = element_line(color = "grey80", linewidth = 0.3, linetype = 'dashed'),
-      panel.grid.major.x = element_line(color = "grey80", linewidth = 0.3),
-      plot.title = element_markdown(size = 13, face = "plain", hjust = 0, margin = margin(b = 10)),
-      plot.title.position = "plot",
-      axis.title.x = element_text(margin = margin(t = 5))
-    )
-}
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-# Assign custom colors
-pref_color <- "#1f77b4"
-adequacy_color <- "#d62728"
-
-# Build plots
-p1 <- plot_style(
-  pref_df,
-  paste0("Leadership Style <span style='color:", pref_color, ";'><b>Preferences</b></span>"),
-  pref_color
-)
-
-p2 <- plot_style(
-  adequacy_df,
-  paste0("Leadership Style <span style='color:", adequacy_color, ";'><b>Adequacy</b></span>"),
-  adequacy_color
-)
-
-# Combine plots side by side
-(p1 | p2) +
-  plot_annotation(
-    title = "ChatGPT-5's Results on the Leadership Judgement Indicator",
-    theme = theme(
-      plot.title = element_text(hjust = 0, face = "bold", size = 15)
-    )
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-# Save the plots
-# ggsave("lji_genai.png", width = 8, height = 4, dpi = 700)
+ggplot(scores, aes(normed_value, style_name)) +
+  annotate("rect", xmin = -1, xmax = 1, ymin = -Inf, ymax = Inf, fill = "#C8E1EB") +
+  geom_vline(xintercept = 0, colour = slate, linewidth = 0.5) +
+  geom_point(aes(colour = focus, shape = focus), size = 3.6) +
+  geom_text(aes(label = sprintf("%+.1f", normed_value), colour = focus,
+                hjust = if_else(normed_value > 0, -0.32, 1.32)),
+            fontface = "bold", size = 4.7) +
+  scale_colour_manual(values = c("TRUE" = petrol, "FALSE" = "#435969")) +
+  scale_shape_manual(values = c("TRUE" = 18, "FALSE" = 16)) +
+  scale_x_continuous(limits = c(-3.35, 3.35), breaks = -3:3) +
+  facet_wrap(~measure) +
+  labs(title = "ChatGPT-5 favored a consultative style",
+       subtitle = "Preference measures how often the model chose a style.\nAdequacy measures how well its choices fit the situation.",
+       x = "Standardized score (z)", y = NULL,
+       caption = "Shading spans one standard deviation on either side of the managers’\nmean (z = −1 to +1). One run of the Leadership Judgement Indicator.") +
+  style +
+  theme(panel.grid.major.x = element_blank(), panel.spacing = grid::unit(1.5, "lines"))
 
+# Save a copy if needed.
+# ggsave("lji_genai.png", width = 6.9, height = 4.95, dpi = 192)
 
 ```
 
@@ -6971,7 +6950,7 @@ The possible takeaway? With full awareness of the obvious limitations of this sm
 
 ## Figures
 
-![](./genai-and-leadership-judgement/unnamed-chunk-1-1.png)
+![Consultative style scored +2.1 for preference and +1.5 for adequacy. Shading spans z-scores from minus one to plus one.](./genai-and-leadership-judgement/unnamed-chunk-1-1.png)
 
 
 ---
@@ -8494,87 +8473,92 @@ A recent systematic review by [Folk & Dunn (2024)](https://www.annualreviews.org
 Key Takeaway: Many popular happiness strategies aren't backed by strong evidence. The most reliable path might be simpler: be more social, smile more genuinely, seek novel experiences, and if possible, help provide financial security to those in need. Having said that, we should not expect miracles as effect sizes for happiness interventions are typically small (d ≈ 0.20; see attached charts below with four major outcome variables for illustration).
 
 ```r
-# libraries for data manipulationan and dataviz
 library(tidyverse)
-library(patchwork)
 
-# uploading table with size effects based on results presented in the research paper (only for four major outcomes)
-data <- readxl::read_excel("results.xlsx")
-
-# plotting function
-plot_effect <- function(df, var_name, desc = FALSE, title) {
-
-  var_sym <- sym(var_name)
-
-  chart <- df %>%
-    select(intervention, !!var_sym) %>%
-    drop_na(!!var_sym) %>%
-    group_by(intervention) %>%
-    mutate(med = median(!!var_sym)) %>%
-    ungroup() %>%
-    ggplot(aes(
-      x = fct_reorder(intervention, med, .desc = desc),
-      y = !!var_sym
-    )) +
-    geom_point(size=2) +
-    coord_flip() +
-    geom_hline(yintercept = 0, linetype='dashed') +
-    labs(
-      x = NULL,
-      y = "EFFECT SIZE (COHEN'S D)",
-      title = title
-    ) +
-    ggplot2::theme(
-      plot.title = element_text(face = "bold", size = 18, margin = margin(0, 0, 10, 0)),
-      plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin = margin(0, 0, 20, 0)),
-      plot.caption = element_text(color = '#2C2F46', face = "plain", size = 10, hjust = 0),
-      axis.title.x.bottom = element_text(margin = margin(t = 15), color = '#2C2F46', face = "plain", size = 13, hjust = 0),
-      axis.title.y.left = element_text(margin = margin(r = 15), color = '#2C2F46', face = "plain", size = 13),
-      axis.text.y = element_text(size = 12, lineheight = 1.2),
-      axis.line = element_line(colour = "#E0E1E6"),
-      legend.position = "top",
-      legend.box = "horizontal",
-      legend.justification = "right",
-      legend.key = element_blank(),
-      legend.text = element_text(size = 12),
-      panel.background = element_blank(),
-      panel.grid.major.y = element_blank(),
-      panel.grid.major.x = element_blank(),
-      panel.grid.minor = element_blank(),
-      axis.ticks = element_line(color = "#E0E1E6"),
-      plot.margin = unit(c(5, 5, 5, 5), "mm"),
-      plot.title.position = "plot",
-      plot.caption.position = "plot"
-    )
-
-  return(chart)
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2025-05-06-systematic-review-of-happiness-interventions/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
 }
 
-# creating plots for four major outcomes
-g1 <- plot_effect(data, "positive_affect", desc = FALSE, title = "Positive Affect")
-g2 <- plot_effect(data, "negative_affect", desc = TRUE, title = "Negative Affect")
-g3 <- plot_effect(data, "life_general_satisfaction", desc = FALSE,title = "Life & General Satisfaction")
-g4 <- plot_effect(data, "happiness", desc = FALSE, title = "Happiness")
+data <- readxl::read_xlsx(data_file("results.xlsx"))
 
-# combining the plots into 2x2 matrix
-g <- (g1 | g2) / (g3 | g4)
+outcomes <- c("positive_affect", "negative_affect",
+              "life_general_satisfaction", "happiness")
+labels <- c("Positive affect", "Negative affect", "Life & general satisfaction", "Happiness")
+# Keep source order across all four panels, including rows without estimates.
+observations <- data %>%
+  mutate(row = match(intervention, rev(unique(intervention)))) %>%
+  pivot_longer(all_of(outcomes), names_to = "measure", values_to = "d") %>%
+  mutate(outcome = factor(measure, outcomes, labels),
+         decrease = measure == "negative_affect")
+missing_rows <- observations %>%
+  group_by(outcome, row) %>% summarise(empty = all(is.na(d)), .groups = "drop") %>%
+  filter(empty)
 
-# adding whole plot annotations
-g <- g +
-  plot_annotation(
-    title    = "The Science of Happiness: Comparing Intervention Effects from Preregistered Experiments",
-    caption  = "Individual dots represent effect size estimates from the reviewed studies.\nIn each chart—except for the one on negative affect—interventions are listed in descending order of median effect size.\nSource: 'How Can People Become Happier? A Systematic Review of Preregistered Experiments' by Dunigan Folk and Elizabeth Dunn (2024)",
-    theme = theme(
-      plot.title   = element_text(face = "bold", size = 20),
-      plot.caption = element_text(size = 10, hjust = 1, face = 'italic')
-    )
+# Stack nearby dots vertically without changing their effect sizes.
+stack_dots <- function(x) {
+  lane <- integer(length(x))
+  for (j in seq_along(x)) {
+    near <- which(abs(x - x[j]) < 0.073 & seq_along(x) < j)
+    lane[j] <- min(setdiff(seq_along(x), lane[near]))
+  }
+  (lane - mean(range(lane))) * 0.174
+}
+points <- observations %>%
+  drop_na(d) %>% arrange(d) %>% group_by(outcome, row) %>%
+  mutate(y = row + stack_dots(d)) %>% ungroup()
+stopifnot(nrow(points) == 95, max(abs(points$y - points$row)) < 0.45)
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(g)
+ggplot(points, aes(d, y)) +
+  geom_hline(yintercept = 1:12, colour = "#E8EEF1") +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_point(aes(colour = decrease), size = 1.72) +
+  geom_text(data = missing_rows, aes(y = row), x = 1.18, label = "n/a",
+            inherit.aes = FALSE, size = 3.8, colour = slate) +
+  facet_wrap(~outcome, ncol = 2, axes = "all_x") +
+  scale_colour_manual(values = c("FALSE" = petrol, "TRUE" = rust)) +
+  scale_x_continuous(breaks = seq(-0.5, 1, 0.5), limits = c(-0.65, 1.35)) +
+  scale_y_continuous(breaks = 1:12, labels = str_wrap(rev(unique(data$intervention)), 24),
+                     expand = expansion(add = 0.55)) +
+  labs(title = "How do interventions affect well-being?",
+       subtitle = "Each dot is one study estimate. Zero means no difference.\nLower negative affect is better. For the other outcomes, higher is better.",
+       x = "Effect size (Cohen’s d)", y = NULL,
+       caption = "n/a means no estimate was available for that outcome.\nSource  Folk & Dunn (2024), review of preregistered experiments.") +
+  style +
+  theme(panel.spacing = grid::unit(1.2, "lines"),
+        axis.text.y = element_text(size = 11.5, lineheight = 0.96),
+        strip.text = element_text(size = 12, face = "bold", hjust = 0))
 
 ```
 
-![](./systematic-review-of-happiness-interventions/unnamed-chunk-1-1.png)
+![Study estimates for 12 interventions across four outcomes. Lower negative affect and higher values on the other three outcomes are favorable. Missing results are marked n/a.](./systematic-review-of-happiness-interventions/unnamed-chunk-1-1.png)
 
 *Note: I put the charts together myself using data from the paper—so any slip-ups in the visuals are on me.*
 
@@ -11484,14 +11468,22 @@ As the plot below illustrates, the consistency is relatively high (*r* = 0.8), b
 library(tidyverse)
 library(correlation)
 
-# uploading data for female sprinters
-data <- readxl::read_xlsx('sprint_data.xlsx', sheet = 'female_100m')
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2024-09-04-sprint/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
+
+data <- readxl::read_xlsx(data_file("sprint_data.xlsx"), sheet = 'female_100m')
 
 mydata <- data %>%
   dplyr::select(-name) %>%
   dplyr::mutate(event = as.factor(event))
 
-# computing multilevel Bayesian Pearson  correlation analysis
+# computing multilevel Spearman correlation with a 99% interval analysis
 c <- correlation::correlation(
   mydata,
   include_factors = TRUE,
@@ -11503,8 +11495,8 @@ c <- correlation::correlation(
 
 # extracting correlation estimates
 Spearman_r = c[1,3]
-CI95L = c[1,4]
-CI95H = c[1,5]
+CI99L = c[1,4]
+CI99H = c[1,5]
 
 # preparing data for dataviz via slopegraph
 dataviz_data <- data %>%
@@ -11528,69 +11520,69 @@ dataviz_data <- data %>%
     highlight = ifelse(name=="Sha'Carri RICHARDSON" & event == 'World Athletics Championships, Budapest 2023', TRUE, FALSE)
   )
 
-# jitter function for slopegraph
-jitter_width <- 0.25
-jitter_fn <- function(x) x + runif(length(x), -jitter_width, jitter_width)
+# Separate tied endpoints deterministically. Keep the integer ranks for all calculations.
+lines <- dataviz_data %>%
+  mutate(x = if_else(stage == "semifinal_rank", 1, 2)) %>%
+  group_by(stage, rank) %>%
+  arrange(athlete, .by_group = TRUE) %>%
+  mutate(y = rank + if (n() == 1) 0 else seq(-0.2, 0.2, length.out = n()),
+         y = if_else(highlight, as.numeric(rank), y)) %>%
+  ungroup()
+stopifnot(nrow(lines) == 184, sum(lines$highlight) == 2)
 
-# creating the slopegraph
-ggplot2::ggplot(dataviz_data, aes(x = stage, y = rank, group = athlete, color = group)) +
-  # Plot non-highlighted lines first
-  ggplot2::geom_line(data = dataviz_data %>% filter(!highlight),
-            aes(y = jitter_fn(rank)),
-            alpha = 0.4, size = 1) +
-  # Plot highlighted line separately to ensure it is on top
-  ggplot2::geom_line(data = dataviz_data %>% filter(highlight),
-            aes(y = jitter_fn(rank)),
-            alpha = 1, size = 1.5, color = 'black', linetype='dashed') +
-  # Define custom x-axis settings
-  ggplot2::scale_x_discrete(
-    position = "bottom",
-    expand = c(0.03, 0.03),
-    limits = c("semifinal_rank", "final_rank"),
-    labels = c("semifinal_rank" = "Semifinal Ranking", "final_rank" = "Final Ranking")
-  ) +
-  ggplot2::scale_color_manual(
-    values = c('worse'='#F44336', 'same'='#757171', 'better'='#008080'),
-    labels = c('worse'='Worse Ranking', 'same'='Same Ranking', 'better'='Better Ranking')
-  ) +
-  # Define y-axis settings
-  ggplot2::scale_y_reverse(
-    breaks = seq(1, 10, by = 1),
-    sec.axis = dup_axis(name = NULL)
-  ) +
-  # Add plot labels
-  ggplot2::labs(
-    x = NULL,
-    y = NULL,
-    color = NULL,
-    title = "Stability of women's 100m sprinters' rankings across finals and semifinals\nat the 2001-2023 World Athletics Championships",
-    subtitle = stringr::str_glue("Multilevel Spearman rank correlation = {round(Spearman_r,2)}; 99% CI: [{round(CI95L,2)}, {round(CI95H,2)}]"),
-    caption = "\nOnly those sprinters who made it to the finals are included, and the semifinal rankings are based on all semifinalists.\nThe highlighted line corresponds to Sha'Carri Richardson's victory in the women's 100m at the 2023 World Championships in Budapest.\nData Source: worldathletics.org"
-  ) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin = margin(0, 0, 12, 0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 14, margin = margin(0, 0, 12, 0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    panel.grid = element_blank(),
-    axis.ticks = element_blank(),
-    axis.text.x = element_text(size = 14, color = '#2C2F46', hjust = c(0, 1)),
-    axis.text.y = element_text(size = 12, color = '#2C2F46'),
-    plot.margin = margin(t = 10, r = 30, b = 10, l = 30),
-    plot.title.position = "plot",
-    plot.caption.position = "plot",
-    legend.position = "top",
-    legend.margin = margin(0, 0, 0, 0),
-    legend.box.margin = margin(0, 0, -10, 0) ,
-    legend.text = element_text(size = 12, color = '#2C2F46'),
-    plot.background = element_rect(fill = "white", color = NA),
-    panel.background = element_rect(fill = "white", color = NA)
-  ) +
-  ggplot2::guides(color = guide_legend(override.aes = list(linewidth = 5)))
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
+
+colours <- c(better = "#006D59", same = slate, worse = rust)
+ggplot(lines, aes(x, y, group = athlete, colour = group)) +
+  geom_hline(yintercept = 1:9, colour = "#DFE6EA", linewidth = 0.4) +
+  geom_line(data = filter(lines, !highlight), alpha = 0.44, linewidth = 0.68) +
+  geom_line(data = filter(lines, highlight), colour = ink,
+            linewidth = 1.35, linetype = "dashed") +
+  geom_point(data = filter(lines, highlight), colour = ink, size = 3.5) +
+  scale_y_reverse(breaks = 1:9, limits = c(9.4, 0.08),
+                  sec.axis = dup_axis(breaks = 1:9)) +
+  annotate("text", x = 1, y = 0.32, label = "Semifinal", hjust = 0,
+           colour = ink, fontface = "bold", size = 4.7) +
+  annotate("text", x = 2, y = 0.32, label = "Final", hjust = 1,
+           colour = ink, fontface = "bold", size = 4.7) +
+  scale_x_continuous(breaks = NULL, expand = expansion(mult = 0.035)) +
+  scale_colour_manual(values = colours, breaks = names(colours),
+                      labels = c("Improved", "Unchanged", "Dropped")) +
+  guides(colour = guide_legend(override.aes = list(linewidth = 2, alpha = 1))) +
+  labs(title = "From the semifinals to the women’s 100 m final",
+       subtitle = sprintf("World Championships, 2001–2023. The dashed line follows Sha’Carri\nRichardson in Budapest in 2023, from third to first.\nMultilevel Spearman correlation %.2f (99%% CI %.2f to %.2f).",
+                          Spearman_r, CI99L, CI99H),
+       x = NULL, y = NULL, colour = NULL,
+       caption = "Each line is one finalist at one championship. Both ranks use the finalists\nin the data for that year. Tied times share the best rank. Endpoints are\nspread slightly to separate lines. Source  World Athletics.") +
+  style +
+  theme(legend.position = "top", legend.justification = "left",
+        legend.margin = margin(0, 0, 6, 0), legend.text = element_text(size = 12),
+        axis.text.y = element_text(face = "bold"), panel.grid = element_blank())
 
 ```
 
-![](./sprint/unnamed-chunk-1-1.png)
+![Among 92 women’s 100 m finalist entries at 12 championships, the multilevel Spearman correlation is 0.80. Sha’Carri Richardson rose from third among finalists in the semifinals to first in the 2023 final.](./sprint/unnamed-chunk-1-1.png)
 
 We could also ask how those who improved their rankings achieved this. Was it because they ran faster, or was it that their competitors ran slower in the final compared to the semis? A comparison of time differences between the finals and semis for those who improved, worsened, or maintained their ranking suggests that it's a combination of both. Those who improved or maintained their rankings tended to improve their times in the final, though the former group did so more significantly. Conversely, those who dropped in ranking generally ran slower in the final in comparison with the semi.
 
@@ -11614,56 +11606,41 @@ compa_data <- data %>%
     diff = time_seconds_final - time_seconds_semifinal
   )
 
-# raincloud plot
-ggplot2::ggplot(
-  compa_data %>% mutate(group = factor(group, levels = c('Better Ranking', 'Same Ranking', 'Worse Ranking'))),
-  aes(x = diff, y = fct_rev(group), color = group, fill = group)) +
-  ggdist::stat_halfeye(
-    adjust = 0.5,
-    justification = -0.2,
-    .width = 0,
-    point_interval = "mean_qi"
-  ) +
-  ggplot2::geom_jitter(
-    aes(color = group),  # Add jittered raw data points
-    width = 0.1, height = 0.1, alpha = 0.6
-  ) +
-  ggplot2::geom_boxplot(
-    aes(color = group),  # Add a boxplot
-    width = 0.1, outlier.shape = NA, alpha = 0.4, position = position_nudge(y = 0.12)
-  ) +
-  ggplot2::geom_vline(xintercept = 0, linetype='dashed') +
-  ggplot2::scale_color_manual(
-    values = c('Worse Ranking'='#F44336', 'Same Ranking'='#757171', 'Better Ranking'='#008080')
-  ) +
-  ggplot2::scale_fill_manual(
-    values = c('Worse Ranking'='#F44336', 'Same Ranking'='#757171', 'Better Ranking'='#008080')
-  ) +
-  ggplot2::labs(
-    title = "Difference in women's 100m sprinters' run time between finals and semifinals\nat the 2001-2023 World Athletics Championships",
-    x = "DIFFERENCE IN RUN TIME BETWEEN FINAL AND SEMIFINAL (IN SECS)",
-    y = "",
-    caption = "\nOnly those sprinters who made it to the finals are included.\nData Source: worldathletics.org"
-  ) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin = margin(0, 0, 12, 0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 14, margin = margin(0, 0, 12, 0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x = element_text(color = '#2C2F46', face = "plain", size = 14, hjust = 0, margin = margin(15, 0, 0, 0)),
-    axis.text.x = element_text(size = 12, color = '#2C2F46'),
-    axis.text.y = element_text(size = 12, color = '#2C2F46'),
-    plot.margin = margin(t = 10, r = 30, b = 10, l = 30),
-    plot.title.position = "plot",
-    plot.caption.position = "plot",
-    plot.background = element_rect(fill = "white", color = NA),
-    panel.background = element_rect(fill = "white", color = NA),
-    legend.position = ''
-  )
+# Reuse the theme from the slopegraph. Spread points vertically only.
+groups <- c("Better Ranking", "Same Ranking", "Worse Ranking")
+colours <- c("Better Ranking" = "#006D59", "Same Ranking" = slate,
+             "Worse Ranking" = rust)
+cloud <- compa_data %>%
+  mutate(y = 4 - match(group, groups)) %>%
+  group_by(group, hundredths = round(100 * diff)) %>%
+  mutate(offset = (row_number() - (n() + 1) / 2) * 0.06) %>%
+  ungroup()
+counts <- table(factor(cloud$group, groups))
+stopifnot(sum(counts) == 92)
+
+ggplot(cloud, aes(diff, y, group = group, colour = group, fill = group)) +
+  ggdist::stat_halfeye(adjust = 0.5, justification = -0.28, scale = 0.325,
+                       .width = 0, point_interval = "mean_qi",
+                       orientation = "horizontal", position = position_nudge(y = 0.135), alpha = 0.5) +
+  geom_vline(xintercept = 0, linewidth = 0.65, colour = ink) +
+  geom_boxplot(width = 0.12, outlier.shape = NA, alpha = 0.25, orientation = "y") +
+  geom_point(aes(y = y - 0.265 + offset), size = 1.95, alpha = 0.86) +
+  scale_colour_manual(values = colours) +
+  scale_fill_manual(values = colours) +
+  scale_y_continuous(breaks = 3:1,
+                     labels = sprintf("%s\n(n = %d)", c("Improved", "Unchanged", "Dropped"), counts),
+                     expand = expansion(add = c(0.34, 0.84))) +
+  scale_x_continuous(breaks = seq(-0.5, 0.5, 0.1)) +
+  coord_cartesian(ylim = c(0.49, 3.65), expand = c(bottom = FALSE, top = FALSE)) +
+  labs(title = "Did finalists run faster in the final?",
+       subtitle = "Women’s 100 m, World Championships 2001–2023. Groups show the\nchange in rank. Left of zero is faster, right of zero is slower.",
+       x = "Final time minus semifinal time (seconds)", y = NULL,
+       caption = "Each dot below a box is one finalist. Boxes show the middle 50% and\nthe median. The dot under each density marks the mean.\nSource  World Athletics.") +
+  style
 
 ```
 
-![](./sprint/unnamed-chunk-2-1.png)
+![Final minus semifinal times are shown for 26 improved, 42 unchanged and 24 lower rankings. Negative differences indicate faster final times. The vertical line marks no change.](./sprint/unnamed-chunk-2-1.png)
 
 Not sure if there are any deeper lessons to be drawn from these results, perhaps just that while patterns and predictability exist, there is always room for surprises, the awareness of which can help nurture resilience and flexibility, key qualities for navigating uncertain environments. But maybe I just have a limited imagination, so feel free to share any suggestions for a better lesson 🙂
 
@@ -13304,75 +13281,77 @@ If you are responsible for managing a team that is expected to be creative and c
 * There is evidence for a curvilinear relationship between team tenure and team creativity and innovation. Specifically, when teams are relatively new (~1 yr), being together longer leads to a slight decrease in team creativity/innovation; when teams are of moderate tenure (~2.5 yrs), being together longer has no effect on team creativity/innovation; and, when teams are quite mature (~9 yrs), being together longer leads to an increase in team creativity/innovation.
 
 ```python
+from pathlib import Path
 import pandas as pd
-from plotnine import *
 
-# uploading table with meta-analysis results
-data = pd.read_excel("./metaanalysis_results.xlsx")
-# extracting higher and lower borders of 95% CI
-data[['l95ci', 'h95ci']] = data['95CI'].str.split(',', expand=True).astype(float)
-
-# sorting the df for dataviz purposes
-data['abs_P'] = data['P'].abs()
-data_sorted = data.sort_values(by=['Category', 'abs_P'], ascending=[False, True])
-categories_order = data_sorted['Variable'].unique()
-data_sorted['Variable'] = pd.Categorical(data_sorted['Variable'], categories=categories_order, ordered=True)
+# In R, run this Python block first with reticulate::repl_python() or in an R Markdown Python chunk.
+filename = "metaanalysis_results.xlsx"
+base = "https://blog-about-people-analytics.netlify.app/posts/2024-01-08-team-design-creativity-innovation/"
+data = pd.read_excel(filename if Path(filename).exists() else base + filename)
+data[["l95ci", "h95ci"]] = data["95CI"].str.split(",", expand=True).astype(float)
+assert len(data) == 17 and data["P"].between(data["l95ci"], data["h95ci"]).all()
+estimates = data[["Category", "Variable", "P", "l95ci", "h95ci"]].copy()
 
 ```
 
 
 ```r
 library(reticulate)
-library(ggplot2)
+library(tidyverse)
 
-colors = c(
-  'Team composition'='#e15759',
-  'Task structure'='#f28e2b',
-  'Organizational support'='#4e79a7'
-)
+# Use the pandas table from the preceding Python chunk.
+estimates <- py$estimates %>%
+  rename(area = Category, variable = Variable, rho = P, l95 = l95ci, h95 = h95ci) %>%
+  mutate(area = factor(area, c("Organizational support", "Task structure",
+                               "Team composition")))
 
-ggplot(py$data_sorted, aes(x=Variable, y=P, fill = Category, color = Category)) +
-  geom_hline(yintercept=0, linetype="dashed", color="grey") +
-  geom_point(size=3) +
-  geom_errorbar(aes(ymin=l95ci, ymax=h95ci), width=0.3, size=1) +
-  scale_color_manual(values=colors) +
-  scale_fill_manual(values=colors) +
-  coord_flip() +
-  labs(
-    x = "",
-    y = "Optimally-weighted and corrected mean correlation (ρ) with 95% CI",
-    title = "Meta-analytic results for team design and team creativity/innovation",
-    fill = "",
-    color = "",
-    caption = "Data source: Byron et al. (2023)"
-  ) +
-  theme_bw() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,12,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, hjust = 0),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "top",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
+
+ggplot(estimates, aes(rho, fct_reorder(str_wrap(variable, 26), rho))) +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_errorbar(aes(xmin = l95, xmax = h95), width = 0.23,
+                colour = slate, linewidth = 0.65) +
+  geom_point(aes(colour = rho < 0), size = 3.1) +
+  geom_text(aes(label = if_else(rho == 0, "0.00", sprintf("%+.2f", rho)),
+                colour = rho < 0), x = 0.96, hjust = 1, size = 4.4, fontface = "bold") +
+  scale_colour_manual(values = c("TRUE" = rust, "FALSE" = petrol)) +
+  scale_x_continuous(limits = c(-0.4, 0.97), breaks = seq(-0.4, 0.6, 0.2),
+                     expand = expansion(add = 0.01)) +
+  facet_wrap(~area, ncol = 1, scales = "free_y", space = "free_y") +
+  labs(title = "Team design, creativity and innovation", subtitle = "Leadership that supports team autonomy has a positive association.\nControlling leadership has a negative one.",
+       x = "Corrected mean correlation", y = NULL,
+       caption = "Points show optimally weighted, corrected mean correlations. Bars show 95%\nconfidence intervals. Source  Byron et al. (2023), doi.org/10.1111/peps.12501") +
+  style +
+  theme(strip.background = element_rect(fill = "#EBF3F6", colour = NA),
+        strip.text.x = element_text(hjust = 0, face = "bold", colour = petrol,
+                                    margin = margin(5, 4, 5, 5)),
+        panel.spacing.y = grid::unit(0.65, "lines"),
+        axis.text.y = element_text(lineheight = 0.95))
 
 ```
 
-![](./team-design-creativity-innovation/dataviz-1.png)
+![Across 17 factors, the corrected mean correlation is +0.36 for team autonomy support and −0.15 for controlling leadership. Bars show 95% confidence intervals.](./team-design-creativity-innovation/dataviz-1.png)
 
 What might be the practical implications for managers?
 
@@ -14425,16 +14404,53 @@ edges = [('Years of experience', 'Productivity'),
 
 G.add_edges_from(edges)
 
-# drawing DAG
-pos = nx.fruchterman_reingold_layout(G, seed=5, iterations = 500, k = 2)
-labels = {node: node for node in G.nodes()}
-nx.draw(G, pos, with_labels=True, labels=labels, node_color='lightblue', font_weight='bold', node_size=1500, font_size=10)
-plt.title("DAG")
+# Fix the layout so all nine arrows remain visible.
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+pos = {"Cognitive ability": (1.55, 4.8), "Years of experience": (5, 4.8),
+       "Job_fit": (8.45, 4.8), "Training": (1.55, 2.85),
+       "Productivity": (5, 2.85), "Resources": (8.45, 2.85),
+       "Satisfaction": (5, 0.9)}
+labels = {"Job_fit": "Job fit", "Years of experience": "Years of\nexperience",
+          "Cognitive ability": "Cognitive\nability"}
+ink, petrol, rust = "#182F3B", "#155D73", "#AD491C"
+def draw_dag():
+    fig, ax = plt.subplots(figsize=(6.9, 4.95), dpi=192)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.09, top=0.84)
+    _ = ax.set(xlim=(0, 10), ylim=(0.2, 5.55))
+    _ = ax.axis("off")
+    fig.text(0.025, 0.91, "Training and productivity", fontsize=18,
+             weight="bold", color=ink)
+    fig.text(0.025, 0.847, "Arrows show the assumed direction of each causal effect.",
+             fontsize=12, color="#395160")
+    boxes = {}
+    for node in G.nodes:
+        x, y = pos[node]
+        fill = {"Training": petrol, "Productivity": rust}.get(node, "#EBF3F6")
+        box = FancyBboxPatch((x - 1.33, y - 0.46), 2.66, 0.92,
+                             boxstyle="round,pad=0.06,rounding_size=0.13",
+                             facecolor=fill, edgecolor="none")
+        boxes[node] = ax.add_patch(box)
+        ax.text(x, y, labels.get(node, node), ha="center", va="center",
+                fontsize=12.5, weight="bold", color=ink if fill == "#EBF3F6" else "white")
+
+    for a, b in G.edges:
+        focus = (a, b) == ("Training", "Productivity")
+        ax.add_patch(FancyArrowPatch(
+            pos[a], pos[b], patchA=boxes[a], patchB=boxes[b],
+            shrinkA=1, shrinkB=2, arrowstyle="-|>", mutation_scale=14,
+            linewidth=2.3 if focus else 1.5, color=petrol if focus else "#587187"
+        ))
+    fig.text(0.025, 0.045, "Cognitive ability affects both training and productivity.",
+             fontsize=12, color=ink)
+    return fig
+
+figure = draw_dag()
 plt.show()
 
 ```
 
-![](./dag-and-double-ml/unnamed-chunk-1-1.png)
+![Cognitive ability affects training and productivity. Experience, job fit, resources and training also point to productivity. Training, productivity and resources point to satisfaction.](./dag-and-double-ml/unnamed-chunk-1-1.png)
 
 Now let’s generate synthetic data corresponding to this DAG.
 
@@ -15249,7 +15265,9 @@ model <- brms::brm(
 # extracting the posterior samples
 #parnames(model)
 posteriorDraws <- as_draws_df(model, variable = "Intercept", regex = TRUE) %>%
-  dplyr::select(-.draw, -.chain, -.iteration, -sd_teamId__Intercept) %>%
+  # Exclude the auxiliary Intercept parameter in recent versions of brms.
+  tibble::as_tibble() %>%
+  dplyr::select(b_Intercept, starts_with("r_teamId[")) %>%
   tidyr::pivot_longer(cols = -b_Intercept, names_to = "teamId", values_to = "paramValues") %>%
   dplyr::mutate(
     teamId = stringr::str_extract(teamId, "\\d+"),
@@ -15278,45 +15296,73 @@ observedRT <- teamsData %>%
 ```
 
 ```r
-# dataviz
-ggplot2::ggplot(data = posteriorDraws, aes(x=estimatedTR, group = team)) +
-  ggdist::stat_halfeye(.width = c(0.8, 0.95), point_interval = "median_hdi", fill = "skyblue", normalize = "groups") +
-  ggplot2::geom_point(data = observedRT, aes(x = observedRT, y = 0, group = team), color = "red", inherit.aes = F, size = 2.5, shape=3, stroke = 1.5) +
-  ggplot2::geom_vline(xintercept = fixedEffect, linetype = "dashed", color = "#2C2F46") +
-  ggplot2::facet_wrap(~team, ncol = 2) +
-  ggplot2::scale_x_continuous(breaks = seq(0,1,0.1)) +
-  ggplot2::labs(
-    y = "NORMALIZED DENSITY",
-    x = "ESTIMATED TURNOVER RATE",
-    title = "Using Bayesian shrinkage in reporting employee turnover",
-    caption = "\nThe black solid lines represent the 80% and 95% credibility intervals, respectively. The black dot represents the median of the Highest Confidence Interval.\nThe vertical dashed line represents the fixed, population-level effect estimate. The red cross represents the observed turnover rate for a given team."
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 21, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, hjust = 1),
-    axis.text.x = element_text(color = '#2C2F46', face = "plain", size = 12),
-    axis.text.y = element_text(color = '#2C2F46', face = "plain", size = 9),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    axis.line.x = element_line(colour = "#E0E1E6"),
-    axis.line.y = element_line(colour = "#E0E1E6"),
-    legend.position="",
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks.x = element_line(color = "#E0E1E6"),
-    axis.ticks.y = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
+# Use only the 12 team effects from the fitted model above.
+nTeams <- nrow(observedRT)
+stopifnot(n_distinct(posteriorDraws$teamId) == nTeams, !anyNA(posteriorDraws$teamId))
+rates <- posteriorDraws %>%
+  mutate(y = nTeams + 1 - as.numeric(teamId), focus = teamId %in% c("4", "6", "12", "9"))
+teams <- rates %>%
+  group_by(teamId, y, focus) %>%
+  summarise(estimate = median(estimatedTR), .groups = "drop") %>%
+  left_join(observedRT, by = "teamId")
+pct <- scales::label_percent(accuracy = 0.1)
+pooled <- sum(teams$numberLeft) / sum(teams$teamSizes)
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
+
+ggplot(rates, aes(estimatedTR, y, group = teamId)) +
+  geom_rect(data = filter(teams, focus), inherit.aes = FALSE,
+            aes(ymin = y - 0.27, ymax = y + 0.69),
+            xmin = -0.02, xmax = 0.89, fill = "#EBF3F6") +
+  ggdist::stat_halfeye(aes(fill = focus), .width = c(0.8, 0.95),
+                       point_interval = "median_hdi", normalize = "groups",
+                       orientation = "horizontal", scale = 0.68, colour = "black") +
+  scale_fill_manual(values = c("TRUE" = "#65AABB", "FALSE" = "#C8E1EB")) +
+  annotate("segment", x = fixedEffect, xend = fixedEffect, y = 0.6, yend = 12.73,
+           colour = ink, linewidth = 0.5, linetype = "dashed") +
+  geom_point(data = teams, aes(x = observedRT), shape = 3, size = 3.3,
+             stroke = 1.2, colour = rust) +
+  geom_text(data = teams, aes(x = 0.66, label = pct(observedRT)), size = 4.3,
+            colour = rust) +
+  geom_text(data = teams, aes(x = 0.82, label = pct(estimate)), size = 4.3,
+            colour = ink, fontface = "bold") +
+  annotate("text", x = c(0.66, 0.82), y = 13.16, label = c("Observed", "Median"),
+           colour = c(rust, ink), fontface = "bold", size = 4.1) +
+  scale_y_continuous(breaks = teams$y,
+                     labels = sprintf("Team %s   %d/%d", teams$teamId,
+                                      teams$numberLeft, teams$teamSizes)) +
+  scale_x_continuous(breaks = (0:5)/10, labels = scales::label_percent(),
+                     expand = expansion(add = 0.015)) +
+  labs(title = "How much do team turnover estimates shift?",
+       subtitle = sprintf("Crosses show observed turnover. Black dots show posterior medians.\nThe dashed line marks the model baseline (%s). Shading highlights\nteams 4, 6, 9 and 12. Fractions show departures / team size.", pct(fixedEffect)),
+       x = "Team turnover rate", y = NULL,
+       caption = sprintf("Thick and thin lines show 80%% and 95%% highest density intervals.\nEach density is scaled to its own peak. The baseline is the inverse logit\nof the mean population intercept. Observed turnover overall was %s.\nSimulated data.", pct(pooled))) +
+  style + theme(panel.grid = element_blank())
 
 ```
 
-![](./bayesian-shrinkage/unnamed-chunk-2-1.png)
+![Simulated turnover rates. Teams 4 and 6 show larger shifts toward the model baseline than teams 9 and 12. Black dots are posterior medians with 80% and 95% highest density intervals.](./bayesian-shrinkage/unnamed-chunk-2-1.png)
 
 If you are trying to deal with this effect in your reporting practice, can you share the approach you use and serves you well?
 
@@ -15411,52 +15457,70 @@ Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-22-
 At least this is suggested by an interesting [meta-analysis of team-level predictors of innovation at work](https://www.researchgate.net/publication/26762638_Team-Level_Predictors_of_Innovation_at_Work_A_Comprehensive_Meta-Analysis_Spanning_Three_Decades_of_Research) by Hülsheger, Anderson, & Salgado (2009).
 
 ```r
-# uploading library
 library(tidyverse)
 
-# uploading data with the results of the meta-analysis
-data <- readxl::read_xlsx("./metaAnalysisResults.xlsx")
-#dplyr::glimpse(data)
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2023-06-22-team-level-predictors-of-innovation/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
 
-data %>%
-  ggplot2::ggplot(aes(x = forcats::fct_reorder(variable, rho), y = rho, group = area, color = area)) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::geom_errorbar(aes(ymin=l95, ymax=h95), width=.2, position=position_dodge(0.05), linewidth = 1) +
-  ggplot2::geom_hline(yintercept = 0, linetype = "dashed", color = "grey") +
-  ggplot2::coord_flip() +
-  ggplot2::scale_color_manual(values = c("Team composition and structure"="#4e79a7", "Team process" = "#f28e2b")) +
-  ggplot2::labs(
-    x = "",
-    y = "AVERAGE CORRECTED CORRELATION",
-    title = "Team-Level Predictors of Innovation at Work",
-    caption = "\nThe bars around the point estimates represent the 2.5% lower and 97.5% upper limits of the 95% confidence interval.\nSource: Hülsheger, U. R., Anderson, N., & Salgado, J. F. (2009). Team-level predictors of innovation at work: A comprehensive meta-analysis spanning three decades\nof research. Journal of Applied Psychology, 94(5), 1128–1145. https://doi.org/10.1037/a0015978",
-    color = ""
-  ) +
-  ggplot2::theme(
-    plot.title = ggtext::element_markdown(face = "bold", size = 18, margin=margin(0,0,10,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 10, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    strip.text.x = element_text(size = 13, face = "bold"),
-    axis.line = element_line(colour = "#E0E1E6"),
-    legend.position="top",
-    legend.key = element_rect(fill = "white"),
-    legend.text = element_text(size = 12),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
+data <- readxl::read_xlsx(data_file("metaAnalysisResults.xlsx"))
+
+estimates <- data %>%
+  mutate(area = factor(area, c("Team process", "Team composition and structure")))
+stopifnot(nrow(estimates) == 15, with(estimates, all(l95 <= rho & rho <= h95)))
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
+
+ggplot(estimates, aes(rho, fct_reorder(str_wrap(variable, 26), rho))) +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_errorbar(aes(xmin = l95, xmax = h95), width = 0.23,
+                colour = slate, linewidth = 0.65) +
+  geom_point(aes(colour = rho < 0), size = 3.1) +
+  geom_text(aes(label = if_else(rho == 0, "0.00", sprintf("%+.3f", rho)),
+                colour = rho < 0), x = 0.96, hjust = 1, size = 4.4, fontface = "bold") +
+  scale_colour_manual(values = c("TRUE" = rust, "FALSE" = petrol)) +
+  scale_x_continuous(limits = c(-0.4, 0.97), breaks = seq(-0.4, 0.6, 0.2),
+                     expand = expansion(add = 0.01)) +
+  facet_wrap(~area, ncol = 1, scales = "free_y", space = "free_y") +
+  labs(title = "Team processes and innovation at work", subtitle = "Vision, external communication and support for innovation have the\nlargest estimates. Their 95% confidence intervals overlap.",
+       x = "Corrected mean correlation", y = NULL,
+       caption = "Points show corrected correlations with innovation. Bars show 95% confidence\nintervals. Source  Hülsheger, Anderson & Salgado (2009), doi.org/10.1037/a0015978") +
+  style +
+  theme(strip.background = element_rect(fill = "#EBF3F6", colour = NA),
+        strip.text.x = element_text(hjust = 0, face = "bold", colour = petrol,
+                                    margin = margin(5, 4, 5, 5)),
+        panel.spacing.y = grid::unit(0.65, "lines"),
+        axis.text.y = element_text(lineheight = 0.95))
 
 ```
 
-![](./team-level-predictors-of-innovation/unnamed-chunk-1-1.png)
+![Vision (+0.493), external communication (+0.475) and support for innovation (+0.470) have overlapping 95% confidence intervals. The plot separates processes from team composition and structure.](./team-level-predictors-of-innovation/unnamed-chunk-1-1.png)
 
 If that's true, not sure whether it's good news or bad news for companies' innovation initiatives. Is it easier to change processes or team composition? I expect there will be a lot of "it depends" 😉 What do you think?
 
@@ -16332,47 +16396,56 @@ Now we can contrast the differences between T1 values and T1 benchmark on the on
 - companies with the highest and lowest levels of commitment prior to a layoff compared to the benchmark, experienced the largest decreases and largest increases in commitment post-layoff, respectively, but now purely as a result of RTM.
 
 ```r
-# visualizing relationship between the
-df1 %>%
-  dplyr::filter(Layoffs == "Layoffs") %>%
-  ggplot2::ggplot(aes(x = benchmarkDiff, y = timeDiff)) +
-  ggplot2::geom_point(size = 3, alpha = 0.8) +
-  ggplot2::geom_smooth(method = "lm", se = F) +
-  ggplot2::scale_x_continuous(breaks = seq(-2,4,1)) +
-  labs(
-    x = "DIFFERENCE BETWEEN T1 AND T1 BENCHMARK",
-    y = "DIFFERENCE BETWEEN T2 AND T1",
-    title = "Changes in employee commitment purely due to regression to the mean",
-    caption = "\nA replication of the original finding that companies with the highest and lowest levels of commitment prior to a layoff compared to the benchmark, experienced\nthe largest decreases and largest increases in commitment post-layoff, respectively, relying only on a regression to the mean phenomenon.\nT1 and T2 refer to commitment measurements at time 1 (prior to a layoff) and time 2 (after a layoff), respectively."
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(color = guide_legend(nrow = 1))
+# Use the random assignment and the full-sample T1 mean calculated above.
+layoffs <- filter(df1, Layoffs == "Layoffs")
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
+
+ggplot(layoffs, aes(benchmarkDiff, timeDiff)) +
+  geom_vline(xintercept = 0, colour = slate, linewidth = 0.65) +
+  geom_hline(yintercept = 0, colour = ink, linewidth = 0.65) +
+  geom_point(size = 2.3, colour = petrol, alpha = 0.62) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = rust, linewidth = 1.15) +
+  annotate("text", x = c(-1.45, 2.05), y = 2.57,
+           label = c("Below T1 mean", "Above T1 mean"),
+           size = 4.3, colour = ink, fontface = "bold") +
+  annotate("text", x = 4.1, y = c(1.9, -2.35), hjust = 1,
+           label = c("Increase", "Decrease"), size = 4.3, colour = ink) +
+  scale_x_continuous(breaks = -2:4, limits = c(-2.85, 4.1)) +
+  scale_y_continuous(breaks = -2:2, limits = c(-2.75, 2.85)) +
+  labs(title = "Regression to the mean in a layoff simulation",
+       subtitle = sprintf("Of %d companies, %d were randomly assigned to the layoff group.\nEach dot is one of those companies. The line shows the linear fit.",
+                          nrow(df1), nrow(layoffs)),
+       x = "Initial commitment relative to the overall mean at T1",
+       y = "Change in commitment (T2 − T1)",
+       caption = "Higher initial commitment tends to predict a larger drop, even though\nlayoffs have no effect in this simulation.") +
+  style + theme(panel.grid.major.x = element_blank())
 
 ```
 
-![](./regression-to-the-mean/unnamed-chunk-4-1.png)
+![In the simulation, 308 randomly selected companies show a negative slope. The vertical line marks the T1 mean across all 2,000 companies. The horizontal line marks no change.](./regression-to-the-mean/unnamed-chunk-4-1.png)
 
 In general, in order to make a valid estimate of the effect of layoffs on employee commitment when RTM is at play, we need to control for its effect. [One way to do this](https://academic.oup.com/ije/article/34/1/215/638499) is to include the difference between T1 values and T1 benchmark in the linear regression model as illustrated below.
 
@@ -16725,7 +16798,6 @@ Since nested data is (almost) everywhere, consider trying this package as it can
 # Uploading libraries and creating custom functions
 library(tidyverse)
 library(correlation)
-library(ggsci)
 library(MASS)
 
 # Creating simulated dataset with nested data
@@ -16777,58 +16849,62 @@ team_data <- mapply(generate_team_data, team_id = team_ids, correlation = correl
 simulated_data <- do.call(rbind, team_data)
 
 # Computing multilevel Bayesian Pearson  correlation analysis
-c <- correlation::correlation(
+result <- correlation::correlation(
   simulated_data,
   method = "pearson",
   multilevel = TRUE,
   bayesian = TRUE
 )
 
-# Extracting results of the analysis to be included in the chart defined below
-Pearson_r = c[1,3]
-CI95L = c[1,4]
-CI95H = c[1,5]
+# Keep the multilevel result distinct from descriptive fits within teams.
+team_stats <- simulated_data %>%
+  group_by(TeamID) %>%
+  summarise(r = cor(AgilityMaturity, JobSatisfaction), .groups = "drop") %>%
+  mutate(label = sprintf("Team %s    r = %+.2f", TeamID, r))
+points <- left_join(simulated_data, team_stats, by = "TeamID")
 
-# Plotting the chart
-ggplot2::ggplot(simulated_data, aes(y = JobSatisfaction, x = AgilityMaturity, color = TeamID)) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::geom_smooth(method = "lm", se = FALSE, size = 1.5) +
-  ggsci::scale_color_tron() +
-  ggplot2::labs(
-    y = "JOB SATISFACTION",
-    x = "PERCEIVED ORGANIZATIONAL AGILITY MATURITY",
-    title = "Is organizational agility related to job satisfaction?",
-    subtitle = stringr::str_glue("Bayesian Pearson r = {round(Pearson_r,2)}; 95% CrI: [{round(CI95L,2)}, {round(CI95H,2)}]")
-  ) +
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(color = guide_legend(nrow = 1))
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
+
+ggplot(points, aes(AgilityMaturity, JobSatisfaction)) +
+  geom_point(colour = petrol, size = 2.2, alpha = 0.72) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = rust, linewidth = 0.9) +
+  facet_wrap(~label, ncol = 2, axes = "all") +
+  scale_x_continuous(breaks = -1:2, limits = c(-1, 2.85)) +
+  scale_y_continuous(breaks = -2:3) +
+  labs(title = "Agility and job satisfaction within teams",
+       subtitle = sprintf("Multilevel Bayesian Pearson r = %.2f (95%% credible interval %.2f to %.2f).\nEach panel shows a separate within-team correlation and linear fit.",
+                          result$r[1], result$CI_low[1], result$CI_high[1]),
+       x = "Perceived organizational agility maturity (scaled)",
+       y = "Job satisfaction (scaled)",
+       caption = "Simulated data from seven teams, with 35 observations per team.\nAll panels use the same scales.") +
+  style + theme(panel.grid.major.y = element_line(colour = "#DFE6EA", linewidth = 0.4),
+                panel.spacing = grid::unit(1.1, "lines"))
 
 ```
 
-![](./multilevel-correlation/unnamed-chunk-1-1.png)
+![Seven groups of 35 simulated observations. Within-team slopes vary from negative to positive. The multilevel Pearson estimate is 0.37 with a 95% interval of 0.26 to 0.47.](./multilevel-correlation/unnamed-chunk-1-1.png)
 
 
 ---
@@ -19405,13 +19481,20 @@ With the help of [metaBus](http://metabus.org/), an amazing platform for curatin
 # uploading libraries
 library(tidyverse) # for data manipulation and visualization
 library(ggridges) # for data visualization
-library(ggtext) # for enabling markdown in ggplots
-library(patchwork) #  for combining ggplots
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2022-09-17-collaboration-and-personality/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
+
 
 # data preparation
 # uploading data
-interaction <- readr::read_csv("./interactionAmount.csv")
-networking <- readr::read_csv("./networkingBehavior.csv")
+interaction <- readr::read_csv(data_file("interactionAmount.csv"), show_col_types = FALSE)
+networking <- readr::read_csv(data_file("networkingBehavior.csv"), show_col_types = FALSE)
 
 # preparing dataset for amount of interaction concept
 interactionPrep <- interaction %>%
@@ -19462,115 +19545,68 @@ networkingPrep <- networking %>%
     )
   )
 
-# data visualization
-# creating chart for the amount of interaction concept
-interactionChart <- interactionPrep %>%
-  ggplot2::ggplot(aes(x = r, y = Var1)) +
-  ggplot2::geom_vline(xintercept = 0, linetype = "dashed", size = 0.56) +
-  ggridges::geom_density_ridges(
-    fill = "#e56b61",
-    alpha = 0.5,
-    scale = 1,
-    jittered_points = TRUE,
-    position = position_points_jitter(width = 0, height = 0,seed = 123),
-    point_shape = '|', point_size = 1, point_alpha = 1,
-    quantile_lines =TRUE, vline_linetype = "solid", vline_color = "black", vline_size = 0.55
-    #quantile_fun=function(x,...)median(x)
-  ) +
-  ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = seq(-1,1,0.2)) +
-  ggplot2::labs(
-    x = "PEARSON CORRELATION COEFFICIENT",
-    y = ""
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 20, margin=margin(0,0,12,0), hjust = 0.5),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y = element_text(margin = margin(t = 0, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    legend.title = element_text(color = '#2C2F46', face = "plain", size = 12),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.text.x = element_text(),
-    legend.position = "right",
-    axis.line.x = element_line(colour = "#E0E1E6"),
-    axis.line.y = element_line(colour = "#E0E1E6"),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks.x = element_line(color = "#E0E1E6"),
-    axis.ticks.y = element_line(color = "#E0E1E6"),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
-)
+# Count individual estimates after filtering, with no study weights.
+effects <- bind_rows(Interaction = interactionPrep, Networking = networkingPrep,
+                     .id = "measure") %>%
+  mutate(trait = factor(Var1, rev(c("Extraversion", "Openness", "Agreeableness",
+                                   "Conscientiousness", "Emotional Stability"))),
+         y = as.numeric(trait))
+stopifnot(!anyNA(effects$trait), all(between(effects$r, -0.5, 0.6)))
+stats <- effects %>%
+  group_by(measure, y) %>%
+  summarise(low = quantile(r, 0.25), mid = median(r), high = quantile(r, 0.75),
+            count = n(), .groups = "drop")
+headers <- c(Interaction = sprintf("Interaction  (n = %d)", nrow(interactionPrep)),
+             Networking = sprintf("Networking  (n = %d)", nrow(networkingPrep)))
 
-# creating chart for the networking behavior concept
-networkingChart <- networkingPrep %>%
-  ggplot2::ggplot(aes(x = r, y = Var1)) +
-  ggplot2::geom_vline(xintercept = 0, linetype = "dashed", size = 0.56) +
-  ggridges::geom_density_ridges(
-    fill = "#32b2c7",
-    alpha = 0.5,
-    scale = 1,
-    jittered_points = TRUE,
-    position = position_points_jitter(width = 0, height = 0,seed = 123),
-    point_shape = '|', point_size = 1, point_alpha = 1,
-    quantile_lines =TRUE, vline_linetype = "solid", vline_color = "black", vline_size = 0.55
-    #quantile_fun=function(x,...)median(x)
-  ) +
-  ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = seq(-1,1,0.2)) +
-  ggplot2::labs(
-    x = "PEARSON CORRELATION COEFFICIENT",
-    y = ""
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 20, margin=margin(0,0,12,0), hjust = 0.5),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y = element_text(margin = margin(t = 0, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    legend.title = element_text(color = '#2C2F46', face = "plain", size = 12),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10),
-    axis.text.y = element_blank(),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    legend.position = "right",
-    axis.line.x = element_line(colour = "#E0E1E6"),
-    axis.line.y = element_line(colour = "#E0E1E6"),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks.x = element_line(color = "#E0E1E6"),
-    axis.ticks.y = element_line(color = "#E0E1E6"),
-    plot.margin=unit(c(5,5,5,5),"mm"),
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-# combining the charts together
-g <- interactionChart + networkingChart
-
-# adding title and caption
-g <- g + patchwork::plot_annotation(
-  title = "<span style='font-size:20pt;font-weight:bold;'>**Do Big 5 traits predict**
-    <span style='color:#e56b61;'>**the amount of interaction**</span> **&**
-    <span style='color:#32b2c7;'>**networking behavior**</span> **of employees?**
-    </span>",
-
-  caption = "The solid vertical lines represent quartile values.\nBased on studies found on the metaBus platform using the concepts 'Big 5' (code: 20443), 'Amount of interaction' (code: 20287), and 'Networking behavior' (code: 80017).",
-  theme = theme(
-    plot.title = ggtext::element_markdown(lineheight = 1.1, margin=margin(10,0,12,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 9, hjust = 0)
-    )
-  )
-
-print(g)
+ggplot(effects, aes(r, y, group = trait)) +
+  geom_density_ridges(fill = "#C8E1EB", colour = NA, scale = 0.72,
+                      from = -0.5, to = 0.6) +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_point(shape = "|", size = 3.5, colour = slate) +
+  geom_segment(data = stats, aes(x = low, xend = high, y = y - 0.12, yend = y - 0.12),
+               inherit.aes = FALSE, colour = petrol, linewidth = 1.8) +
+  geom_point(data = stats, aes(x = mid, y = y - 0.12), inherit.aes = FALSE,
+             colour = petrol, size = 3) +
+  geom_text(data = stats, aes(x = -0.48, y = y + 0.28, label = paste0("n=", count)),
+            inherit.aes = FALSE, hjust = 0, colour = slate, size = 3.9) +
+  facet_wrap(~measure, labeller = as_labeller(headers)) +
+  scale_x_continuous(breaks = seq(-0.4, 0.6, 0.2), limits = c(-0.5, 0.62)) +
+  scale_y_continuous(breaks = 1:5, labels = levels(effects$trait),
+                     expand = expansion(add = c(0.32, 0.85))) +
+  labs(title = "Personality and collaboration at work",
+       subtitle = "Each tick marks one Pearson correlation. Counts refer to estimates\nafter filtering. The vertical line marks zero correlation.",
+       x = "Pearson correlation", y = NULL,
+       caption = "Dots show medians. Bars run from the 25th to the 75th percentile.\nNeuroticism scores are reversed to match emotional stability.\nSource  metaBus. These are unweighted distributions of observed effects.") +
+  style + theme(panel.spacing = grid::unit(1.4, "lines"),
+                axis.text.x = element_text(size = 11))
 
 ```
 
-![](./collaboration-and-personality/unnamed-chunk-1-1.png)
+![There are 77 interaction estimates and 25 networking estimates. Most correlations are small. Each row shows the observed correlations, their median and interquartile range.](./collaboration-and-personality/unnamed-chunk-1-1.png)
 
 As can be seen from the graphs above, the relationship between personality and the amount of interaction and networking behavior goes in the expected direction. Agreeable, open, and extraverted employees and to some extent also conscientious and emotionally stable employees tend to engage more in interactions with others and in networking. However, the relationships found are relatively weak. The middle 80% of observed effects range from an absolute value of .02 to .24, so across the studies shown, small effects prevail. And even in the case of the strongest effect (*r* = .38), personality “explains” only 14% of the variability in the networking behavior. There is therefore ample scope for the influence of a range of other factors.
 
@@ -19602,12 +19638,21 @@ library(igraph)
 library(ggraph)
 library(patchwork)
 
-# uploading data with nodes/ties based on the current frequency of communication via Slack
-nodesR <- readr::read_csv("./nodes.csv")
-tiesR <- readr::read_csv("./ties.csv")
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2022-09-17-collaboration-overload-and-bottlenecks/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
 
-# specifying cut-off value for showing only the x% of strongest edges
-prob = 1
+
+# uploading data with nodes/ties based on the current frequency of communication via Slack
+nodesR <- readr::read_csv(data_file("nodes.csv"), show_col_types = FALSE)
+tiesR <- readr::read_csv(data_file("ties.csv"), show_col_types = FALSE)
+
+
 
 # changing coding of individual nodes in the network
 ties <- tiesR %>%
@@ -19642,123 +19687,84 @@ g <- igraph::graph_from_data_frame(d = ties, vertices = nodes, directed = TRUE)
 # setting name of the network
 g$name <- "Collaboration via Slack"
 
-# assigning ids to nodes
-V(g)$id <- seq_len(vcount(g))
-
-# cutoff value for showing only the x% of strongest edges
-cutoff <- quantile(ties$weight, probs = prob)[[1]]
-
-# visualizing the inbound network
+stopifnot(nrow(nodes) == 15, nrow(ties) == 91,
+          all(nodes$inoutDiff == nodes$inbound - nodes$outbound))
+# Draw the same weighted layout twice. Numbers link teams to the bar chart.
 set.seed(1234)
-inG <- ggraph(g, layout = 'fr', maxiter = 50000) +
-  ggraph::geom_edge_link(aes(edge_width = ifelse(weight > cutoff, NA, weight), edge_color = weight), arrow = arrow(length = unit(3, 'mm')), end_cap = circle(2, 'mm')) +
-  ggraph::geom_node_point(aes(size = inbound), alpha = 0.5, fill = "#32b2c7", color = "#32b2c7") +
-  ggraph::scale_edge_width(range = c(0.1, 1.8)) +
-  ggraph::scale_edge_color_gradient(low = "#b8b6b6", high = "#000000", guide = "none") +
-  ggplot2::scale_size(range = c(0.5, 20)) +
-  ggraph::geom_node_text(aes(label = name), repel = TRUE, size = 8) +
-  ggraph::theme_graph(background = "white", foreground = "grey" , border = TRUE) +
-  ggplot2::theme(
-    legend.position = "",
-    legend.box = "vertical",
-    legend.title=element_text(size=8),
-    legend.text=element_text(size=8),
-    legend.spacing.y = unit(-0.2, "cm"),
-    plot.title = element_text(hjust = 0.5, size = 30),
-    plot.caption.position =  "plot"
-    ) +
-  ggplot2::guides(
-    size = guide_legend(reverse=TRUE, order = 1),
-    color = guide_legend(order = 3, ncol=10, override.aes = list(size=5)),
-    edge_width = guide_legend(reverse=TRUE, order = 2)
-  ) +
-  ggplot2::labs(
-    edge_width = "Mutual collaboration",
-    edge_color = "Mutual collaboration",
-    color = "",
-    size = "Communication intensity",
-    title = stringr::str_glue("INBOUND COLLABORATION ACTIVITIES")
-    )
+xy <- layout_with_fr(g, weights = E(g)$weight, niter = 50000)
+nodes <- nodes %>% mutate(key = rank(-inoutDiff, ties.method = "first"))
+V(g)$key <- nodes$key
+positions <- create_layout(g, layout = "manual", x = xy[, 1], y = xy[, 2])
+upper <- max(nodes$inbound, nodes$outbound)
 
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-
-# visualizing the outbound network
-set.seed(1234)
-outG <- ggraph(g, layout = 'fr', maxiter = 50000) +
-  ggraph::geom_edge_link(aes(edge_width = ifelse(weight > cutoff, NA, weight), edge_color = weight), arrow = arrow(length = unit(3, 'mm')), end_cap = circle(2, 'mm')) +
-  ggraph::geom_node_point(aes(size = outbound), alpha = 0.5, fill = "#46c8ae", color = "#46c8ae") +
-  ggraph::scale_edge_width(range = c(0.1, 1.8)) +
-  ggraph::scale_edge_color_gradient(low = "#b8b6b6", high = "#000000", guide = "none") +
-  ggplot2::scale_size(range = c(0.5, 20)) +
-  ggraph::geom_node_text(aes(label = name), repel = TRUE, size = 8) +
-  ggraph::theme_graph(background = "white", foreground = "grey" , border = TRUE) +
-  ggplot2::theme(
-    legend.position = "",
-    legend.box = "vertical",
-    legend.title=element_text(size=8),
-    legend.text=element_text(size=8),
-    legend.spacing.y = unit(-0.2, "cm"),
-    plot.title = element_text(hjust = 0.5, size = 30),
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(
-    size = guide_legend(reverse=TRUE, order = 1),
-    color = guide_legend(order = 3, ncol=10, override.aes = list(size=5)),
-    edge_width = guide_legend(reverse=TRUE, order = 2)
-  ) +
-  ggplot2::labs(
-    edge_width = "Mutual collaboration",
-    edge_color = "Mutual collaboration",
-    color = "",
-    size = "Communication intensity",
-    title = stringr::str_glue("OUTBOUND COLLABORATION ACTIVITIES")
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
+network <- function(field, heading, pigment) {
+  ggraph(positions) +
+    geom_edge_link(aes(width = weight, alpha = weight,
+                       end_cap = circle(0.7 + 7 * sqrt(.data[[paste0("node2.", field)]] / upper), "mm")),
+                   colour = slate, arrow = grid::arrow(length = unit(1.45, "mm"),
+                                                       type = "closed")) +
+    scale_edge_width(range = c(0.18, 1.4)) +
+    scale_edge_alpha(range = c(0.26, 0.94)) +
+    geom_node_point(aes(size = .data[[field]]), colour = pigment) +
+    scale_size_area(max_size = 14, limits = c(0, upper)) +
+    geom_node_text(aes(label = key), colour = "white", fontface = "bold", size = 3.5) +
+    scale_x_continuous(expand = expansion(mult = 0.105)) +
+    scale_y_continuous(expand = expansion(mult = 0.105)) +
+    labs(title = heading) +
+    theme_void() +
+    theme(legend.position = "none", plot.title = element_text(
+      size = 14, face = "bold", colour = pigment, hjust = 0.5))
+}
 
-# bar chart with info about difference between inbound and outbound collaboration activities
-inoutDiffG <- nodes %>%
-  ggplot2::ggplot(aes(x = forcats::fct_reorder(name, inoutDiff), y = inoutDiff)) +
-  ggplot2::geom_bar(stat = "identity", fill = ifelse(nodes$inoutDiff > 0, "#e56b61", "#20066b"), alpha = 0.85) +
-  ggplot2::scale_y_continuous(breaks = seq(-200,200,50)) +
-  ggplot2::labs(
-    x = "",
-    title = "DIFFERENCE BETWEEN IN/OUTBOUND COLLABORATION ACTIVITIES",
-    y = "DIFFERENCE BETWEEN THE NUMBER OF IN/OUTBOUND INSTANT MESSAGES"
-  ) +
-  ggplot2::coord_flip() +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 30, margin=margin(0,0,12,0), hjust = 0.5),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 24, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 12, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 22, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position=c(.15,.5),
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(-0.8,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_line(color = "#E0E1E6", linetype = "dashed"),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"),
-        plot.caption.position =  "plot"
-  )
+received <- network("inbound", "Messages received", petrol)
+sent <- network("outbound", "Messages sent", rust)
+bars <- nodes %>% mutate(y = 16 - key) %>%
+  ggplot(aes(inoutDiff, y)) +
+  geom_vline(xintercept = 0, colour = ink) +
+  geom_col(aes(fill = inoutDiff > 0), orientation = "y", width = 0.55) +
+  geom_text(aes(label = sprintf("%+d", inoutDiff),
+                hjust = ifelse(inoutDiff > 0, -0.15, 1.15)), colour = ink, size = 4) +
+  annotate("text", x = c(-145, 145), y = 16, label = c("More sent", "More received"),
+           colour = c(rust, petrol), size = 4.5, fontface = "bold") +
+  scale_fill_manual(values = c("TRUE" = petrol, "FALSE" = rust)) +
+  scale_y_continuous(breaks = 16 - nodes$key, labels = paste(nodes$key, nodes$name, sep = "   ")) +
+  scale_x_continuous(limits = c(-310, 310), breaks = seq(-200, 200, 100)) +
+  labs(x = "Messages received minus messages sent", y = NULL,
+       caption = "Arrows follow the file’s from/to order (lower to higher team ID).\nThe bars use the separate totals for messages received and sent.") +
+  style + theme(axis.text.y = element_text(size = 11.5))
 
-# combining the charts
-g <- (inG + outG) / inoutDiffG
-
-print(g)
-
+wrap_elements(full = received + sent) / bars +
+  plot_layout(heights = c(1, 1.58)) +
+  plot_annotation(title = "Where do incoming Slack messages pile up?",
+                  subtitle = "Circle area shows message volume on a shared scale. Thicker links\nindicate more collaboration. Numbers identify the teams below.",
+                  theme = style)
 
 ```
 
-![](./collaboration-overload-and-bottlenecks/unnamed-chunk-1-1.png)
+![Networks share positions for 15 teams and show all 91 links. Development management received 203 more messages than it sent, and frontend development received 179 more. Arrows follow file order.](./collaboration-overload-and-bottlenecks/unnamed-chunk-1-1.png)
 
 
 We see that the “hottest” hot spots are in teams Dev-Management and Dev-Frontend. While this is not definitive proof that we have real problems in these two specific teams, it should be a strong enough signal to take notice and try to verify our suspicion with additional information, such as checking some relevant business metrics or simply asking a few people we know should be affected, if there is a problem. If the initial suspicion is confirmed, appropriate action should be taken, e.g. consider the relevance of some requests, possibly redirect them to other teams, automate some tasks, expand the team and recruit new people, etc.
@@ -20689,161 +20695,92 @@ Fortunately, there are some studies that examine what numerical probabilities pe
 For this purpose, I used a collection of 123 responses to the [Wade Fagen-Ulmschneider's internet survey](https://github.com/wadefagen/datasets/tree/master/Perception-of-Probability-Words) and created two similar graphs based on them. The first shows the distribution of the numerical probabilities that people associate with each word, and these are sorted in the graph by the median value of the corresponding probability in descending order. The second graph then differs only in that the words are sorted by the size of the interquartile range in descending order.
 
 ```r
-# uploading libraries
 library(tidyverse)
 library(ggridges)
-library(ggpubr)
+library(patchwork)
 
-# uploading data
-data <- readr::read_csv("./survey-results.csv")
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2022-01-18-probability-words/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
 
-# getting ordered list of words based on the median value of corresponding probabilities
-wordsMedian <- data %>%
-  select("\"Almost Certain\"":"\"Chances are Slight\"") %>%
-  pivot_longer("\"Almost Certain\"":"\"Chances are Slight\"", names_to = "word", values_to = "probability") %>%
+survey <- read_csv(data_file("survey-results.csv"), show_col_types = FALSE)
+responses <- survey %>%
+  dplyr::select('"Almost Certain"':'"Chances are Slight"') %>%
+  pivot_longer(everything(), names_to = "word", values_to = "p") %>%
+  mutate(word = str_remove_all(word, '"'))
+stopifnot(nrow(responses) == 123 * 17, all(between(responses$p, 0, 100)))
+stats <- responses %>%
   group_by(word) %>%
-  summarise(median = median(probability)) %>%
-  mutate(
-    word = factor(word),
-    word = forcats::fct_reorder(word, median)
-      )
+  summarise(mid = median(p), low = quantile(p, 0.25), high = quantile(p, 0.75),
+            spread = IQR(p), .groups = "drop") %>%
+  mutate(example = word %in% c("Probably", "Unlikely"))
 
-levelsMedian <- levels(wordsMedian$word)
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-# getting ordered list of words based on the IQR of corresponding probabilities
-wordsVariability <- data %>%
-  select("\"Almost Certain\"":"\"Chances are Slight\"") %>%
-  pivot_longer("\"Almost Certain\"":"\"Chances are Slight\"", names_to = "word", values_to = "probability") %>%
-  group_by(word) %>%
-  summarise(sd = IQR(probability)) %>%
-  mutate(
-    word = factor(word),
-    word = forcats::fct_reorder(word, sd)
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
-levelsVariability <- levels(wordsVariability$word)
+# The same answers appear twice. Only their order changes.
+ridges <- function(order_by, heading, explanation) {
+  rows <- stats %>% arrange({{ order_by }}, word) %>% mutate(y = row_number())
+  answers <- left_join(responses, rows, by = "word")
+  ggplot(answers, aes(p, y, group = word)) +
+    geom_density_ridges(aes(fill = example), scale = 0.76, colour = NA,
+                        from = 0, to = 100, panel_scaling = TRUE) +
+    geom_point(shape = "|", size = 2.1, colour = slate, alpha = 0.32) +
+    geom_segment(data = rows, aes(x = low, xend = high, yend = y, colour = example),
+                 linewidth = 1.6) +
+    geom_point(data = rows, aes(x = mid, fill = example), shape = 21,
+               colour = ink, stroke = 0.9, size = 2.7) +
+    geom_text(data = rows, aes(x = 115, label = paste0(mid, "%"), colour = example),
+              size = 4.2, fontface = "bold") +
+    geom_text(data = rows, aes(x = 140, label = spread, colour = example),
+              size = 4.2, fontface = "bold") +
+    scale_fill_manual(values = c("FALSE" = "#C8E1EB", "TRUE" = "#E8AE8E")) +
+    scale_colour_manual(values = c("FALSE" = petrol, "TRUE" = rust)) +
+    scale_y_continuous(breaks = rows$y, labels = rows$word,
+                       expand = expansion(add = c(0.4, 1))) +
+    scale_x_continuous(breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%"),
+                       sec.axis = dup_axis(breaks = c(115, 140), labels = c("Median", "IQR")),
+                       limits = c(-2, 150), expand = expansion(0)) +
+    labs(title = heading, subtitle = explanation, x = NULL, y = NULL) +
+    style + theme(axis.text.x.top = element_text(face = "bold", colour = ink),
+                  plot.subtitle = element_text(margin = margin(b = 4)))
+}
 
-# graph 1
-g1 <- data %>%
-  select("\"Almost Certain\"":"\"Chances are Slight\"") %>%
-  pivot_longer("\"Almost Certain\"":"\"Chances are Slight\"", names_to = "word", values_to = "probability") %>%
-  mutate(word = factor(word, levels = levelsMedian, ordered = TRUE)) %>%
-  ggplot(aes(x = probability, y = word)) +
-  geom_density_ridges(
-    fill = "#4d009d",
-    alpha = 0.85,
-    scale = 1,
-    jittered_points = TRUE,
-    position = position_points_jitter(width = 1, height = 0),
-    point_shape = '|', point_size = 1, point_alpha = 1,
-    quantile_lines =TRUE, vline_linetype = "dashed", vline_color = "white", vline_size = 0.55,
-    quantile_fun=function(x,...)median(x)
-  ) +
-  scale_x_continuous(limits = c(0, 100), breaks = seq(0,100,10), labels = scales::number_format(suffix = "%",accuracy = 1)) +
-  labs(
-    fill = "Trend size",
-    x = "PROBABILITIES ASSIGNED TO WORDS",
-    y = "",
-    title = "How do people perceive probability words?",
-    caption = "\nThe words are sorted by the median value of the corresponding probability in descending order.\nThe white dashed lines represent the median values.\nSource: A collection of 123 responses to an internet survey by Wade Fagen-Ulmschneider."
-  ) +
-  scale_fill_gradient2(
-    low = "red",
-    mid = "white",
-    high = "blue",
-    midpoint = 0,
-    space = "Lab"
-  ) +
-  theme(plot.title = element_text(color = '#2C2F46', face = "bold", family = "URW Geometric", size = 20, margin=margin(0,0,16,0)),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", family = "URW Geometric", size = 16, margin=margin(0,0,20,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 1),
-        legend.title = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 12),
-        legend.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 10),
-        axis.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 12, lineheight = 16),
-        axis.text.x = element_text(),
-        legend.position = "right",
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"),
-        plot.title.position = "plot",
-        plot.caption.position =  "plot"
-  ) +
-  guides(
-    fill = guide_colourbar(barwidth = 0.75, barheight = 10)
-  )
-
-
-# graph 2
-g2 <- data %>%
-    select("\"Almost Certain\"":"\"Chances are Slight\"") %>%
-    pivot_longer("\"Almost Certain\"":"\"Chances are Slight\"", names_to = "word", values_to = "probability") %>%
-    mutate(word = factor(word, levels = levelsVariability, ordered = TRUE)) %>%
-    ggplot(aes(x = probability, y = word)) +
-    geom_density_ridges(
-      fill = "#4d009d",
-      alpha = 0.85,
-      scale = 1,
-      jittered_points = TRUE,
-      position = position_points_jitter(width = 1, height = 0),
-      point_shape = '|', point_size = 1, point_alpha = 1,
-      quantile_lines =TRUE, vline_linetype = "dashed", vline_color = "white", vline_size = 0.55,
-      quantile_fun=function(x,...)median(x)
-    ) +
-    scale_x_continuous(limits = c(0, 100), breaks = seq(0,100,10), labels = scales::number_format(suffix = "%",accuracy = 1)) +
-    labs(
-      fill = "Trend size",
-      x = "PROBABILITIES ASSIGNED TO WORDS",
-      y = "",
-      title = "What probability words are the most noisy?",
-      caption = "\nThe words are sorted by the size of the interquartile range in descending order.\n\n"
-    ) +
-    scale_fill_gradient2(
-      low = "red",
-      mid = "white",
-      high = "blue",
-      midpoint = 0,
-      space = "Lab"
-    ) +
-    theme(plot.title = element_text(color = '#2C2F46', face = "bold", family = "URW Geometric", size = 20, margin=margin(0,0,16,0)),
-          plot.subtitle = element_text(color = '#2C2F46', face = "plain", family = "URW Geometric", size = 16, margin=margin(0,0,20,0)),
-          plot.caption = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 11, hjust = 0),
-          axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 0),
-          axis.title.y.left = element_text(margin = margin(t = 0, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 13, lineheight = 16, hjust = 1),
-          legend.title = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 12),
-          legend.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 10),
-          axis.text = element_text(color = '#2C2F46', face = "plain", family = "Nunito Sans", size = 12, lineheight = 16),
-          axis.text.x = element_text(),
-          legend.position = "right",
-          axis.line.x = element_line(colour = "#E0E1E6"),
-          axis.line.y = element_line(colour = "#E0E1E6"),
-          panel.background = element_blank(),
-          panel.grid.major.y = element_blank(),
-          panel.grid.major.x = element_blank(),
-          panel.grid.minor = element_blank(),
-          axis.ticks.x = element_line(color = "#E0E1E6"),
-          axis.ticks.y = element_line(color = "#E0E1E6"),
-          plot.margin=unit(c(5,5,5,5),"mm"),
-          plot.title.position = "plot",
-          plot.caption.position =  "plot"
-    ) +
-    guides(
-      fill = guide_colourbar(barwidth = 0.75, barheight = 10)
-    )
-
-# combining graphs
-ggarrange(g1, g2, ncol = 2, nrow = 1)
+first <- ridges(mid, "Which words suggest a higher probability?",
+                "Sorted by median. Each tick is one answer. The dot marks the median.\nThe bar spans the middle 50% of answers. IQR is its width in percentage points.")
+second <- ridges(spread, "Which words leave the most room for doubt?",
+                 "Sorted by interquartile range (IQR). A wider bar means more disagreement.\nThe same two examples, Probably and Unlikely, are highlighted in both panels.") +
+  labs(caption = "Source  Wade Fagen-Ulmschneider’s online survey, 123 responses per phrase.")
+first / second
 
 ```
 
-![](./probability-words/unnamed-chunk-1-1.png)
+![The same 123 responses per phrase are ordered first by median probability and then by interquartile range. Dots show medians and bars cover the middle half of responses. Probably and Unlikely are highlighted.](./probability-words/unnamed-chunk-1-1.png)
 
 The first graph can thus help us to use the right word, which in the mind of the other person is most likely to evoke the same probability we want to express. The second graph can then help us to identify the most noisy probability words, for which we will know to ask for a more precise definition because we will be aware that people may imagine very different probabilities under these words.
 

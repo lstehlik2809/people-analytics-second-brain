@@ -20,75 +20,77 @@ If you are responsible for managing a team that is expected to be creative and c
 * There is evidence for a curvilinear relationship between team tenure and team creativity and innovation. Specifically, when teams are relatively new (~1 yr), being together longer leads to a slight decrease in team creativity/innovation; when teams are of moderate tenure (~2.5 yrs), being together longer has no effect on team creativity/innovation; and, when teams are quite mature (~9 yrs), being together longer leads to an increase in team creativity/innovation.
 
 ```python
+from pathlib import Path
 import pandas as pd
-from plotnine import *
 
-# uploading table with meta-analysis results
-data = pd.read_excel("./metaanalysis_results.xlsx")
-# extracting higher and lower borders of 95% CI
-data[['l95ci', 'h95ci']] = data['95CI'].str.split(',', expand=True).astype(float)
-
-# sorting the df for dataviz purposes
-data['abs_P'] = data['P'].abs()
-data_sorted = data.sort_values(by=['Category', 'abs_P'], ascending=[False, True])
-categories_order = data_sorted['Variable'].unique()
-data_sorted['Variable'] = pd.Categorical(data_sorted['Variable'], categories=categories_order, ordered=True)
+# In R, run this Python block first with reticulate::repl_python() or in an R Markdown Python chunk.
+filename = "metaanalysis_results.xlsx"
+base = "https://blog-about-people-analytics.netlify.app/posts/2024-01-08-team-design-creativity-innovation/"
+data = pd.read_excel(filename if Path(filename).exists() else base + filename)
+data[["l95ci", "h95ci"]] = data["95CI"].str.split(",", expand=True).astype(float)
+assert len(data) == 17 and data["P"].between(data["l95ci"], data["h95ci"]).all()
+estimates = data[["Category", "Variable", "P", "l95ci", "h95ci"]].copy()
 
 ```
 
 
 ```r
 library(reticulate)
-library(ggplot2)
+library(tidyverse)
 
-colors = c(
-  'Team composition'='#e15759',  
-  'Task structure'='#f28e2b',  
-  'Organizational support'='#4e79a7'
-)
+# Use the pandas table from the preceding Python chunk.
+estimates <- py$estimates %>%
+  rename(area = Category, variable = Variable, rho = P, l95 = l95ci, h95 = h95ci) %>%
+  mutate(area = factor(area, c("Organizational support", "Task structure",
+                               "Team composition")))
 
-ggplot(py$data_sorted, aes(x=Variable, y=P, fill = Category, color = Category)) +
-  geom_hline(yintercept=0, linetype="dashed", color="grey") +
-  geom_point(size=3) +
-  geom_errorbar(aes(ymin=l95ci, ymax=h95ci), width=0.3, size=1) +
-  scale_color_manual(values=colors) +
-  scale_fill_manual(values=colors) +
-  coord_flip() +
-  labs(
-    x = "",
-    y = "Optimally-weighted and corrected mean correlation (ρ) with 95% CI",
-    title = "Meta-analytic results for team design and team creativity/innovation",
-    fill = "",
-    color = "",
-    caption = "Data source: Byron et al. (2023)"
-  ) +
-  theme_bw() +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,12,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, hjust = 0),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "top",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 12),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
+
+ggplot(estimates, aes(rho, fct_reorder(str_wrap(variable, 26), rho))) +
+  geom_vline(xintercept = 0, colour = ink, linewidth = 0.6) +
+  geom_errorbar(aes(xmin = l95, xmax = h95), width = 0.23,
+                colour = slate, linewidth = 0.65) +
+  geom_point(aes(colour = rho < 0), size = 3.1) +
+  geom_text(aes(label = if_else(rho == 0, "0.00", sprintf("%+.2f", rho)),
+                colour = rho < 0), x = 0.96, hjust = 1, size = 4.4, fontface = "bold") +
+  scale_colour_manual(values = c("TRUE" = rust, "FALSE" = petrol)) +
+  scale_x_continuous(limits = c(-0.4, 0.97), breaks = seq(-0.4, 0.6, 0.2),
+                     expand = expansion(add = 0.01)) +
+  facet_wrap(~area, ncol = 1, scales = "free_y", space = "free_y") +
+  labs(title = "Team design, creativity and innovation", subtitle = "Leadership that supports team autonomy has a positive association.\nControlling leadership has a negative one.",
+       x = "Corrected mean correlation", y = NULL,
+       caption = "Points show optimally weighted, corrected mean correlations. Bars show 95%\nconfidence intervals. Source  Byron et al. (2023), doi.org/10.1111/peps.12501") +
+  style +
+  theme(strip.background = element_rect(fill = "#EBF3F6", colour = NA),
+        strip.text.x = element_text(hjust = 0, face = "bold", colour = petrol,
+                                    margin = margin(5, 4, 5, 5)),
+        panel.spacing.y = grid::unit(0.65, "lines"),
+        axis.text.y = element_text(lineheight = 0.95))
 
 ```
 
-![](./team-design-creativity-innovation/dataviz-1.png)
+![Across 17 factors, the corrected mean correlation is +0.36 for team autonomy support and −0.15 for controlling leadership. Bars show 95% confidence intervals.](./team-design-creativity-innovation/dataviz-1.png)
 
 What might be the practical implications for managers?  
 
@@ -100,8 +102,8 @@ What might be the practical implications for managers?
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[team-level-predictors-of-innovation|Team-level predictors of innovation at work]]
-- [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
 - [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
+- [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
 - [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
 <!-- RELATED:END -->

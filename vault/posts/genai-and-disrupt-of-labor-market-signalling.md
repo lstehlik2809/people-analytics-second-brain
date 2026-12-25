@@ -36,7 +36,7 @@ There are obvious limitations - the study focuses on one platform and one type o
 - [[github-copilot-and-junior-technical-hiring|Impact of GitHub Copilot on junior technical hiring]]
 - [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
+- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 <!-- RELATED:END -->
 
 ---

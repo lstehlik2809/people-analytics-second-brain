@@ -21,17 +21,26 @@ library(igraph)
 library(ggraph)
 library(patchwork)
 
-# uploading data with nodes/ties based on the current frequency of communication via Slack
-nodesR <- readr::read_csv("./nodes.csv") 
-tiesR <- readr::read_csv("./ties.csv")
+# Read the local copy or download the article's source data.
+data_file <- function(name) {
+  if (file.exists(name)) return(name)
+  path <- tempfile(fileext = paste0(".", tools::file_ext(name)))
+  base <- "https://blog-about-people-analytics.netlify.app/posts/2022-09-17-collaboration-overload-and-bottlenecks/"
+  download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  path
+}
 
-# specifying cut-off value for showing only the x% of strongest edges
-prob = 1
+
+# uploading data with nodes/ties based on the current frequency of communication via Slack
+nodesR <- readr::read_csv(data_file("nodes.csv"), show_col_types = FALSE)
+tiesR <- readr::read_csv(data_file("ties.csv"), show_col_types = FALSE)
+
+
 
 # changing coding of individual nodes in the network
 ties <- tiesR %>%
   dplyr::left_join(nodesR, by = c("from" = "id")) %>%
-  dplyr::select(-from) %>% 
+  dplyr::select(-from) %>%
   dplyr::rename(from = name) %>%
   dplyr::left_join(nodesR, by = c("to" = "id")) %>%
   dplyr::select(-to) %>%
@@ -45,7 +54,7 @@ ties <- tiesR %>%
     from = stringr::str_replace(from, "Dev Management", "Dev - Management"),
     to = stringr::str_replace(to, "Dev Management", "Dev - Management")
   )
-  
+
 nodes <- nodesR %>%
   dplyr::select(-id) %>%
   dplyr::mutate(
@@ -55,132 +64,93 @@ nodes <- nodesR %>%
   )
 
 
-# making the network from the data frame 
+# making the network from the data frame
 g <- igraph::graph_from_data_frame(d = ties, vertices = nodes, directed = TRUE)
 
 # setting name of the network
 g$name <- "Collaboration via Slack"
 
-# assigning ids to nodes
-V(g)$id <- seq_len(vcount(g))
-
-# cutoff value for showing only the x% of strongest edges
-cutoff <- quantile(ties$weight, probs = prob)[[1]]
-
-# visualizing the inbound network
+stopifnot(nrow(nodes) == 15, nrow(ties) == 91,
+          all(nodes$inoutDiff == nodes$inbound - nodes$outbound))
+# Draw the same weighted layout twice. Numbers link teams to the bar chart.
 set.seed(1234)
-inG <- ggraph(g, layout = 'fr', maxiter = 50000) +
-  ggraph::geom_edge_link(aes(edge_width = ifelse(weight > cutoff, NA, weight), edge_color = weight), arrow = arrow(length = unit(3, 'mm')), end_cap = circle(2, 'mm')) + 
-  ggraph::geom_node_point(aes(size = inbound), alpha = 0.5, fill = "#32b2c7", color = "#32b2c7") +
-  ggraph::scale_edge_width(range = c(0.1, 1.8)) +
-  ggraph::scale_edge_color_gradient(low = "#b8b6b6", high = "#000000", guide = "none") +
-  ggplot2::scale_size(range = c(0.5, 20)) +
-  ggraph::geom_node_text(aes(label = name), repel = TRUE, size = 8) +
-  ggraph::theme_graph(background = "white", foreground = "grey" , border = TRUE) +
-  ggplot2::theme(
-    legend.position = "",
-    legend.box = "vertical",
-    legend.title=element_text(size=8),
-    legend.text=element_text(size=8),
-    legend.spacing.y = unit(-0.2, "cm"),
-    plot.title = element_text(hjust = 0.5, size = 30),
-    plot.caption.position =  "plot"
-    ) +
-  ggplot2::guides(
-    size = guide_legend(reverse=TRUE, order = 1),
-    color = guide_legend(order = 3, ncol=10, override.aes = list(size=5)),
-    edge_width = guide_legend(reverse=TRUE, order = 2)
-  ) +
-  ggplot2::labs(
-    edge_width = "Mutual collaboration",
-    edge_color = "Mutual collaboration",
-    color = "",
-    size = "Communication intensity",
-    title = stringr::str_glue("INBOUND COLLABORATION ACTIVITIES")
-    )
+xy <- layout_with_fr(g, weights = E(g)$weight, niter = 50000)
+nodes <- nodes %>% mutate(key = rank(-inoutDiff, ties.method = "first"))
+V(g)$key <- nodes$key
+positions <- create_layout(g, layout = "manual", x = xy[, 1], y = xy[, 2])
+upper <- max(nodes$inbound, nodes$outbound)
 
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
 
-
-# visualizing the outbound network
-set.seed(1234)
-outG <- ggraph(g, layout = 'fr', maxiter = 50000) +
-  ggraph::geom_edge_link(aes(edge_width = ifelse(weight > cutoff, NA, weight), edge_color = weight), arrow = arrow(length = unit(3, 'mm')), end_cap = circle(2, 'mm')) + 
-  ggraph::geom_node_point(aes(size = outbound), alpha = 0.5, fill = "#46c8ae", color = "#46c8ae") +
-  ggraph::scale_edge_width(range = c(0.1, 1.8)) +
-  ggraph::scale_edge_color_gradient(low = "#b8b6b6", high = "#000000", guide = "none") +
-  ggplot2::scale_size(range = c(0.5, 20)) +
-  ggraph::geom_node_text(aes(label = name), repel = TRUE, size = 8) +
-  ggraph::theme_graph(background = "white", foreground = "grey" , border = TRUE) +
-  ggplot2::theme(
-    legend.position = "",
-    legend.box = "vertical",
-    legend.title=element_text(size=8),
-    legend.text=element_text(size=8),
-    legend.spacing.y = unit(-0.2, "cm"),
-    plot.title = element_text(hjust = 0.5, size = 30),
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(
-    size = guide_legend(reverse=TRUE, order = 1),
-    color = guide_legend(order = 3, ncol=10, override.aes = list(size=5)),
-    edge_width = guide_legend(reverse=TRUE, order = 2)
-  ) +
-  ggplot2::labs(
-    edge_width = "Mutual collaboration",
-    edge_color = "Mutual collaboration",
-    color = "",
-    size = "Communication intensity",
-    title = stringr::str_glue("OUTBOUND COLLABORATION ACTIVITIES")
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
 
+network <- function(field, heading, pigment) {
+  ggraph(positions) +
+    geom_edge_link(aes(width = weight, alpha = weight,
+                       end_cap = circle(0.7 + 7 * sqrt(.data[[paste0("node2.", field)]] / upper), "mm")),
+                   colour = slate, arrow = grid::arrow(length = unit(1.45, "mm"),
+                                                       type = "closed")) +
+    scale_edge_width(range = c(0.18, 1.4)) +
+    scale_edge_alpha(range = c(0.26, 0.94)) +
+    geom_node_point(aes(size = .data[[field]]), colour = pigment) +
+    scale_size_area(max_size = 14, limits = c(0, upper)) +
+    geom_node_text(aes(label = key), colour = "white", fontface = "bold", size = 3.5) +
+    scale_x_continuous(expand = expansion(mult = 0.105)) +
+    scale_y_continuous(expand = expansion(mult = 0.105)) +
+    labs(title = heading) +
+    theme_void() +
+    theme(legend.position = "none", plot.title = element_text(
+      size = 14, face = "bold", colour = pigment, hjust = 0.5))
+}
 
-# bar chart with info about difference between inbound and outbound collaboration activities
-inoutDiffG <- nodes %>%
-  ggplot2::ggplot(aes(x = forcats::fct_reorder(name, inoutDiff), y = inoutDiff)) +
-  ggplot2::geom_bar(stat = "identity", fill = ifelse(nodes$inoutDiff > 0, "#e56b61", "#20066b"), alpha = 0.85) +
-  ggplot2::scale_y_continuous(breaks = seq(-200,200,50)) +
-  ggplot2::labs(
-    x = "",
-    title = "DIFFERENCE BETWEEN IN/OUTBOUND COLLABORATION ACTIVITIES",
-    y = "DIFFERENCE BETWEEN THE NUMBER OF IN/OUTBOUND INSTANT MESSAGES"
-  ) +
-  ggplot2::coord_flip() +
-  ggplot2::theme(plot.title = element_text(color = '#2C2F46', face = "bold", size = 30, margin=margin(0,0,12,0), hjust = 0.5),
-        plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 16, margin=margin(0,0,20,0)),
-        plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-        axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 24, lineheight = 16, hjust = 0),
-        axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 12, lineheight = 16, hjust = 1),
-        axis.title.y.right = element_text(margin = margin(t = 0, r = 0, b = 0, l = 15), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-        axis.text = element_text(color = '#2C2F46', face = "plain", size = 22, lineheight = 16),
-        axis.line.x = element_line(colour = "#E0E1E6"),
-        axis.line.y = element_line(colour = "#E0E1E6"),
-        legend.position=c(.15,.5),
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(1.6, "line"),
-        legend.margin = margin(-0.8,0,0,0, unit="cm"),
-        legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-        panel.background = element_blank(),
-        panel.grid.major.y = element_line(color = "#E0E1E6", linetype = "dashed"),
-        panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
-        axis.ticks.x = element_line(color = "#E0E1E6"),
-        axis.ticks.y = element_line(color = "#E0E1E6"),
-        plot.margin=unit(c(5,5,5,5),"mm"), 
-        plot.caption.position =  "plot"
-  )
+received <- network("inbound", "Messages received", petrol)
+sent <- network("outbound", "Messages sent", rust)
+bars <- nodes %>% mutate(y = 16 - key) %>%
+  ggplot(aes(inoutDiff, y)) +
+  geom_vline(xintercept = 0, colour = ink) +
+  geom_col(aes(fill = inoutDiff > 0), orientation = "y", width = 0.55) +
+  geom_text(aes(label = sprintf("%+d", inoutDiff),
+                hjust = ifelse(inoutDiff > 0, -0.15, 1.15)), colour = ink, size = 4) +
+  annotate("text", x = c(-145, 145), y = 16, label = c("More sent", "More received"),
+           colour = c(rust, petrol), size = 4.5, fontface = "bold") +
+  scale_fill_manual(values = c("TRUE" = petrol, "FALSE" = rust)) +
+  scale_y_continuous(breaks = 16 - nodes$key, labels = paste(nodes$key, nodes$name, sep = "   ")) +
+  scale_x_continuous(limits = c(-310, 310), breaks = seq(-200, 200, 100)) +
+  labs(x = "Messages received minus messages sent", y = NULL,
+       caption = "Arrows follow the file’s from/to order (lower to higher team ID).\nThe bars use the separate totals for messages received and sent.") +
+  style + theme(axis.text.y = element_text(size = 11.5))
 
-# combining the charts
-g <- (inG + outG) / inoutDiffG
-
-print(g)
-
+wrap_elements(full = received + sent) / bars +
+  plot_layout(heights = c(1, 1.58)) +
+  plot_annotation(title = "Where do incoming Slack messages pile up?",
+                  subtitle = "Circle area shows message volume on a shared scale. Thicker links\nindicate more collaboration. Numbers identify the teams below.",
+                  theme = style)
 
 ```
 
-![](./collaboration-overload-and-bottlenecks/unnamed-chunk-1-1.png)
+![Networks share positions for 15 teams and show all 91 links. Development management received 203 more messages than it sent, and frontend development received 179 more. Arrows follow file order.](./collaboration-overload-and-bottlenecks/unnamed-chunk-1-1.png)
 
 
-We see that the “hottest” hot spots are in teams Dev-Management and Dev-Frontend. While this is not definitive proof that we have real problems in these two specific teams, it should be a strong enough signal to take notice and try to verify our suspicion with additional information, such as checking some relevant business metrics or simply asking a few people we know should be affected, if there is a problem. If the initial suspicion is confirmed, appropriate action should be taken, e.g. consider the relevance of some requests, possibly redirect them to other teams, automate some tasks, expand the team and recruit new people, etc. 
+We see that the “hottest” hot spots are in teams Dev-Management and Dev-Frontend. While this is not definitive proof that we have real problems in these two specific teams, it should be a strong enough signal to take notice and try to verify our suspicion with additional information, such as checking some relevant business metrics or simply asking a few people we know should be affected, if there is a problem. If the initial suspicion is confirmed, appropriate action should be taken, e.g. consider the relevance of some requests, possibly redirect them to other teams, automate some tasks, expand the team and recruit new people, etc.
 
 For more tips on how to leverage collaboration data in the current uncertain economic times, I recommend reading the articles [Top 7 Collaboration Metrics to Utilize in an Economic Crisis](https://www.timeisltd.com/post/top-7-collaboration-metrics-to-utilize-in-an-economic-crisis) by [Jan Rezab](https://www.linkedin.com/in/janrezab/) and [Top 6 Metrics to measure during an economic downturn](https://www.linkedin.com/pulse/top-6-metrics-measure-during-economic-downturn-shwetha-pai/) by [Shwetha Pai](https://www.linkedin.com/in/shwethatpai/).
 
@@ -189,8 +159,8 @@ For more tips on how to leverage collaboration data in the current uncertain eco
 - [[org-chart-and-collaboration|Org chart and collaboration]]
 - [[overloaded-employees|Warning system for overloaded employees]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
+- [[slack-batching|Always messaging]]
 - [[good-manager|Signals of a good manager]]
-- [[distracted-time|Not-so-hidden cost of working in an office]]
 <!-- RELATED:END -->
 
 ---

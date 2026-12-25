@@ -31,8 +31,8 @@ And here's some food for thought to end on: With companies implementing flexible
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
+- [[team-design-creativity-innovation|How should teams be designed to be creative and innovative?]]
 - [[self-selection-and-proxy-measures|When self-selected behavior is a blessing, not a headache]]
-- [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
 <!-- RELATED:END -->
 
 ---

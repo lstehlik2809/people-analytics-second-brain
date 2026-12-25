@@ -66,8 +66,8 @@ I’d treat it as something useful for reflection and conversation, rather than 
 - [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
-- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[collaboration-and-personality|Collaboration and personality]]
+- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 <!-- RELATED:END -->
 
 ---

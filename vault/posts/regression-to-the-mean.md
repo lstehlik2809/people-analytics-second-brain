@@ -68,47 +68,56 @@ Now we can contrast the differences between T1 values and T1 benchmark on the on
 - companies with the highest and lowest levels of commitment prior to a layoff compared to the benchmark, experienced the largest decreases and largest increases in commitment post-layoff, respectively, but now purely as a result of RTM.      
 
 ```r
-# visualizing relationship between the 
-df1 %>%
-  dplyr::filter(Layoffs == "Layoffs") %>%
-  ggplot2::ggplot(aes(x = benchmarkDiff, y = timeDiff)) +
-  ggplot2::geom_point(size = 3, alpha = 0.8) +
-  ggplot2::geom_smooth(method = "lm", se = F) +
-  ggplot2::scale_x_continuous(breaks = seq(-2,4,1)) +
-  labs(
-    x = "DIFFERENCE BETWEEN T1 AND T1 BENCHMARK",
-    y = "DIFFERENCE BETWEEN T2 AND T1",
-    title = "Changes in employee commitment purely due to regression to the mean",
-    caption = "\nA replication of the original finding that companies with the highest and lowest levels of commitment prior to a layoff compared to the benchmark, experienced\nthe largest decreases and largest increases in commitment post-layoff, respectively, relying only on a regression to the mean phenomenon.\nT1 and T2 refer to commitment measurements at time 1 (prior to a layoff) and time 2 (after a layoff), respectively."
-  ) +
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,20,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(color = guide_legend(nrow = 1))
+# Use the random assignment and the full-sample T1 mean calculated above.
+layoffs <- filter(df1, Layoffs == "Layoffs")
+
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
+
+ggplot(layoffs, aes(benchmarkDiff, timeDiff)) +
+  geom_vline(xintercept = 0, colour = slate, linewidth = 0.65) +
+  geom_hline(yintercept = 0, colour = ink, linewidth = 0.65) +
+  geom_point(size = 2.3, colour = petrol, alpha = 0.62) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = rust, linewidth = 1.15) +
+  annotate("text", x = c(-1.45, 2.05), y = 2.57,
+           label = c("Below T1 mean", "Above T1 mean"),
+           size = 4.3, colour = ink, fontface = "bold") +
+  annotate("text", x = 4.1, y = c(1.9, -2.35), hjust = 1,
+           label = c("Increase", "Decrease"), size = 4.3, colour = ink) +
+  scale_x_continuous(breaks = -2:4, limits = c(-2.85, 4.1)) +
+  scale_y_continuous(breaks = -2:2, limits = c(-2.75, 2.85)) +
+  labs(title = "Regression to the mean in a layoff simulation",
+       subtitle = sprintf("Of %d companies, %d were randomly assigned to the layoff group.\nEach dot is one of those companies. The line shows the linear fit.",
+                          nrow(df1), nrow(layoffs)),
+       x = "Initial commitment relative to the overall mean at T1",
+       y = "Change in commitment (T2 − T1)",
+       caption = "Higher initial commitment tends to predict a larger drop, even though\nlayoffs have no effect in this simulation.") +
+  style + theme(panel.grid.major.x = element_blank())
 
 ```
 
-![](./regression-to-the-mean/unnamed-chunk-4-1.png)
+![In the simulation, 308 randomly selected companies show a negative slope. The vertical line marks the T1 mean across all 2,000 companies. The horizontal line marks no change.](./regression-to-the-mean/unnamed-chunk-4-1.png)
 
 In general, in order to make a valid estimate of the effect of layoffs on employee commitment when RTM is at play, we need to control for its effect. [One way to do this](https://academic.oup.com/ije/article/34/1/215/638499) is to include the difference between T1 values and T1 benchmark in the linear regression model as illustrated below.
 

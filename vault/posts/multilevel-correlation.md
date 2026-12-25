@@ -21,8 +21,7 @@ Since nested data is (almost) everywhere, consider trying this package as it can
 # Uploading libraries and creating custom functions
 library(tidyverse)
 library(correlation)
-library(ggsci)
-library(MASS) 
+library(MASS)
 
 # Creating simulated dataset with nested data
 
@@ -33,27 +32,27 @@ min_rows <- 35
 
 # Defining function to generate data for a team with specified correlation
 generate_team_data <- function(team_id, correlation, job_sat_mean, agility_maturity_mean) {
-  
+
   # Creating covariance matrix
   covariance <- correlation * (20 * 50)
   means <- c(job_sat_mean, agility_maturity_mean)
   cov_matrix <- matrix(c(100, covariance, covariance, 2500), nrow = 2)
-  
+
   # Generating correlated data
   data <- MASS::mvrnorm(n = min_rows, mu = means, Sigma = cov_matrix)
-  
+
   # Scaling the data
   data[, 1] <- scale(data[, 1],center = FALSE,scale = TRUE)
   data[, 2] <- scale(data[, 2],center = FALSE,scale = TRUE)
-  
+
   # Putting data into dataframe
   df <- data.frame(
     TeamID = team_id,
     JobSatisfaction = data[, 1],
     AgilityMaturity = data[, 2])
-  
+
   return(df)
-  
+
 }
 
 # Generating random means for job satisfaction and agility maturity for each of the teams within some range
@@ -73,58 +72,62 @@ team_data <- mapply(generate_team_data, team_id = team_ids, correlation = correl
 simulated_data <- do.call(rbind, team_data)
 
 # Computing multilevel Bayesian Pearson  correlation analysis
-c <- correlation::correlation(
+result <- correlation::correlation(
   simulated_data,
-  method = "pearson", 
-  multilevel = TRUE, 
+  method = "pearson",
+  multilevel = TRUE,
   bayesian = TRUE
 )
 
-# Extracting results of the analysis to be included in the chart defined below
-Pearson_r = c[1,3]
-CI95L = c[1,4]
-CI95H = c[1,5]
+# Keep the multilevel result distinct from descriptive fits within teams.
+team_stats <- simulated_data %>%
+  group_by(TeamID) %>%
+  summarise(r = cor(AgilityMaturity, JobSatisfaction), .groups = "drop") %>%
+  mutate(label = sprintf("Team %s    r = %+.2f", TeamID, r))
+points <- left_join(simulated_data, team_stats, by = "TeamID")
 
-# Plotting the chart
-ggplot2::ggplot(simulated_data, aes(y = JobSatisfaction, x = AgilityMaturity, color = TeamID)) +
-  ggplot2::geom_point(size = 3) +
-  ggplot2::geom_smooth(method = "lm", se = FALSE, size = 1.5) + 
-  ggsci::scale_color_tron() +
-  ggplot2::labs(
-    y = "JOB SATISFACTION",
-    x = "PERCEIVED ORGANIZATIONAL AGILITY MATURITY",
-    title = "Is organizational agility related to job satisfaction?",
-    subtitle = stringr::str_glue("Bayesian Pearson r = {round(Pearson_r,2)}; 95% CrI: [{round(CI95L,2)}, {round(CI95H,2)}]")
-  ) +
- 
-  ggplot2::theme(
-    plot.title = element_text(color = '#2C2F46', face = "bold", size = 18, margin=margin(0,0,12,0)),
-    plot.subtitle = element_text(color = '#2C2F46', face = "plain", size = 15, margin=margin(0,0,20,0)),
-    plot.caption = element_text(color = '#2C2F46', face = "plain", size = 11, hjust = 0),
-    axis.title.x.bottom = element_text(margin = margin(t = 15, r = 0, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 0),
-    axis.title.y.left = element_text(margin = margin(t = 0, r = 15, b = 0, l = 0), color = '#2C2F46', face = "plain", size = 13, lineheight = 16, hjust = 1),
-    axis.text = element_text(color = '#2C2F46', face = "plain", size = 12, lineheight = 16),
-    axis.line = element_line(colour = "#E0E1E6"),
-    axis.ticks = element_line(color = "#E0E1E6"),
-    strip.text.x = element_text(size = 11, face = "plain"),
-    legend.position= "bottom",
-    legend.key = element_rect(fill = "white"),
-    legend.key.width = unit(1.6, "line"),
-    legend.margin = margin(0,0,0,0, unit="cm"),
-    legend.text = element_text(color = '#2C2F46', face = "plain", size = 10, lineheight = 16),
-    panel.background = element_blank(),
-    panel.grid.major.y = element_blank(),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin=unit(c(5,5,5,5),"mm"), 
-    plot.title.position = "plot",
-    plot.caption.position =  "plot"
-  ) +
-  ggplot2::guides(color = guide_legend(nrow = 1))
+ink <- "#182F3B"
+petrol <- "#155D73"
+slate <- "#587187"
+rust <- "#AD491C"
+
+style <- theme_minimal(base_size = 13) +
+  theme(
+    text = element_text(colour = ink),
+    plot.title.position = "plot", plot.caption.position = "plot",
+    plot.title = element_text(size = 17, face = "bold", margin = margin(b = 6)),
+    plot.subtitle = element_text(colour = "#395160", lineheight = 1.12,
+                                 margin = margin(b = 13)),
+    plot.caption = element_text(size = 11.5, colour = "#435969", hjust = 0,
+                                lineheight = 1.12, margin = margin(t = 10)),
+    axis.text = element_text(size = 12, colour = "#354C5B"),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(colour = "#DFE6EA", linewidth = 0.4),
+    strip.text = element_text(size = 13, face = "bold", colour = ink, hjust = 0),
+    legend.position = "none", plot.margin = margin(8, 12, 8, 8),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
+
+ggplot(points, aes(AgilityMaturity, JobSatisfaction)) +
+  geom_point(colour = petrol, size = 2.2, alpha = 0.72) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = rust, linewidth = 0.9) +
+  facet_wrap(~label, ncol = 2, axes = "all") +
+  scale_x_continuous(breaks = -1:2, limits = c(-1, 2.85)) +
+  scale_y_continuous(breaks = -2:3) +
+  labs(title = "Agility and job satisfaction within teams",
+       subtitle = sprintf("Multilevel Bayesian Pearson r = %.2f (95%% credible interval %.2f to %.2f).\nEach panel shows a separate within-team correlation and linear fit.",
+                          result$r[1], result$CI_low[1], result$CI_high[1]),
+       x = "Perceived organizational agility maturity (scaled)",
+       y = "Job satisfaction (scaled)",
+       caption = "Simulated data from seven teams, with 35 observations per team.\nAll panels use the same scales.") +
+  style + theme(panel.grid.major.y = element_line(colour = "#DFE6EA", linewidth = 0.4),
+                panel.spacing = grid::unit(1.1, "lines"))
 
 ```
 
-![](./multilevel-correlation/unnamed-chunk-1-1.png)
+![Seven groups of 35 simulated observations. Within-team slopes vary from negative to positive. The multilevel Pearson estimate is 0.37 with a 95% interval of 0.26 to 0.47.](./multilevel-correlation/unnamed-chunk-1-1.png)
 
 <!-- RELATED:BEGIN -->
 ## Related notes
@@ -132,7 +135,7 @@ ggplot2::ggplot(simulated_data, aes(y = JobSatisfaction, x = AgilityMaturity, co
 - [[mixed-level-ml|Beyond the “flat Earth”]]
 - [[beyond-the-correlation|What might we miss when assessment scores and job ratings are strongly correlated?]]
 - [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
-- [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
+- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 <!-- RELATED:END -->
 
 ---
