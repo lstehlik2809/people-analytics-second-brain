@@ -42,6 +42,8 @@ HTML_IMG_RE = re.compile(
 )
 HTML_OBJECT_RE = re.compile(r"<object\b([^>]*?)>", re.I)
 HTML_LINK_RE = re.compile(r"<a\b([^>]*?)>", re.I)
+HTML_VIDEO_RE = re.compile(r"<video\b([^>]*?)/?>", re.I)
+HTML_TRACK_RE = re.compile(r"<track\b([^>]*?)/?>", re.I)
 HTML_MEDIA_RE = re.compile(r"<(?:source|video|audio|embed)\b([^>]*?)/?>", re.I)
 ATTR_KV_RE = re.compile(r"""([\w-]+)\s*=\s*(["'])(.*?)\2""")
 ATTR_RE = re.compile(r"(\)|\`)\{[^{}\n]*\}")  # pandoc attribute blocks after ) or `
@@ -79,7 +81,7 @@ LOCAL_HTML_ASSET_HASH_MARKER = b"\0local-html-assets-v3"
 # posts. Hash those referenced files too, so a document-only update rebuilds
 # every note that embeds it.
 LOCAL_DIRECT_ATTACHMENT_RE = re.compile(
-    rb"(?:data|href|src)\s*=\s*[\"'](?!https?://|//|data:|#)([^\"']+)", re.I)
+    rb"(?:data|href|src|poster)\s*=\s*[\"'](?!https?://|//|data:|#)([^\"']+)", re.I)
 LOCAL_DIRECT_ATTACHMENT_HASH_MARKER = b"\0local-direct-attachments-v1"
 PLOTLY_WIDGET_RE = re.compile(
     rb"<div[^>]*class=[\"'][^\"']*\bplotly\b[^\"']*\bhtml-widget\b[^\"']*[\"']",
@@ -189,7 +191,12 @@ def convert_body(body: str, post_dir: Path, asset_dir: Path, slug: str, warnings
         dest_name = requested.name.replace(" ", "-")
         asset_dir.mkdir(parents=True, exist_ok=True)
         dest = asset_dir / dest_name
-        if not dest.exists() or src.read_bytes() != dest.read_bytes():
+        if src.suffix.lower() == ".vtt":
+            # Keep cue boundaries, but omit the optional trailing blank cue separator.
+            cues = src.read_bytes().replace(b"\r\n", b"\n").rstrip(b"\n") + b"\n"
+            if not dest.exists() or dest.read_bytes() != cues:
+                dest.write_bytes(cues)
+        elif not dest.exists() or src.read_bytes() != dest.read_bytes():
             shutil.copy2(src, dest)
         return f"./{slug}/{dest_name}"
 
@@ -234,15 +241,14 @@ def convert_body(body: str, post_dir: Path, asset_dir: Path, slug: str, warnings
     }
     attachment_extensions = {".pdf"}
 
-    def html_asset_sub(m, attr: str, *, media: bool = False):
+    def html_asset_sub(m, attr: str, extensions=()):
         attrs = dict((k.lower(), v) for k, _, v in ATTR_KV_RE.findall(m.group(1)))
         path = attrs.get(attr, "").strip()
         # Only rewrite post-local attachments. Other relative links can point to
         # pages or anchors and should remain untouched.
         suffix = Path(unquote(path).split("?", 1)[0]).suffix.lower()
         is_attachment = path.startswith("files/") or suffix in attachment_extensions
-        is_media = media and suffix in media_extensions
-        if not (is_attachment or is_media):
+        if not (is_attachment or suffix in extensions):
             return m.group(0)
         new = copy_asset(path)
         if not new:
@@ -254,8 +260,11 @@ def convert_body(body: str, post_dir: Path, asset_dir: Path, slug: str, warnings
         )
 
     body = HTML_OBJECT_RE.sub(lambda m: html_asset_sub(m, "data"), body)
-    body = HTML_LINK_RE.sub(lambda m: html_asset_sub(m, "href"), body)
-    body = HTML_MEDIA_RE.sub(lambda m: html_asset_sub(m, "src", media=True), body)
+    body = HTML_LINK_RE.sub(lambda m: html_asset_sub(m, "href", media_extensions), body)
+    body = HTML_MEDIA_RE.sub(lambda m: html_asset_sub(m, "src", media_extensions), body)
+    posters = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
+    body = HTML_VIDEO_RE.sub(lambda m: html_asset_sub(m, "poster", posters), body)
+    body = HTML_TRACK_RE.sub(lambda m: html_asset_sub(m, "src", {".vtt"}), body)
     # strip pandoc attribute blocks like ){width=100%}
     body = ATTR_RE.sub(r"\1", body)
     body = escape_inline_hashtags(body)
@@ -789,7 +798,10 @@ def source_fingerprint(post_dir: Path, rmd: Path) -> str:
         if asset.is_file():
             h.update(LOCAL_DIRECT_ATTACHMENT_HASH_MARKER)
             h.update(path_bytes)
-            h.update(asset.read_bytes())
+            content = asset.read_bytes()
+            if asset.suffix.lower() == ".vtt":
+                content = content.replace(b"\r\n", b"\n")
+            h.update(content)
     return h.hexdigest()
 
 

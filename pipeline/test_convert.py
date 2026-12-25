@@ -245,6 +245,37 @@ class EmbeddedFigureTests(unittest.TestCase):
         self.assertIn('src="./post/simulation.mp4"', result)
         self.assertEqual((asset_dir / "simulation.mp4").read_bytes(), b"video bytes")
 
+    def test_video_poster_captions_and_fallback_follow_the_note(self):
+        rmd = self.root / "post.Rmd"
+        body = (
+            '<video poster="cover photo.jpg"><source src="intro.mp4">'
+            '<track src="en.vtt" kind="captions" srclang="en">'
+            '<track src="https://example.org/de.vtt" kind="captions">'
+            '<a href="intro.mp4">Watch</a></video>'
+        )
+        rmd.write_text(body, encoding="utf-8")
+        (self.root / "cover photo.jpg").write_bytes(b"poster")
+        (self.root / "intro.mp4").write_bytes(b"video")
+        track = self.root / "en.vtt"
+        cues = b"WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello\n"
+        track.write_bytes(cues + b"\n")
+        dest = self.root / "assets"
+        warnings = []
+        result = convert.convert_body(body, self.root, dest, "post", warnings)
+        self.assertEqual(warnings, [])
+        self.assertIn('poster="./post/cover-photo.jpg"', result)
+        self.assertIn('src="./post/en.vtt"', result)
+        self.assertIn('src="https://example.org/de.vtt"', result)
+        self.assertIn('href="./post/intro.mp4"', result)
+        self.assertEqual((dest / "en.vtt").read_bytes(), cues)
+        self.assertEqual((dest / "cover-photo.jpg").read_bytes(), b"poster")
+        initial = convert.source_fingerprint(self.root, rmd)
+        (self.root / "cover photo.jpg").write_bytes(b"new poster")
+        updated = convert.source_fingerprint(self.root, rmd)
+        self.assertNotEqual(initial, updated)
+        track.write_bytes(cues.replace(b"Hello", b"Hi"))
+        self.assertNotEqual(updated, convert.source_fingerprint(self.root, rmd))
+
     def test_unwraps_raw_html_video_fence_and_copies_media(self):
         source = self.root / "demo.mp4"
         source.write_bytes(b"video bytes")
