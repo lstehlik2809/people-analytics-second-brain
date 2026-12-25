@@ -31,8 +31,8 @@ Note: The attached schemes are taken from another excellent resource on this top
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
 - [[job-personality-fit|Do people’s personalities vary across different jobs?]]
-- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[big-five-vs-hexaco|Big Five vs. HEXACO]]
+- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 <!-- RELATED:END -->
 
 ---

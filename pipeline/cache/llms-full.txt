@@ -7194,102 +7194,70 @@ library(reticulate)
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 
-def create_dumbbell_chart_combined(ax, data, title):
-    """
-    Creates a dumbbell chart on the provided Axes object.
-    """
+# Signed meta-analytic correlations from Pletzer & Abrahams (2025).
+# Rows follow the labels below. Columns are Big Five and HEXACO.
+traits = ["Conscientiousness", "Agreeableness", "Neuroticism /\nEmotionality",
+          "Extraversion", "Openness", "Honesty–Humility"]
+task = np.array([[ .19,  .24], [ .08,  .01], [-.07,  .03],
+                 [ .10,  .08], [ .09,  .11], [np.nan,  .06]])
+cwb = np.array([[-.31, -.33], [-.29, -.17], [ .16, -.08],
+                [-.04, -.08], [-.07, -.05], [np.nan, -.35]])
 
-    # Extract data
-    traits = list(data.keys())
-    b5_values = np.array([v[0] for v in data.values()], dtype=float)
-    hexaco_values = np.array([v[1] for v in data.values()], dtype=float)
+# Compare magnitudes only. Honesty–Humility belongs to HEXACO alone.
+models = ["Big Five", "HEXACO"]
+colors = ["#155D73", "#AD491C"]
+ink, muted, grid = "#182F3B", "#435969", "#DFE6EA"
+y = np.array([5, 4, 3, 2, 1, -0.15])
+fig, axes = plt.subplots(1, 2, figsize=(7.1, 7.25), dpi=192, facecolor="white")
+fig.subplots_adjust(left=.299, right=.985, bottom=.155, top=.77, wspace=.16)
+fig.text(.015, .95, "Big Five vs. HEXACO, one trait at a time",
+         fontsize=18, weight="bold", color=ink)
+fig.text(.015, .90, "Absolute meta-analytic correlations (|r|) for two work outcomes",
+         fontsize=13.2, color=muted)
+fig.legend(handles=[Patch(color=c, label=m) for c, m in zip(colors, models)],
+           ncol=2, loc="center left", bbox_to_anchor=(.015, .85),
+           fontsize=13, frameon=False, handlelength=1.1, borderaxespad=0)
 
-    # Sort by mean (ignoring NaNs)
-    mean_values = np.array([np.nanmean(v) for v in data.values()], dtype=float)
-    sorted_idx = np.argsort(mean_values)
-
-    sorted_traits = [traits[i] for i in sorted_idx]
-    sorted_b5 = b5_values[sorted_idx]
-    sorted_hexaco = hexaco_values[sorted_idx]
-    y = np.arange(len(sorted_traits))
-
-    # Masks for finite values
-    finite_b5 = np.isfinite(sorted_b5)
-    finite_hex = np.isfinite(sorted_hexaco)
-    finite_both = finite_b5 & finite_hex
-
-    # Lines only where both ends exist
-    ax.hlines(y=y[finite_both],
-              xmin=sorted_b5[finite_both],
-              xmax=sorted_hexaco[finite_both],
-              color='grey', alpha=0.6)
-
-    # Points (each side independently)
-    ax.scatter(sorted_b5[finite_b5], y[finite_b5], color='#3c78d8', s=150, label='Big Five', zorder=3)
-    ax.scatter(sorted_hexaco[finite_hex], y[finite_hex], color='#e06666', s=150, label='HEXACO', zorder=3)
-
-    # Value labels — only when finite
-    for i in range(len(sorted_traits)):
-        if np.isfinite(sorted_b5[i]):
-            ax.text(sorted_b5[i], y[i] + 0.2, f'{sorted_b5[i]:.2f}', ha='center', va='bottom', fontsize=10)
-        if np.isfinite(sorted_hexaco[i]):
-            ax.text(sorted_hexaco[i], y[i] + 0.2, f'{sorted_hexaco[i]:.2f}', ha='center', va='bottom', fontsize=10)
-
-    # Formatting
+for ax, values, title in zip(axes, [task, cwb], ["Task performance", "CWB"]):
+    ax.set_title(title, fontsize=13.6, weight="bold", color=ink, loc="left", pad=10)
+    ax.set_xlim(0, .46)
+    ax.set_ylim(-.65, 5.55)
+    ax.set_axisbelow(True)
+    ax.set_xticks([0, .1, .2, .3, .4])
     ax.set_yticks(y)
-    ax.set_yticklabels(sorted_traits, fontsize=12)
-    ax.set_xlabel('Absolute Value of Meta-Analytic Correlation Coefficient', fontsize=12)
-    ax.set_title(title, fontsize=16, pad=50)
-    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, fontsize=12)
-    ax.axvline(x=0, color='black', linestyle='--', linewidth=1, alpha=0.7)
-    ax.grid(axis='x', linestyle='--', alpha=0.7)
-    for spine in ('top','right','left','bottom'):
-        ax.spines[spine].set_visible(False)
+    ax.set_yticklabels([])
+    ax.tick_params(length=0, labelsize=11.5, colors=muted)
+    ax.grid(axis="x", linewidth=.65, color=grid)
+    ax.spines[:].set_visible(False)
+    ax.axhline(.43, color="#A2BAC5", linewidth=.9)
 
+    for j, color in enumerate(colors):
+        for row, r in enumerate(values[:, j]):
+            if np.isnan(r):
+                continue
+            # Center the single HEXACO bar in the last row.
+            offset = 0 if row == len(traits) - 1 else (.17 if j == 0 else -.17)
+            pos = y[row] + offset
+            ax.barh(pos, abs(r), height=.26, color=color)
+            ax.text(abs(r) + .011, pos, f"{abs(r):.2f}", va="center",
+                    fontsize=12.5, color=color, weight="bold",
+                    bbox=dict(facecolor="white", edgecolor="none", pad=.2))
 
-# --- Data from the Study ---
+for row, label in enumerate(traits):
+    axes[0].text(-.89, y[row], label, transform=axes[0].get_yaxis_transform(),
+                 va="center", color=ink, fontsize=13.3)
 
-task_performance_data = {
-    'Openness': [abs(0.09), abs(0.11)],
-    'Conscientiousness': [abs(0.19), abs(0.24)],
-    'Extraversion': [abs(0.10), abs(0.08)],
-    'Agreeableness': [abs(0.08), abs(0.01)],
-    'Neuroticism / Emotionality': [abs(-0.07), abs(0.03)],
-    'Honesty-Humility': [np.NaN, abs(0.06)]
-}
-
-cwb_data = {
-    'Openness': [abs(-0.07), abs(-0.05)],
-    'Conscientiousness': [abs(-0.31), abs(-0.33)],
-    'Extraversion': [abs(-0.04), abs(-0.08)],
-    'Agreeableness': [abs(-0.29), abs(-0.17)],
-    'Neuroticism / Emotionality': [abs(0.16), abs(-0.08)],
-    'Honesty-Humility': [np.NaN, abs(-0.35)]
-}
-
-# --- Generate the Combined Chart ---
-
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 12))
-
-create_dumbbell_chart_combined(
-    ax1,
-    task_performance_data,
-    'Predictive Power for Task Performance'
-)
-
-create_dumbbell_chart_combined(
-    ax2,
-    cwb_data,
-    'Predictive Power for Counterproductive Work Behavior (CWB)'
-)
-
-plt.tight_layout(pad=3.0)
+fig.text(.015, .073, "CWB = counterproductive work behavior. Larger |r| means a stronger link.",
+         color=muted, fontsize=11.7)
+fig.text(.015, .031, "Honesty–Humility is unique to HEXACO. Data from Pletzer & Abrahams (2025).",
+         color=muted, fontsize=11.7)
 plt.show()
 
 ```
 
-![](./big-five-vs-hexaco/unnamed-chunk-2-1.png)
+![Absolute correlations for task performance and counterproductive work behavior (CWB). For each outcome Big Five has the larger correlation magnitude on three of five shared traits. Conscientiousness has the strongest link to task performance in both models (0.19 and 0.24). Honesty–Humility, unique to HEXACO, has the largest absolute correlation with CWB (0.35).](./big-five-vs-hexaco/unnamed-chunk-2-1.png)
 
 *Note: The charts aren’t from the paper itself—I made them using the paper’s data, so any discrepancies are on me.*
 
