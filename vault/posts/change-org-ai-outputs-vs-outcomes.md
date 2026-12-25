@@ -3,18 +3,15 @@ title: 'Change.org: AI outputs vs outcomes'
 description: Change.org introduced a “write with AI” tool for petition writers. With access to it, petitions got longer and were rated as more persuasive, yet early engagement didn’t improve 🧐
 date: '2026-10-03'
 tags:
-- ai
 - generative-ai
 - causal-inference
-- difference-in-differences
-- embeddings
-- evidence-based-management
+- quasi-experiments
 - impact-evaluation
-- human-ai-interaction
+- communication
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-03-change-org-ai-outputs-vs-outcomes/
 ---
 
-Corpus, Gilbert, Koenecke & Naaman report this pattern in a [Nature Human Behaviour paper](https://www.nature.com/articles/s41562-026-02580-8) on Change.org’s in-platform “write with AI” tool, which is, IMO, a useful reminder that, when evaluating AI’s impact at a company, we should always check whether better outputs translate into the results we actually need. 
+Corpus, Gilbert, Koenecke & Naaman report this pattern in a [Nature Human Behaviour paper](https://www.nature.com/articles/s41562-026-02580-8) on Change.org’s in-platform “write with AI” tool, which is, IMO, a useful reminder that, when evaluating AI’s impact at a company, we should always check whether better outputs translate into the results we actually need.
 
 [Change.org](https://www.change.org/) rolled the tool out by geography: the US, Great Britain and Canada got full access 11 weeks before Australia. The authors use difference-in-differences to compare changes in those countries with changes in Australia around the launch. The causal interpretation depends on parallel trends. They studied ~1.5M petitions overall, with the main causal analysis focused on English petitions in those countries. The treatment is AI access, not confirmed use by each writer.
 
@@ -23,7 +20,7 @@ Corpus, Gilbert, Koenecke & Naaman report this pattern in a [Nature Human Behavi
   ![](./change-org-ai-outputs-vs-outcomes/charts.png)
   <figcaption>Outputs moved. Outcomes didn’t. Data/code is on OSF. Figures use arXiv v5.</figcaption>
 
-</figure> 
+</figure>
 
 **What changed (outputs)**
 
@@ -41,9 +38,9 @@ What I find also interesting is that lexical features that used to predict early
 ## Related notes
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[genai-and-disrupt-of-labor-market-signalling|Making talk cheap: How GenAI may disrupt labor-market signalling]]
+- [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
+- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 <!-- RELATED:END -->
 
 ---

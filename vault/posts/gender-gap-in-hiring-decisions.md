@@ -3,12 +3,10 @@ title: Evidence on the presence of gender bias in selection settings
 description: Interesting results from a pre-registered meta-analysis of 44 years of field experiments on gender gaps in hiring decisions.
 date: '2023-11-22'
 tags:
-- gender-bias
-- diversity
+- gender-equality
+- recruitment-and-selection
 - experiments
 - meta-analysis
-- open-science
-- time-series
 original: https://blog-about-people-analytics.netlify.app/posts/2023-11-22-gender-gap-in-hiring-decisions/
 ---
 
@@ -16,7 +14,7 @@ original: https://blog-about-people-analytics.netlify.app/posts/2023-11-22-gende
 
 * Discrimination against women for male-typed and balanced jobs decreased across time.
 * Discrimination against men for female-typed jobs remained stable across time.
-* Average effect is small - the average odds of male applicants to receive a callback is 0.91 times the odds of equally qualified female applicants (with 95% CI from 0.86 to 0.97). 
+* Average effect is small - the average odds of male applicants to receive a callback is 0.91 times the odds of equally qualified female applicants (with 95% CI from 0.86 to 0.97).
 * Heterogeneity of true effects is very high, specifically 83% of total variance across studies can be attributed to heterogeneity rather than random chance, so the average effect is not so telling.
 * In addition to the meta-analysis, the study also included a forecasting challenge in which researchers and laypeople attempted to accurately estimate both time-trends and the current pervasiveness of gender biases in selection settings. Forecasters expected observed decline, but overestimated the degree of remaining bias.
 
@@ -31,10 +29,10 @@ original: https://blog-about-people-analytics.netlify.app/posts/2023-11-22-gende
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[interventions-reducing-gender-pay-gap|Evidence-based interventions that help reduce the gender pay gap]]
-- [[the-daughter-effect|The daughter effect]]
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
+- [[the-daughter-effect|The daughter effect]]
 - [[randomized-trial-vs-observational-estimates|Can observational estimates get close to randomized trial results?]]
-- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
+- [[video-interviews-and-biases|Biases introduced by video backgrounds during video interviews]]
 <!-- RELATED:END -->
 
 ---

@@ -3,9 +3,8 @@ title: Why do psychologists disagree—even when they use the same data and meth
 description: About a study exploring how scientific disagreements may be shaped not only by facts, but also by researchers’ cognitive differences.
 date: '2025-04-18'
 tags:
-- psychology
-- critical-thinking
 - cognitive-science
+- research-methods
 - diversity
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-18-scientific-divides-and-cognitive-traits/
 ---
@@ -31,10 +30,10 @@ The study thus serves as a valuable reminder that scientific disagreements may n
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[analytical-choices-and-variability|How variations in analytic choices affect results?]]
-- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
+- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
+- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 <!-- RELATED:END -->
 
 ---

@@ -3,13 +3,12 @@ title: 'Night Shift: A People Analytics Escape Room'
 description: Eight names are missing from the roster. You have £24,000 to spend and a train to catch. How many people actually quit?
 date: '2026-12-15'
 tags:
-- web-apps
 - people-analytics-practice
-- employee-turnover
-- decision-making
 - critical-thinking
-- causal-inference
-- generative-ai
+- decision-making
+- employee-turnover
+- teaching-tools
+- web-apps
 - fun-with-data
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-15-night-shift/
 ---
@@ -38,8 +37,8 @@ Enjoy!
 ## Related notes
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
-- [[decision-tree-foldback|What probability would change your mind about Sam?]]
 - [[people-analytics-challenge-from-orgnostic|People Analytics Challenge from Orgnostic: Plan for high growth]]
+- [[decision-tree-foldback|What probability would change your mind about Sam?]]
 - [[people-graph-query-demo|Querying a people graph: where graphs add value]]
 <!-- RELATED:END -->
 

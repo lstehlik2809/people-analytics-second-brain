@@ -3,12 +3,12 @@ title: What does my face do in meetings?
 description: A week of tracking my facial expressions with a webcam.
 date: '2026-11-11'
 tags:
-- web-apps
-- meetings
-- fun-with-data
-- validity
 - computer-vision
+- meetings
+- validity
 - ai-ethics
+- fun-with-data
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-11-face-reader/
 ---
 
@@ -42,8 +42,8 @@ Have fun!
 ## Related notes
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 - [[ona-and-face-similarity|When facial similarity meets Network Science]]
+- [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 

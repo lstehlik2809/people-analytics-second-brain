@@ -3,10 +3,9 @@ title: Evidence-based HRM knowledge test
 description: Interested in testing your knowledge of evidence-based HRM practices? If so, click and get started.
 date: '2022-12-17'
 tags:
-- web-apps
 - evidence-based-management
 - hr-management
-- people-management
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/
 ---
 

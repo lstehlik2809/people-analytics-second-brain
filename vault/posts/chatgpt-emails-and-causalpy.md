@@ -3,12 +3,13 @@ title: ChatGPT as a new email writing coach?
 description: Using CausalPy package to test the plausibility of the hypothesis that Stack Overflow may not be the only “victim” of ChatGPT and the GenAI likes.
 date: '2024-11-13'
 tags:
-- communication
 - generative-ai
-- fun-with-data
+- time-series
 - causal-inference
+- quasi-experiments
+- communication
+- fun-with-data
 - python
-- human-ai-interaction
 original: https://blog-about-people-analytics.netlify.app/posts/2024-11-13-chatgpt-emails-and-causalpy/
 ---
 

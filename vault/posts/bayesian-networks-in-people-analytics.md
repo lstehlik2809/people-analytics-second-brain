@@ -4,6 +4,8 @@ description: Bayesian networks seem to have some interesting properties that cou
 date: '2023-06-05'
 tags:
 - bayesian-statistics
+- causal-graphs
+- machine-learning
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-05-bayesian-networks-in-people-analytics/
 ---
 
@@ -24,10 +26,10 @@ However, when searching for information about this method, we found that it is n
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
+- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[bayes-in-your-browser|Bayes in your browser]]
-- [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 

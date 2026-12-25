@@ -4,9 +4,8 @@ description: A short book review.
 date: '2026-09-06'
 tags:
 - causal-inference
+- causal-graphs
 - bayesian-statistics
-- bayesian-networks
-- research-methods
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-06-causal-inference-with-bayesian-networks/
 ---
 

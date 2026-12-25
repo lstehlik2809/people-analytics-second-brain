@@ -3,19 +3,19 @@ title: Using network graph modeling to capture overarching thematic clusters in 
 description: A showcase on how to use network analysis to display the co-occurrence of topics in employee comments.
 date: '2024-06-24'
 tags:
-- employee-survey
-- topic-analysis
+- text-analytics
 - network-analysis
+- employee-survey
 - generative-ai
-- ai
-- python
+- glassdoor
 - r
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2024-06-24-network-graph-employee-comments/
 ---
 
 I recently came across a [qualitative study](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1293171/full?utm_source=F-AAE&utm_source=sfmc&utm_medium=EMLF&utm_medium=email&utm_campaign=MRK_2309690_a0P58000000G0YfEAK_Psycho_20240227_arts_A&utm_campaign=Article%20Alerts%20V4.1-Frontiers&id_mc=312035856&utm_id=2309690&Business_Goal=%25%25__AdditionalEmailAttribute1%25%25&Audience=%25%25__AdditionalEmailAttribute2%25%25&Email_Category=%25%25__AdditionalEmailAttribute3%25%25&Channel=%25%25__AdditionalEmailAttribute4%25%25&BusinessGoal_Audience_EmailCategory_Channel=%25%25__AdditionalEmailAttribute5%25%25) that used interviews with NHS Covid staff to explore the impact of working in COVID during a pandemic on their experience, ability to work effectively together and the impact of social dynamics (e.g. cohesion, social support) on teamwork and mental health.
 
-What particularly caught my attention was usage of network graph modeling for capturing overarching thematic clusters based on the co-occurrences of themes in the thematically coded interview transcripts. 
+What particularly caught my attention was usage of network graph modeling for capturing overarching thematic clusters based on the co-occurrences of themes in the thematically coded interview transcripts.
 
 It inspired me to try to apply this approach to the open-ended comments from the employee survey after identifying the topics present in each comment using the LLM. IMO, this can help with better interpretation of the survey results by providing a broader context of the topics identified and thus help to more wisely select appropriate follow-up actions.
 
@@ -50,7 +50,7 @@ Harder to make director/partner than before</td></tr><tr><td>16</td><td>Pay coul
 Pay not commensurate with workload</td></tr></tbody></table></div></div>
 
 
-Now let's extract individual pain points from employee feedback using LLM, specifically [Mixtral-8x7B-Instruct-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1) from [Mistral AI](https://mistral.ai/). 
+Now let's extract individual pain points from employee feedback using LLM, specifically [Mixtral-8x7B-Instruct-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1) from [Mistral AI](https://mistral.ai/).
 
 
 ```python
@@ -217,7 +217,7 @@ pain_points_df_exploaded['topic_label'] = responses_topics_df['topic'].values
 
 ```
 
-Now we have for each pain point also a corresponding topic label. 
+Now we have for each pain point also a corresponding topic label.
 
 ```r
 pain_points_topics_exploaded = read.csv('pain_points_topics_exploaded.csv')
@@ -272,7 +272,7 @@ co_occurrence_df.sort_values(by='weight', ascending=False)
 
 ```
 
-And this is how the final table looks like. 
+And this is how the final table looks like.
 
 ```r
 pain_points_cooccurrence = read.csv('pain_points_cooccurrence.csv')
@@ -338,9 +338,9 @@ networkD3::forceNetwork(
 ## Related notes
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[corporate-culture-trade-offs|The hidden trade-offs in corporate culture?]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
-- [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
 <!-- RELATED:END -->
 
 ---

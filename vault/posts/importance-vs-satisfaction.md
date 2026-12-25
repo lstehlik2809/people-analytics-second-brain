@@ -5,9 +5,9 @@ date: '2026-09-23'
 tags:
 - employee-survey
 - psychometrics
-- panel-data
-- multilevel-modeling
 - validity
+- longitudinal-data
+- multilevel-modeling
 - bayesian-statistics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-23-importance-vs-satisfaction/
 ---
@@ -34,7 +34,7 @@ Those are different questions. And if we want to use importance as a mathematica
 
 A high importance rating could reflect a fairly stable preference. It could also increase because someone currently has too little autonomy and the issue has become salient. A particularly good experience might change the answer too. And some movement will simply be noise.
 
-So the concern isn’t whether employees can tell us what matters to them. That information is useful in its own right. The narrower question is: 
+So the concern isn’t whether employees can tell us what matters to them. That information is useful in its own right. The narrower question is:
 
 > Does the rating contain the kind of information required for the decision we want to make?
 
@@ -122,7 +122,7 @@ For the 2008 panel, the consequential contrast was approximately **−0.5 percen
   ![](./importance-vs-satisfaction/linkedin_03_sensitivity.png)
   <figcaption>Consequential validity asks whether persistent work attachment predicts differential happiness sensitivity to within-person changes in job satisfaction.</figcaption>
 
-</figure> 
+</figure>
 
 ### This is where reliability and usefulness part company
 For the worked example, the answers are:
@@ -149,7 +149,7 @@ That makes me less confident that the within-person state effect is some general
   ![](./importance-vs-satisfaction/linkedin_04_replication.png)
   <figcaption>Replication of the three tests across the 2006, 2008 and 2010 GSS longitudinal panels.</figcaption>
 
-</figure> 
+</figure>
 
 For a company study, though, you wouldn’t need three independently recruited panels. One continuing employee panel is enough to run this design.
 

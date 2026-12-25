@@ -8,8 +8,6 @@ tags:
 - career-development
 - people-analytics-practice
 - web-apps
-- data-visualization
-- agentic-ai
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-19-people-graph-query-demo/
 ---
 
@@ -30,10 +28,10 @@ If you’re thinking about where a graph could fit your own people analytics use
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
-- [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
+- [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[doppelganger-for-career-pathing|Using Doppelgänger for career pathing?]]
 <!-- RELATED:END -->
 
 ---

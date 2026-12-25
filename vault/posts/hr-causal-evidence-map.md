@@ -3,16 +3,12 @@ title: Some inspiration for your next HR impact evaluation
 description: An interactive map of 68 causal studies from 2025–26 on HR practices and business performance, with their findings, designs and limitations.
 date: '2026-10-19'
 tags:
-- web-apps
 - causal-inference
+- impact-evaluation
 - evidence-based-management
 - hr-management
-- research-methods
-- experiments
-- performance
-- people-analytics-practice
-- data-visualization
-- impact-evaluation
+- business-outcomes
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-19-hr-causal-evidence-map/
 ---
 

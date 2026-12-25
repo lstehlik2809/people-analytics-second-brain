@@ -5,7 +5,7 @@ date: '2025-02-13'
 tags:
 - causal-inference
 - machine-learning
-- predictive-analytics
+- causal-graphs
 - interpretability
 original: https://blog-about-people-analytics.netlify.app/posts/2025-02-13-causal-identification-and-feature-selection/
 ---
@@ -35,8 +35,8 @@ Does anyone have experience with this specific approach to feature selection? Fe
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 <!-- RELATED:END -->

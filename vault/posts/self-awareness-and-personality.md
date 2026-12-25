@@ -4,7 +4,10 @@ description: A brief data-driven exploration of personality factors that might n
 date: '2025-01-20'
 tags:
 - personality
+- hogan-assessments
 - feedback
+- cognitive-biases
+- leadership-and-management
 original: https://blog-about-people-analytics.netlify.app/posts/2025-01-20-self-awareness-and-personality/
 ---
 
@@ -60,17 +63,17 @@ To better understand the effects found, take a look at the scatter plots with fi
 
 </div>
 
-These results are, IMO, pretty intuitive and not all that surprising—at least in hindsight 😉—though I personally expected a stronger effect of adjustment and inquisitive traits. What would be your take on it? Have you done a similar type of analysis? If so, what were your results? 
+These results are, IMO, pretty intuitive and not all that surprising—at least in hindsight 😉—though I personally expected a stronger effect of adjustment and inquisitive traits. What would be your take on it? Have you done a similar type of analysis? If so, what were your results?
 
 Caveat: The sample used was very small (just 72 people!) and highly specific—managers from a single company, industry, country, and region—so the results can’t be easily generalized to a broader population. Still, IMO, the findings offer some useful hints about when we should be more mindful of the possibility of misjudging our self-evaluation, whether by overestimating or underestimating ourselves. That said, we shouldn’t forget that overly optimistic self-deception can sometimes be useful, in the “fake it till you make it” spirit 😉
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[how-personality-risks-co-occur|How personality risks co-occur?]]
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
-- [[how-personality-risks-co-occur|How personality risks co-occur?]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
+- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 <!-- RELATED:END -->
 
 ---

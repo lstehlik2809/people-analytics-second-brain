@@ -4,7 +4,10 @@ description: We can often come across analyses highlighting the negative effects
 date: '2024-12-15'
 tags:
 - causal-inference
+- quasi-experiments
 - fun-with-data
+- r
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2024-12-15-brexit-uk-eurozone/
 ---
 
@@ -18,7 +21,7 @@ For the analysis, I looked at the combined GDP of 20 eurozone countries from 200
 
 </div>
 
-To my surprise, the results for the eurozone countries contrast pretty starkly with those for the UK (see the charts above). There doesn’t seem to be strong evidence of a significant negative impact from Brexit on eurozone GDP. Of course, this is just one facet of Brexit’s potential effects. There may be many other consequences - beyond what GDP metrics reveal - that apply to the eurozone as well. Still, it’s interesting to observe such a stark difference using the same type of data and methodology. 
+To my surprise, the results for the eurozone countries contrast pretty starkly with those for the UK (see the charts above). There doesn’t seem to be strong evidence of a significant negative impact from Brexit on eurozone GDP. Of course, this is just one facet of Brexit’s potential effects. There may be many other consequences - beyond what GDP metrics reveal - that apply to the eurozone as well. Still, it’s interesting to observe such a stark difference using the same type of data and methodology.
 
 Maybe it reflects what we often see in personal relationships: divorce usually affects both sides, but the costs are only rarely distributed equally and/or in the same ways 🤔
 

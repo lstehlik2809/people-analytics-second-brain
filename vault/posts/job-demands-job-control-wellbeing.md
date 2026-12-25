@@ -5,6 +5,7 @@ date: '2023-11-18'
 tags:
 - well-being
 - meta-analysis
+- bayesian-statistics
 original: https://blog-about-people-analytics.netlify.app/posts/2023-11-18-job-demands-job-control-wellbeing/
 ---
 
@@ -18,7 +19,7 @@ As you can see from the table below, the data provided strong evidence for the a
 
 </div>
 
-At the same time, however, the authors themselves emphasize that “*[these] findings do not suggest that job demands and job control are not important work design features when considering the well-being of workers. Their direct effects on worker well-being are well-established in past research.*” 
+At the same time, however, the authors themselves emphasize that “*[these] findings do not suggest that job demands and job control are not important work design features when considering the well-being of workers. Their direct effects on worker well-being are well-established in past research.*”
 
 “*The important conclusion of [the] study is that increased job control cannot offset the deleterious impact that high workloads have on workers. [This means that assuming] that employee well-being is a priority, workload should be restricted irrespective of the positive benefits of increasing employee control.*”
 

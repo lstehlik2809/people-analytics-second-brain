@@ -3,11 +3,8 @@ title: People may signal their exit intentions not only by their actions but als
 description: A brief reflection on one of the predictors of voluntary employee attrition.
 date: '2024-08-29'
 tags:
-- web-apps
 - employee-turnover
 - employee-survey
-- survey-participation
-- predictive-analytics
 original: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-survey-participation-and-attrition-prediction/
 ---
 
@@ -36,10 +33,10 @@ Have you noticed any other forms of inaction that might predict an intention to 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
-- [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
+- [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
-- [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
+- [[managerial-quality|Unexpected protective effect of having a good manager?]]
 <!-- RELATED:END -->
 
 ---

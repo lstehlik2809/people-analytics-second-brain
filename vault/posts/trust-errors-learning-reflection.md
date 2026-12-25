@@ -4,6 +4,7 @@ description: A short rant-ish post about trust, mistakes, and knowing when to st
 date: '2025-09-09'
 tags:
 - statistics
+- critical-thinking
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-trust-errors-learning-reflection/
 ---
 
@@ -26,8 +27,8 @@ P.S. This rant-ish post was prompted by my recent reading on causal inference, w
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
+- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
-- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---

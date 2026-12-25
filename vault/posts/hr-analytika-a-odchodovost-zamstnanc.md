@@ -3,10 +3,11 @@ title: HR analytika a odchodovost zaměstnanců
 description: Které faktory přispívají k odchodovosti zaměstnanců a u kterých konkrétních zaměstnanců je zvýšené riziko, že firmu během několika příštích měsíců opustí? Na tyto otázky se čím dál tím více firem snaží odpovědět pomocí analýzy dat o svých vlastních zaměstnancích. V tomto článku se prostřednictvím analytického nástroje R a interaktivního dashboardu podíváme, jak může být tento druh HR analytického projektu pro firmy užitečný.
 date: '2018-10-14'
 tags:
-- web-apps
 - employee-turnover
-- evidence-based-management
+- machine-learning
 - dashboards
+- people-analytics-practice
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2018-10-14-hr-analytika-a-odchodovost-zamstnanc/
 ---
 
@@ -157,8 +158,8 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
 - [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
-- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 
 ---

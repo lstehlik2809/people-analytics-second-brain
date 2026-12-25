@@ -3,10 +3,11 @@ title: 'The Triple-Filter Test: How to prioritize HR interventions with panel da
 description: About a data-driven framework for prioritizing HR interventions with limited budget.
 date: '2026-02-12'
 tags:
-- evidence-based-management
-- panel-data
 - employee-survey
+- longitudinal-data
 - causal-inference
+- structural-equation-modeling
+- evidence-based-management
 original: https://blog-about-people-analytics.netlify.app/posts/2026-02-12-the-triple-filter-test/
 ---
 
@@ -22,7 +23,7 @@ As People Analytics practitioners, we’re often asked: “*Which lever should w
 
 Here’s the approach I’m experimenting with: applying a triple filter to every relevant survey variable before recommending action.
 
-### 1) The Asymmetry Test (The “Direction” Filter) 
+### 1) The Asymmetry Test (The “Direction” Filter)
 We should prioritize levers where the effect from the Lever in period 1 to the Outcome in period 2 is meaningfully stronger than the reverse. But I don’t treat this as a simple yes/no gate. The degree of asymmetry can be used as a weighting signal: a lever with a moderate effect but strong directional dominance can outrank one with a larger effect that appears equally bidirectional.
 
 The Logic: If “Manager Support” this quarter predicts next quarter’s “Productivity” more than the reverse pathway does, that pattern is more consistent with a directional influence in the within-person dynamics - and it may be a better candidate for intervention testing.
@@ -30,14 +31,14 @@ Important Caveat: Asymmetry is suggestive, not definitive. Time-varying confound
 
 The Goal: Stop over-investing in ambiguous feedback loops where the direction is unclear, and rank the candidates you do find by how strongly directional the within-person dynamics appear.
 
-### 2) The Malleability Filter (The “Inertia vs. Flux” Filter) 
+### 2) The Malleability Filter (The “Inertia vs. Flux” Filter)
 In RI-CLPM, we separate stable differences across people/contexts (the between-person component) from within-person fluctuations over time (the part that moves relative to someone’s own baseline). The ratio of within-person variance to total variance tells us how much of a variable’s movement is actually “in play” for change efforts.
 
 The Logic: If most variance in a variable sits in the stable component, we have evidence of Contextual Inertia. This often reflects stable structural factors like personality, role design, team composition, manager assignment, or baseline culture. The key point is: individual training is often the wrong tool when the signal is dominated by Contextual Inertia.
 
 The Goal: Avoid spending intervention budget on variables where the "system" creates too much drag for individual-level programs to succeed. This filter answers: Is there enough within-person signal to work with - or are we fighting structural gravity?
 
-### 3) The Autoregressive Check (The “Lift vs. Maintenance” Filter) 
+### 3) The Autoregressive Check (The “Lift vs. Maintenance” Filter)
 This filter goes one level deeper: of the within-person fluctuation that exists, how strongly does it carry forward from year to year?
 
 The Logic: Autoregression tells you the intervention economics (stickiness).
@@ -63,8 +64,8 @@ In some cases, the fix is Who: “Hire for this trait” or “Staff for this mi
 ## Related notes
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 - [[importance-vs-satisfaction|Before weighting employee priorities, test what the rating actually means]]
-- [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
 <!-- RELATED:END -->
 

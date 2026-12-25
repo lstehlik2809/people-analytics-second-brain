@@ -3,8 +3,10 @@ title: Strength-based development and power-law vs. normal distribution of perfo
 description: Does a power-law distribution of performance, as opposed to a normal distribution, support the concept of strength-based development?
 date: '2024-01-02'
 tags:
-- performance-management
+- job-performance
 - learning-and-development
+- statistics
+- simulation
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2024-01-02-strength-based-development-and-distributions/
 ---

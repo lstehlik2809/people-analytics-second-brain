@@ -3,8 +3,8 @@ title: Stop. Start. Continue.
 description: A brief, year-end reflection on the 'what,' 'why,' and 'how' behind our personal growth journeys.
 date: '2024-12-30'
 tags:
-- goal-setting
-- learning-and-development
+- motivation
+- behavioral-science
 - fun-with-data
 original: https://blog-about-people-analytics.netlify.app/posts/2024-12-30-new-years-resolution/
 ---
@@ -31,9 +31,9 @@ More importantly, whatever stops, starts, and continues make it onto your New Ye
 ## Related notes
 - [[start-stop-continue-feedback|Do we give more "Try This", "Knock It Off", or "Keep It Up" recommendations in 360-degree feedback?]]
 - [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
+- [[goal-setting|Do high-low range goals aid in maintaining motivation over time?]]
+- [[matthew-effect-and-success-stories|Luck, cutoffs, and the stories we tell about success]]
 - [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 <!-- RELATED:END -->
 
 ---

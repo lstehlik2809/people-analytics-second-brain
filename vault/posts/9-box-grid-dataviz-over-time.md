@@ -4,7 +4,8 @@ description: Crowdsourcing ideas for effective ways to visualize talent moves in
 date: '2025-08-20'
 tags:
 - data-visualization
-- hr-management
+- performance-management
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-08-20-9-box-grid-dataviz-over-time/
 ---
 

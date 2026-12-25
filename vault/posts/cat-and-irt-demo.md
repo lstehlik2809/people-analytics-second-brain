@@ -3,10 +3,10 @@ title: An interactive demo of Computerized Adaptive Testing
 description: Sharing a byproduct of my recent efforts to learn Streamlit—an interactive demo that might be useful for anyone teaching psychometrics or simply curious about how modern psychometrics (relatively speaking 😉) works.
 date: '2025-06-02'
 tags:
-- web-apps
 - psychometrics
 - bayesian-statistics
-- adaptive-methods
+- teaching-tools
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2025-06-02-cat-and-irt-demo/
 ---
 

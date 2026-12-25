@@ -4,7 +4,8 @@ description: Slack and other instant messaging platforms can be both a blessing 
 date: '2023-02-09'
 tags:
 - communication
-- evidence-based-management
+- collaboration
+- hr-metrics
 original: https://blog-about-people-analytics.netlify.app/posts/2023-02-09-slack-best-practices/
 ---
 
@@ -20,7 +21,7 @@ Specific numbers can be attached to some of these best practices to help teams a
 6. **Inactive channels:** Non-archived channels that show no activity are just clutter that makes it difficult to navigate and collaborate on the chat platform.
 7. **Transparency:** Direct and group messages have their place in chat, especially when discussing sensitive issues or when trying to avoid spamming other employees. However, when majority of chat communication occurs in direct and group messages, there is a higher risk that information important for task alignment, problem-solving, or decision will be hidden in them and out of view from relevant people.
 
-![](./slack-best-practices/metrics.png) 
+![](./slack-best-practices/metrics.png)
 
 Would you add some other best practices for IM that have worked well for you and that would make sense to measure?
 

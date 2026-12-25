@@ -4,9 +4,8 @@ description: I asked GenAI to write a hypothetical continuation from a paywalled
 date: '2026-12-14'
 tags:
 - generative-ai
-- human-ai-interaction
-- behavioral-science
 - ai-ethics
+- behavioral-science
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-14-paying-to-peek-behind-a-paywall/
 ---
 
@@ -334,10 +333,10 @@ Paní v červeném kabátě už mezitím odešla z obchodu.
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
-- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[trust-errors-learning-reflection|When to forgive, when to close the book]]
+- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
+- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 <!-- RELATED:END -->
 
 ---

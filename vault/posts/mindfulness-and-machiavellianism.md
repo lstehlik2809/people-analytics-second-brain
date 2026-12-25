@@ -3,11 +3,10 @@ title: Wow, even mindfulness might have some “contraindications” 😯
 description: '...at least when it’s used at work…'
 date: '2026-11-24'
 tags:
-- personality
 - well-being
+- personality
 - experiments
 - causal-inference
-- mindfulness
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-24-mindfulness-and-machiavellianism/
 ---
 
@@ -35,7 +34,7 @@ Link to the paper 👉 [The Dark Side of Mindfulness at Work](https://link.sprin
 - [[mindfulness-and-objectivity|Another positive effect of mindfulness meditation on the horizon?]]
 - [[how-personality-risks-co-occur|How personality risks co-occur?]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
+- [[job-demands-job-control-wellbeing|Surprising finding on the impact of job demands and control on workers’ well-being]]
 <!-- RELATED:END -->
 
 ---

@@ -6,7 +6,8 @@ tags:
 - machine-learning
 - multilevel-modeling
 - causal-inference
-- predictive-analytics
+- double-machine-learning
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2026-03-23-mixed-level-ml/
 ---
 
@@ -202,7 +203,7 @@ print(merf_model.get_bhat_history_df().tail())
 
 ## Cluster-Aware Causal ML
 
-The hardest problem in People Analytics is usually causal: for example, estimating the effect of a leadership intervention. Standard ML is not enough here. It must be harnessed in a specialized way, as in the Double Machine Learning (DML) framework, for example. 
+The hardest problem in People Analytics is usually causal: for example, estimating the effect of a leadership intervention. Standard ML is not enough here. It must be harnessed in a specialized way, as in the Double Machine Learning (DML) framework, for example.
 
 DML helps by residualizing both the treatment (\(T\)) and the outcome (\(Y\)) using flexible nuisance models. However, with hierarchical data, those nuisance models and the sample-splitting strategy should respect the cluster structure. The final inference step should also account for within-cluster dependence so that standard errors and p-values are better calibrated.
 

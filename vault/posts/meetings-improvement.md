@@ -8,7 +8,7 @@ tags:
 original: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-meetings-improvement/
 ---
 
-In my [last post](https://blog-about-people-analytics.netlify.app/posts/2023-02-08-ineffective-meetings/) I outlined the reasons why people think the meetings they attend are in/effective. Let's now look at what they suggest can be done to improve the effectiveness of meetings. Who knows, maybe in these recommendations you'll find an alternative to canceling most internal meetings like they did at [Shopify](https://fortune.com/2023/01/03/shopify-cutting-meetings-worker-productivity/). 
+In my [last post](https://blog-about-people-analytics.netlify.app/posts/2023-02-08-ineffective-meetings/) I outlined the reasons why people think the meetings they attend are in/effective. Let's now look at what they suggest can be done to improve the effectiveness of meetings. Who knows, maybe in these recommendations you'll find an alternative to canceling most internal meetings like they did at [Shopify](https://fortune.com/2023/01/03/shopify-cutting-meetings-worker-productivity/).
 
 The list below is again based on [Geimer et al.’s 2015 paper](https://www.sciencedirect.com/science/article/abs/pii/S0148296315000879) “Meetings at work: Perceived effectiveness and recommended improvements”.
 

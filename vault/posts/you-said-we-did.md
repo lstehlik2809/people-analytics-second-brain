@@ -4,13 +4,9 @@ description: A brief look at whether perceived responsiveness to employee feedba
 date: '2026-07-07'
 tags:
 - employee-survey
-- employee-engagement
-- employee-experience
-- employee-listening
-- survey-participation
+- engagement-and-satisfaction
 - regression-analysis
 - psychometrics
-- statistics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-07-07-you-said-we-did/
 ---
 
@@ -67,8 +63,8 @@ Curious if anyone has done a similar exercise, and with what results.
 - [[importance-vs-satisfaction|Before weighting employee priorities, test what the rating actually means]]
 - [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
+- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[psw-and-selection-bias-in-employee-surveys|How to analyze employee survey results with less (selection) bias?]]
 <!-- RELATED:END -->
 
 ---

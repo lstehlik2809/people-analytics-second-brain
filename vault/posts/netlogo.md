@@ -4,13 +4,13 @@ description: An example of how to get a better understanding of various complex 
 date: '2024-04-28'
 tags:
 - simulation
-- learning-and-development
+- teaching-tools
 original: https://blog-about-people-analytics.netlify.app/posts/2024-04-28-netlogo/
 ---
 
 Recently, my 10-year-old son came across the concept of the [exploration vs. exploitation dilemma](https://en.wikipedia.org/wiki/Exploration-exploitation_dilemma) in one of his popular science books and asked me to help him understand it.
 
-I got quite sweaty in explaining it before I remembered [NetLogo](https://ccl.northwestern.edu/netlogo/), which contains a series of pre-programmed simulations of various multi-agent systems and emergent phenomena. 
+I got quite sweaty in explaining it before I remembered [NetLogo](https://ccl.northwestern.edu/netlogo/), which contains a series of pre-programmed simulations of various multi-agent systems and emergent phenomena.
 
 One of them shows how this particular dilemma is solved by a colony of ants foraging for food using a very simple but effective system of rules:  
 
@@ -36,9 +36,9 @@ Btw, I can't wait for my son to stumble upon the topic of how order can arise wi
 ## Related notes
 - [[dunning-kruger-effect-simulation|Making abstract ideas digestible with knobs and sliders]]
 - [[bayesian-belief-updating|A visual introduction to Bayesian belief updating]]
-- [[exploration-vs-exploitation-tradeoff|Exploration vs. Exploitation trade-off in our calendars]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
 <!-- RELATED:END -->
 
 ---

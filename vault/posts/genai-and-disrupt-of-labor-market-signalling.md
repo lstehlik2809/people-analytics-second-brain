@@ -3,17 +3,16 @@ title: 'Making talk cheap: How GenAI may disrupt labor-market signalling'
 description: 'About a super interesting recent study by Silbert & Galdin (2025) - "Making Talk Cheap: Generative AI and Labor Market Signaling" - that examines how LLMs are altering the economics of hiring.'
 date: '2025-11-06'
 tags:
-- ai
 - generative-ai
+- recruitment-and-selection
 - labor-economics
-- future-of-work
-- human-ai-interaction
+- ai-at-work
 original: https://blog-about-people-analytics.netlify.app/posts/2025-11-06-genai-and-disrupt-of-labor-market-signalling/
 ---
 
 Historically, written communication served as a costly signal of competence. Producing a tailored proposal required effort, skill and relevance, and employers used this as a cue of ability. With LLMs, that cost has basically dropped to zero, which might weaken the signal it used to carry.
 
-That this may already be happening - at least in some parts of the job market - is supported by the results of a super interesting [study  by Silbert & Galdin (2025)](https://jesse-silbert.github.io/website/silbert_jmp.pdf) - “*Making Talk Cheap: Generative AI and Labor Market Signaling*” -, which focuses on coding-related freelance jobs on a major digital labor platform ([*Freelancer.com*](https://www.freelancer.com/)). 
+That this may already be happening - at least in some parts of the job market - is supported by the results of a super interesting [study  by Silbert & Galdin (2025)](https://jesse-silbert.github.io/website/silbert_jmp.pdf) - “*Making Talk Cheap: Generative AI and Labor Market Signaling*” -, which focuses on coding-related freelance jobs on a major digital labor platform ([*Freelancer.com*](https://www.freelancer.com/)).
 
 The authors observe that before widespread LLM adoption, employers paid a premium for more customised applications. After the rollout of AI-writing tools, that premium disappeared - writing quality generally increased and no longer differentiated good and bad candidates, as measured by actual job performance and completion outcomes.
 
@@ -32,11 +31,11 @@ There are obvious limitations - the study focuses on one platform and one type o
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[github-copilot-and-junior-technical-hiring|Impact of GitHub Copilot on junior technical hiring]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 <!-- RELATED:END -->
 
 ---

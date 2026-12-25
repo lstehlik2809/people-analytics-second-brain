@@ -4,9 +4,10 @@ description: What's the link between the HRM value chain and structural equation
 date: '2023-02-08'
 tags:
 - hr-management
-- people-analytics-practice
 - structural-equation-modeling
+- business-outcomes
 - bayesian-statistics
+- people-analytics-practice
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-hrm-value-chain-and-sem/
 ---
@@ -469,10 +470,10 @@ Finally, let's breathe some life into the dry numbers by watching a short clip f
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[value-added-modeling|Goals saved above expected… for managers?]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
+- [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
 <!-- RELATED:END -->
 
 ---

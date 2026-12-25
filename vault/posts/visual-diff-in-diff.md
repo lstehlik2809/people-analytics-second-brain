@@ -3,11 +3,11 @@ title: Causal insights with no code?
 description: Causal insights without writing a single line of code? Well… maybe. In this post, I walk through how a simplified, visual version of a method called difference-in-differences can help you better understand cause and effect—even if you're not a data scientist. Using just a BI tool and some domain knowledge, you can sometimes identify meaningful patterns that suggest whether a policy or change truly made a difference. It's not perfect, and it won't replace rigorous analysis—but in the right context, it can be a surprisingly useful starting point.
 date: '2025-04-15'
 tags:
-- data-science
 - causal-inference
-- difference-in-differences
-- evidence-based-management
+- quasi-experiments
 - impact-evaluation
+- dashboards
+- employee-turnover
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-15-visual-diff-in-diff/
 ---
 
@@ -34,10 +34,10 @@ What do you think? Could this be a useful piece of the puzzle in boosting data l
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
 - [[app-piloting-and-dif|Estimating the impact of a new business app by piloting & method of difference-in-differences]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
+- [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 <!-- RELATED:END -->
 
 ---

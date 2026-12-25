@@ -5,6 +5,8 @@ date: '2022-01-18'
 tags:
 - statistics
 - cognitive-science
+- communication
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-01-18-probability-words/
 ---
 

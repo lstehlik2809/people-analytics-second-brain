@@ -4,10 +4,9 @@ description: Exploring whether TFMs can make predictive People Analytics easier 
 date: '2026-11-24'
 tags:
 - machine-learning
-- ai
-- predictive-analytics
-- web-apps
 - employee-turnover
+- people-analytics-practice
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-24-tabular-foundation-models-in-people-analytics/
 ---
 
@@ -51,8 +50,8 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 <!-- RELATED:END -->
 
 ---

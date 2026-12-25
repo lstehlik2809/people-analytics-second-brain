@@ -4,8 +4,9 @@ description: A possible alternative to a "full" RCT in People Analytics.
 date: '2026-03-12'
 tags:
 - causal-inference
-- experiments
+- quasi-experiments
 - impact-evaluation
+- experiments
 original: https://blog-about-people-analytics.netlify.app/posts/2026-03-12-encouragement-design-and-ivs/
 ---
 

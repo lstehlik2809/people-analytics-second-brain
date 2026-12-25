@@ -3,18 +3,19 @@ title: Want to maximize your impact as a leader?
 description: Forget the CEO chair and become a sports coach or a politician in an autocracy instead 🙃
 date: '2025-08-21'
 tags:
-- leadership
+- leadership-and-management
 - causal-inference
+- business-outcomes
 original: https://blog-about-people-analytics.netlify.app/posts/2025-08-21-impact-of-leaders/
 ---
 
 At least, that’s the somewhat unexpected takeaway from a [2021 study by Berry & Fowler](https://www.science.org/doi/10.1126/sciadv.abe3404) who found that…
 
 * sports coaches in football, basketball, baseball, and hockey have the largest measurable effects on their teams’ outcomes (wins, points scored, defensive records, etc.);
-* political leaders in autocracies and transitional regimes can significantly shape economic growth; at the subnational level, U.S. governors influence state finances and crime rates but not broader economic outcomes like income or employment; U.S. mayors, however, showed no detectable effect on their city's economy, public finances, or crime rates; and 
-* CEOs show surprisingly little systematic influence on their organizations' performance, with the study finding no statistically significant effects for eight out of the nine firm outcomes it tested. 
+* political leaders in autocracies and transitional regimes can significantly shape economic growth; at the subnational level, U.S. governors influence state finances and crime rates but not broader economic outcomes like income or employment; U.S. mayors, however, showed no detectable effect on their city's economy, public finances, or crime rates; and
+* CEOs show surprisingly little systematic influence on their organizations' performance, with the study finding no statistically significant effects for eight out of the nine firm outcomes it tested.
 
-The authors suggest these patterns may arise because the clarity of goals and direct impact of decisions in sports make coaching influence highly visible, while in politics the strength of institutions matters: in democracies, good institutions constrain leaders and reduce differences between them, but in autocracies or transitional regimes, individual leaders have more room to shape outcomes. In business, meanwhile, the lack of measurable CEO effects could be explained by institutional constraints, homogeneous selection of highly capable candidates, and strong external factors (like markets and industry cycles) that swamp individual leadership differences. 
+The authors suggest these patterns may arise because the clarity of goals and direct impact of decisions in sports make coaching influence highly visible, while in politics the strength of institutions matters: in democracies, good institutions constrain leaders and reduce differences between them, but in autocracies or transitional regimes, individual leaders have more room to shape outcomes. In business, meanwhile, the lack of measurable CEO effects could be explained by institutional constraints, homogeneous selection of highly capable candidates, and strong external factors (like markets and industry cycles) that swamp individual leadership differences.
 
 Curious whether the findings for CEOs would hold if the analysis went beyond large, established firms with professional executives to also include start/scale-ups, where leadership might matter more given fewer institutional constraints, less mature organizational routines, and greater dependence on founders’ decisions.
 
@@ -36,8 +37,8 @@ I wonder if anyone in the people analytics space has tried applying this method 
 ## Related notes
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[manager-effect-lab|Good manager or lucky team?]]
-- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
+- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 <!-- RELATED:END -->
 

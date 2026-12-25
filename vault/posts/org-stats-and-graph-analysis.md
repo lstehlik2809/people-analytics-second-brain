@@ -3,7 +3,9 @@ title: 'A graph approach to reporting structures: stop wrestling recursion'
 description: About a cleaner, faster way to compute some org metrics.
 date: '2025-10-31'
 tags:
+- organizational-design
 - network-analysis
+- hr-metrics
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2025-10-31-org-stats-and-graph-analysis/
 ---

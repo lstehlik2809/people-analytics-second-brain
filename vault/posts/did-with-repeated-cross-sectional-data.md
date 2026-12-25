@@ -4,11 +4,11 @@ description: Why our new pulse architecture isn't a methodological downgrade, an
 date: '2026-04-15'
 tags:
 - causal-inference
-- panel-data
-- employee-survey
-- difference-in-differences
+- quasi-experiments
 - double-machine-learning
+- employee-survey
 - impact-evaluation
+- longitudinal-data
 original: https://blog-about-people-analytics.netlify.app/posts/2026-04-15-did-with-repeated-cross-sectional-data/
 ---
 

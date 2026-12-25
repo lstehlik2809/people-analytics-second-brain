@@ -3,8 +3,9 @@ title: Biases introduced by video backgrounds during video interviews
 description: Every tool used for employee selection introduces its own potential biases into the process. This holds true also for video interviews, which have become increasingly popular among recruiters in recent years.
 date: '2024-02-15'
 tags:
-- employee-selection
+- recruitment-and-selection
 - cognitive-biases
+- experiments
 original: https://blog-about-people-analytics.netlify.app/posts/2024-02-15-video-interviews-and-biases/
 ---
 
@@ -31,7 +32,7 @@ These results suggest that standardizing video backgrounds during virtual interv
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
 - [[analytical-choices-and-variability|How variations in analytic choices affect results?]]
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
-- [[self-selection-and-proxy-measures|When self-selected behavior is a blessing, not a headache]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 
 ---

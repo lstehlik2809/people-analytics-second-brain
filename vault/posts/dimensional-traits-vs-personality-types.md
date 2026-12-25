@@ -3,12 +3,12 @@ title: Dimensional Traits vs. Personality Types
 description: Sharing an interactive dataviz showing why cramming the complexity of personality into a few types just doesn’t work.
 date: '2025-09-09'
 tags:
-- web-apps
 - personality
 - big-five
-- machine-learning
-- psychometrics
 - data-visualization
+- teaching-tools
+- machine-learning
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-dimensional-traits-vs-personality-types/
 ---
 
@@ -29,8 +29,8 @@ If you find it useful for your teaching or training, check out the dataviz [here
 - [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
 - [[team-maps|Experiencing and seeing team similarities and differences]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
-- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
+- [[personality-and-body-language|Personality in motion: body language and the Big Five]]
 <!-- RELATED:END -->
 
 ---

@@ -3,12 +3,11 @@ title: The Big Five and different ways of succeeding
 description: See how your Big Five traits compare with 10 different success profiles from a large meta-analysis.
 date: '2026-09-07'
 tags:
-- web-apps
 - personality
 - big-five
 - meta-analysis
 - career-development
-- psychometrics
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-07-life-success-personality-profiles/
 ---
 
@@ -74,7 +73,7 @@ I’d treat it as something useful for reflection and conversation, rather than 
 - [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
-- [[collaboration-and-personality|Collaboration and personality]]
+- [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[personality-frameworks-contest|A showdown between the Big Five, Enneagram, MBTI, and astrology]]
 <!-- RELATED:END -->
 

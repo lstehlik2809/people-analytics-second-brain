@@ -4,8 +4,9 @@ description: '☀️ As many of us now take a summer break to recharge and boost
 date: '2025-07-31'
 tags:
 - well-being
-- psychology
 - causal-inference
+- longitudinal-data
+- labor-economics
 original: https://blog-about-people-analytics.netlify.app/posts/2025-07-31-happiness-and-income/
 ---
 
@@ -21,9 +22,9 @@ The authors used several methodological tweaks to get as close as possible to ma
 
 And here are their key findings:
 
-* **Happiness provides a direct financial edge:** When comparing siblings, a one-standard-deviation increase in an individual's life satisfaction at age 22 boosted their earnings at age 29 by 6%. 
+* **Happiness provides a direct financial edge:** When comparing siblings, a one-standard-deviation increase in an individual's life satisfaction at age 22 boosted their earnings at age 29 by 6%.
 * **The monetary value is substantial:** A single-point increase in life satisfaction (on a 5-point scale) translated into nearly $4,000 more in annual income compared to a less happy sibling, even after accounting for other factors.
-* **Happiness works through multiple pathways:** Significant indirect/mediating pathways include a higher probability of obtaining a college degree, getting hired and promoted, having higher degrees of optimism and extraversion, and less neuroticism. Collectively, these factors explain a massive 68-78% of the total effect. 
+* **Happiness works through multiple pathways:** Significant indirect/mediating pathways include a higher probability of obtaining a college degree, getting hired and promoted, having higher degrees of optimism and extraversion, and less neuroticism. Collectively, these factors explain a massive 68-78% of the total effect.
 
 <div style="text-align:center">
 
@@ -40,8 +41,8 @@ These results thus suggest that happiness isn’t merely a byproduct of financia
 - [[systematic-review-of-happiness-interventions|What actually makes us happier?]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
-- [[expressive-differences-around-the-world|Adjusting priors on your “emotional radar” for smoother cross-cultural encounters]]
 - [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
+- [[expressive-differences-around-the-world|Adjusting priors on your “emotional radar” for smoother cross-cultural encounters]]
 <!-- RELATED:END -->
 
 ---

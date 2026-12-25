@@ -4,10 +4,9 @@ description: How did GPT-4 perform in the knowledge test of evidence-based HRM p
 date: '2023-05-01'
 tags:
 - generative-ai
-- ai
 - evidence-based-management
 - hr-management
-- people-management
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-05-01-gpt4-and-e-b-hrm-practices/
 ---
 
@@ -62,10 +61,10 @@ P.S. I didn't test the reliability of GPT-4's responses, nor did I set its tempe
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[evidence-based-hrm-knowledge-test-results|Evaluation of the results of the evidence-based HRM knowledge test]]
-- [[evidence-based-hrm-knowledge-test|Evidence-based HRM knowledge test]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[evidence-based-hrm-knowledge-test|Evidence-based HRM knowledge test]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---

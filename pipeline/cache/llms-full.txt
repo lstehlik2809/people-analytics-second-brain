@@ -7,7 +7,7 @@ Source: https://lstehlik2809.github.io/people-analytics-second-brain | Author: L
 # Night Shift: A People Analytics Escape Room
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/night-shift
 Date: 2026-12-15
-Tags: web-apps, people-analytics-practice, employee-turnover, decision-making, critical-thinking, causal-inference, generative-ai, fun-with-data
+Tags: people-analytics-practice, critical-thinking, decision-making, employee-turnover, teaching-tools, web-apps, fun-with-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-12-15-night-shift/
 
 As part of my exploration of the capabilities of OpenAI's new ChatGPT Astra 6.3, I created a lightweight digital version of a People Analytics escape room game.
@@ -39,7 +39,7 @@ Enjoy!
 # Paying to peek behind a paywall
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/paying-to-peek-behind-a-paywall
 Date: 2026-12-14
-Tags: generative-ai, human-ai-interaction, behavioral-science, ai-ethics
+Tags: generative-ai, ai-ethics, behavioral-science
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-12-14-paying-to-peek-behind-a-paywall/
 
 <figure>
@@ -372,7 +372,7 @@ Paní v červeném kabátě už mezitím odešla z obchodu.
 # I asked AI if a paper was solid. Then I asked it to run the numbers.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-agent-personality-pairing
 Date: 2026-12-10
-Tags: agentic-ai, human-ai-interaction, personality, bayesian-statistics, open-science
+Tags: agentic-ai, generative-ai, human-ai-interaction, personality, big-five, bayesian-statistics, research-methods
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-12-10-ai-agent-personality-pairing/
 
 > **An experiment, with a grain of salt.** This post was produced end to end by AI, including the reanalysis, code, charts, writing, and publication. I set the direction and added a few instructions along the way, but **the work has not undergone a thorough human review**. Checks by other AI agents do not replace that. Please treat the analysis and conclusions as provisional.
@@ -450,7 +450,7 @@ Read the <a href="https://blog-about-people-analytics.netlify.app/posts/2026-12-
 # People Analytics that comes to you
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-that-comes-to-you
 Date: 2026-12-08
-Tags: web-apps, people-analytics-practice, agentic-ai, people-management, employee-experience, evidence-based-management, human-ai-interaction, ai-ethics
+Tags: agentic-ai, generative-ai, leadership-and-management, ai-ethics, people-analytics-practice, human-ai-interaction, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-12-08-people-analytics-that-comes-to-you/
 
 Like many of you, I've spent the last month or so experimenting with various proactive AI agents - Grok, Dots, and the like. They run in the background and every now and then send me a tip, a hint or a warning that's supposed to make my life a bit better. Some of it was useful, some less so 🙂
@@ -492,7 +492,7 @@ P.S. Some company networks block new websites like this one. If signing up fails
 # Most HR dashboards shouldn't be built.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/most-hr-dashboards-shouldnt-be-built
 Date: 2026-12-03
-Tags: people-analytics, dashboards, data-visualization, workforce-planning, bayesian-statistics, web-apps
+Tags: dashboards, data-visualization, bayesian-statistics, time-series, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-12-03-most-hr-dashboards-shouldnt-be-built/
 
 He also says [what a dashboard needs if you build one anyway](https://andrewmarritt.substack.com/p/what-to-do-when-you-have-to-build): a routine around it (a meeting, an owner and a defined response), control limits so people don't react to noise, forecasts shown only as a band, and a sentence on each chart saying what it shows. An LLM can write that sentence, but only if the numbers come from code, the uncertainty is stated, the text is labelled as machine-written, and you test whether it changes decisions.
@@ -541,7 +541,7 @@ P.S. Thanks, Andrew, for writing (again) a great and very educative series. It c
 # Impact of GitHub Copilot on junior technical hiring
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/github-copilot-and-junior-technical-hiring
 Date: 2026-11-29
-Tags: ai-at-work, generative-ai, labor-economics, causal-inference, impact-evaluation
+Tags: ai-at-work, generative-ai, labor-economics, causal-inference, quasi-experiments, recruitment-and-selection
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-29-github-copilot-and-junior-technical-hiring/
 
 Lindsey Raymond and Eleanor Wiske Dillon studied 5,414 multinationals. They used the date of each firm’s first scheduled GitHub contract review after Copilot’s enterprise launch as an instrument for adoption. Review dates were set before Copilot launched, and firms with earlier and later reviews had similar hiring trends beforehand. A year after a review, firms were about 20 percentage points more likely to have adopted Copilot than those still waiting for theirs.
@@ -572,7 +572,7 @@ Figure from Raymond &amp; Dillon (2026), <cite>AI-Assisted Programming and Labor
 # Wow, even mindfulness might have some “contraindications” 😯
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/mindfulness-and-machiavellianism
 Date: 2026-11-24
-Tags: personality, well-being, experiments, causal-inference, mindfulness
+Tags: well-being, personality, experiments, causal-inference
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-24-mindfulness-and-machiavellianism/
 
 Not an expert on mindfulness, especially in an org context. Most of what I’ve read about it has focused on the benefits, like [being less likely to avoid uncomfortable information](https://blog-about-people-analytics.netlify.app/posts/2023-06-05-mindfulness-and-objectivity/). So this particular finding caught me by surprise.
@@ -602,7 +602,7 @@ Link to the paper 👉 [The Dark Side of Mindfulness at Work](https://link.sprin
 # Tabular Foundation Models in People Analytics?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/tabular-foundation-models-in-people-analytics
 Date: 2026-11-24
-Tags: machine-learning, ai, predictive-analytics, web-apps, employee-turnover
+Tags: machine-learning, employee-turnover, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-24-tabular-foundation-models-in-people-analytics/
 
 I’ve been seeing papers and posts about tabular foundation models (TFMs) for a while. They sounded interesting, but that was about as far as I got.
@@ -649,7 +649,7 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 # Personality in motion: body language and the Big Five
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-and-body-language
 Date: 2026-11-22
-Tags: personality, big-five, meta-analysis, web-apps, data-visualization
+Tags: personality, big-five, meta-analysis, communication, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-22-personality-and-body-language/
 
 Recently, I came across an interesting piece of research via a [Minerva Psychology post](https://lnkd.in/p/dxuvsZbZ) about how personality is linked to body language, and how well people’s intuitive theories match the empirical findings in this area.
@@ -676,7 +676,7 @@ S
 # Querying a people graph: where graphs add value
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-graph-query-demo
 Date: 2026-11-19
-Tags: network-analysis, skills, career-development, people-analytics-practice, web-apps, data-visualization, agentic-ai
+Tags: network-analysis, skills, career-development, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-19-people-graph-query-demo/
 
 What does querying a people graph actually look like?
@@ -702,7 +702,7 @@ If you’re thinking about where a graph could fit your own people analytics use
 # AI implementation at work: worker preferences for task changes
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-at-work-worker-preferences
 Date: 2026-11-18
-Tags: employee-listening, human-ai-interaction, ai-at-work
+Tags: employee-survey, ai-at-work, human-ai-interaction, experiments
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-18-ai-at-work-worker-preferences/
 
 What if an employee survey asked you to pick between two versions of your own job?
@@ -736,7 +736,7 @@ P.S. I focused on the survey design here, but it struck me that the operators wh
 # A daily AI briefer for People Analytics
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-news-feed
 Date: 2026-11-14
-Tags: people-analytics-practice, agentic-ai, knowledge-management
+Tags: people-analytics-practice, knowledge-management, agentic-ai, generative-ai
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-13-people-analytics-news-feed/
 
 Recently, I’ve been experimenting with a daily AI briefer to help me stay on top of new research that might be relevant for People Analytics practice. I thought some of you might find it useful too, so I added a [News feed](https://blog-about-people-analytics.netlify.app/news) to my blog.
@@ -760,7 +760,7 @@ If you fancy making your own, give your reading list and a brief about what’s 
 # How many fewer people would have to quit for a retention pilot to pay for itself?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/retention-break-even
 Date: 2026-11-13
-Tags: bayesian-statistics, causal-inference, impact-evaluation, decision-analysis, employee-turnover
+Tags: bayesian-statistics, causal-inference, quasi-experiments, decision-making, impact-evaluation, employee-turnover
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-12-retention-break-even/
 
 Say you’ve piloted a retention programme in a handful of teams. Voluntary attrition was lower than in the comparison group, but the estimate was noisy and the result wasn’t statistically significant. The budget meeting is next week.
@@ -786,7 +786,7 @@ P.S. If you’d like to try this with people data, Andrew Marritt’s free onlin
 # Reading personality from a face, now in your browser
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/detecting-personality-in-the-face-app
 Date: 2026-11-11
-Tags: personality, big-five, web-apps, machine-learning, embeddings, generative-ai, fun-with-data, agentic-ai, validity, computer-vision, ai-ethics
+Tags: personality, big-five, computer-vision, validity, fun-with-data, ai-ethics, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-10-detecting-personality-in-the-face-app/
 
 Back in May 2025, I wrote about [a small experiment](https://blog-about-people-analytics.netlify.app/posts/2025-05-20-detecting-personality-in-the-face/): a Python script that compares your facial photo with composite faces of people scoring high and low on the Big Five traits (borrowed from [Little & Perrett, 2007](https://bpspsychub.onlinelibrary.wiley.com/doi/10.1348/000712606X109648)) and then guesses which side of each trait you fall on.
@@ -833,7 +833,7 @@ If you give it a shot, let me know how far off it was 😉
 # What does my face do in meetings?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/face-reader
 Date: 2026-11-11
-Tags: web-apps, meetings, fun-with-data, validity, computer-vision, ai-ethics
+Tags: computer-vision, meetings, validity, ai-ethics, fun-with-data, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-11-face-reader/
 
 Recently, I ran a small, fun “experiment” with my own facial expressions during a week of meetings.
@@ -871,7 +871,7 @@ Have fun!
 # Can observational estimates get close to randomized trial results?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/randomized-trial-vs-observational-estimates
 Date: 2026-11-09
-Tags: causal-inference, impact-evaluation, double-machine-learning, experiments, machine-learning, learning-and-development, labor-economics
+Tags: causal-inference, double-machine-learning, experiments, impact-evaluation, learning-and-development, labor-economics, machine-learning
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-09-randomized-trial-vs-observational-estimates/
 
 For job-training evaluations, the answer since [LaLonde (1986)](https://www.researchgate.net/publication/4900843_Evaluating_the_Econometric_Evaluations_of_Training_Programs_with_Experiment_Data) has mostly been “not really”. A new [preprint by Raj Chetty and colleagues](https://arxiv.org/abs/2611.03938) revisits this with U.S. tax records covering all adults and 37 randomized trials of 24 job-training and employment programs.
@@ -909,7 +909,7 @@ Has anyone benchmarked their observational estimates against an internal experim
 # Probability words: humans vs. AI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/probability-words-humans-vs-ai
 Date: 2026-11-03
-Tags: generative-ai, statistics, cognitive-science, communication
+Tags: generative-ai, cognitive-science, communication, statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-03-probability-words-humans-vs-ai/
 
 If you've been on LinkedIn lately, you've probably seen posts comparing the "random" numbers humans and AI pick between 1 and 10. The models often kept coming back to 7.
@@ -947,7 +947,7 @@ That consistency could be useful when translating fuzzy words into numbers, but 
 # What if your bonus depended on being the office go-to person?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/pay-for-prominence
 Date: 2026-11-02
-Tags: network-analysis, performance-management, collaboration, employee-turnover, causal-inference, evidence-based-management, incentives
+Tags: network-analysis, compensation-and-incentives, collaboration, employee-turnover, causal-inference, quasi-experiments, performance-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-11-02-pay-for-prominence/
 
 Imagine finding out that part of your annual bonus depends on how many colleagues name you as someone they ask for work-related advice. In organizational network analysis (ONA), that's your in-degree. Your out-degree is how many colleagues you ask for advice.
@@ -991,7 +991,7 @@ Has anyone here tried ONA-based incentives or used network centrality in perform
 # What happens to collaboration when AI joins the team?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-and-collaboration-networks
 Date: 2026-10-29
-Tags: ai, generative-ai, collaboration, meetings, network-analysis, human-ai-interaction, impact-evaluation, causal-inference, difference-in-differences, ai-at-work
+Tags: generative-ai, ai-at-work, collaboration, network-analysis, causal-inference, quasi-experiments, impact-evaluation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-29-ai-and-collaboration-networks/
 
 A new [preprint by Giuseppe Soda, Alessandro Iorio and Leonardo Rizzo](https://arxiv.org/abs/2610.32461) followed 12,040 employees in one business unit of a multinational company over 13 months of a Microsoft Copilot rollout.
@@ -1032,7 +1032,7 @@ Has anyone checked what happened to their collaboration networks after an AI rol
 # Bayes in your browser
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/bayes-in-your-browser
 Date: 2026-10-27
-Tags: bayesian-statistics, regression-analysis, multilevel-modeling, web-apps
+Tags: bayesian-statistics, regression-analysis, multilevel-modeling, teaching-tools, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-27-bayes-in-your-browser/
 
 I know I’m a little bit late to the party, but I only recently learned that you can run Bayesian analyses directly in a web browser, including complex regression models whose posteriors we approximate through sampling.
@@ -1066,7 +1066,7 @@ Feel free to [give it a try here](https://lstehlik2809.github.io/bayes-in-your-b
 # Good manager or lucky team?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/manager-effect-lab
 Date: 2026-10-26
-Tags: web-apps, leadership, human-ai-interaction, generative-ai, teams, decision-making, communication, psychometrics, causal-inference, learning-and-development
+Tags: leadership-and-management, teams, human-ai-interaction, generative-ai, psychometrics, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-26-manager-effect-lab/
 
 Last year I posted about [two NBER working papers by Weidmann, Deming, and colleagues](https://blog-about-people-analytics.netlify.app/posts/2025-06-12-causal-impact-of-leadership-skills/) that tried to answer a simple-sounding question: how do you tell a good manager from one who just got lucky with their team?
@@ -1106,7 +1106,7 @@ If you give it a go, I'd love to hear whether the feedback felt fair and where t
 # What happens to our own performance when the AI is suddenly gone?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-assistance-reduces-persistence
 Date: 2026-10-20
-Tags: ai, generative-ai, causal-inference, experiments, learning-and-development, critical-thinking, research-methods, motivation, human-ai-interaction
+Tags: generative-ai, human-ai-interaction, experiments, causal-inference, learning-and-development, motivation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-20-ai-assistance-reduces-persistence/
 
 A recent preprint by [Grace Liu, Brian Christian and colleagues (2026)](https://arxiv.org/abs/2604.04721) tested this in three randomized experiments with about 1,200 people on Prolific. Participants solved fraction problems (in the third study, SAT-style reading questions), one group with GPT-5 in a sidebar, the other without AI. After roughly 10 minutes, the AI was removed and everyone solved the last three problems alone. Skipping was always possible, so giving up could be measured.
@@ -1144,7 +1144,7 @@ P.S. Link to the [paper](https://arxiv.org/abs/2604.04721) and [project site](ht
 # Some inspiration for your next HR impact evaluation
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hr-causal-evidence-map
 Date: 2026-10-19
-Tags: web-apps, causal-inference, evidence-based-management, hr-management, research-methods, experiments, performance, people-analytics-practice, data-visualization, impact-evaluation
+Tags: causal-inference, impact-evaluation, evidence-based-management, hr-management, business-outcomes, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-19-hr-causal-evidence-map/
 
 I wanted some inspiration for causal impact evaluations of our internal people projects, so I took a look at recent research on HR practices and business performance.
@@ -1170,7 +1170,7 @@ Curious about [those 7 studies where things got worse](https://lstehlik2809.gith
 # What might we miss when assessment scores and job ratings are strongly correlated?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/beyond-the-correlation
 Date: 2026-10-16
-Tags: data-visualization, statistics, performance-management, causal-reasoning
+Tags: statistics, data-visualization, critical-thinking, job-performance
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-16-beyond-the-correlation/
 
 We all know that summary statistics such as correlation can be misleading and that it’s worth examining the data visually.
@@ -1222,7 +1222,7 @@ Have you seen similar patterns in your data? Where did the investigation lead, a
 # The Coincidence Audit: my PhD dissertation, now with aliens
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/the-coincidence-audit
 Date: 2026-10-11
-Tags: cognitive-science, bayesian-statistics, critical-thinking, rationality, cognitive-biases, causal-reasoning, psychometrics, cognitive-psychometrics
+Tags: cognitive-science, bayesian-statistics, critical-thinking, cognitive-biases, teaching-tools
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-11-the-coincidence-audit/
 
 In [my earlier post](https://blog-about-people-analytics.netlify.app/posts/2026-09-30-coincidence-or-evidence/), I explained what my PhD was about: why the same odd pattern can look like random noise to one person and evidence of a hidden cause to another, even though both may be similarly good at reading the available evidence. This time, I tried telling that story as a comic that even my 13-year-old son could enjoy.
@@ -1250,7 +1250,7 @@ Note on how this was made: I used Claude Code (Opus 5.5) to turn my dissertation
 # What probability would change your mind about Sam?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/decision-tree-foldback
 Date: 2026-10-06
-Tags: web-apps, decision-analysis, decision-making, simulation, performance-management
+Tags: decision-making, simulation, performance-management, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-06-decision-tree-foldback/
 
 Andrew Marritt recently published a very useful article, [*Should you replace Sam?*](https://andrewmarritt.substack.com/p/should-you-replace-sam), that shows how to bring People Analytics insights closer to real impact on people-related decisions.
@@ -1292,7 +1292,7 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 # Change.org: AI outputs vs outcomes
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/change-org-ai-outputs-vs-outcomes
 Date: 2026-10-03
-Tags: ai, generative-ai, causal-inference, difference-in-differences, embeddings, evidence-based-management, impact-evaluation, human-ai-interaction
+Tags: generative-ai, causal-inference, quasi-experiments, impact-evaluation, communication
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-10-03-change-org-ai-outputs-vs-outcomes/
 
 Corpus, Gilbert, Koenecke & Naaman report this pattern in a [Nature Human Behaviour paper](https://www.nature.com/articles/s41562-026-02580-8) on Change.org’s in-platform “write with AI” tool, which is, IMO, a useful reminder that, when evaluating AI’s impact at a company, we should always check whether better outputs translate into the results we actually need.
@@ -1327,7 +1327,7 @@ What I find also interesting is that lexical features that used to predict early
 # When does a coincidence become evidence?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/coincidence-or-evidence
 Date: 2026-09-30
-Tags: cognitive-science, bayesian-statistics, critical-thinking, rationality, cognitive-biases, causal-reasoning, psychometrics, cognitive-psychometrics
+Tags: cognitive-science, bayesian-statistics, critical-thinking, cognitive-biases, psychometrics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-30-coincidence-or-evidence/
 
 Every now and then, someone asks what my PhD* was about. The technically correct answer - *validation of a Bayesian model of causal inference based on perceived coincidences* - is a reliable way to end a conversation.
@@ -1459,7 +1459,7 @@ P.P.S. The project also included Czech pilot localizations of five psychometric 
 # Nothing changed. The dashboard disagrees.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/turnover-signal-and-noise
 Date: 2026-09-28
-Tags: web-apps, employee-turnover, hr-metrics, statistics, time-series, simulation, dashboards
+Tags: employee-turnover, hr-metrics, statistics, time-series, simulation, dashboards, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-28-turnover-signal-and-noise/
 
 The question sounded simple: is it OK to show monthly TR annualized, next to the annual number, and react when it jumps? To make the answer tangible, I built a small interactive app. It simulates a company of 1,000 people with a true turnover of 10% that never changes, and then measures it annually, quarterly and monthly (the latter two annualized).
@@ -1501,7 +1501,7 @@ P.S. The first part of the app builds on a neat Monte Carlo illustration credite
 # Before weighting employee priorities, test what the rating actually means
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/importance-vs-satisfaction
 Date: 2026-09-23
-Tags: employee-survey, psychometrics, panel-data, multilevel-modeling, validity, bayesian-statistics
+Tags: employee-survey, psychometrics, validity, longitudinal-data, multilevel-modeling, bayesian-statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-23-importance-vs-satisfaction/
 
 Some of our employee surveys ask two questions about the same experience:
@@ -1723,7 +1723,7 @@ P.S. Curious if anyone in my network has done the same or a similar exercise wit
 # How exposed are your job and other jobs to AI?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-ai-exposure
 Date: 2026-09-18
-Tags: web-apps, ai, future-of-work, skills, labor-economics, data-visualization, ai-at-work
+Tags: ai-at-work, labor-economics, skills, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-18-job-ai-exposure/
 
 As part of a recent training on using AI effectively, I created Work & AI - a [small app](https://lstehlik2809.github.io/work-and-ai/) for anyone curious about how AI might affect our jobs.
@@ -1798,7 +1798,7 @@ Thanks to Andrew for putting something like this together and sharing it with th
 # Did 'Freefall' documentary move Boeing's share price?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/boeing-freefall-stock-market-event-study
 Date: 2026-09-13
-Tags: causal-inference, bayesian-statistics, time-series, python, event-study
+Tags: causal-inference, quasi-experiments, time-series, bayesian-statistics, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-13-boeing-freefall-stock-market-event-study/
 
 I suppose that as for many others, watching Netflix's documentary *Freefall: A Reckoning for Boeing* - a horrifying story about how poor leadership and putting profit before quality, integrity, and people can make an organization dangerous to both those inside and outside it - significantly changed my previously positive view of and sentiment toward Boeing, a company I personally had admired mainly for its major role in space exploration.
@@ -1850,7 +1850,7 @@ P.S. For reproducibility, you can find the data sources, scripts, results, and s
 # The Big Five and different ways of succeeding
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/life-success-personality-profiles
 Date: 2026-09-07
-Tags: web-apps, personality, big-five, meta-analysis, career-development, psychometrics
+Tags: personality, big-five, meta-analysis, career-development, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-07-life-success-personality-profiles/
 
 Recently, I came across a [study by Michael Wilmot, Brenton Wiernik and Deniz Ones (2025)](https://www.researchgate.net/publication/393373619_Mapping_Domains_of_Life_Success_Insights_From_Meta-Analytic_Criterion_Profile_Analysis) that looks at how Big Five personality traits relate to different forms of life success.
@@ -1919,7 +1919,7 @@ I’d treat it as something useful for reflection and conversation, rather than 
 # Causal Inference with Bayesian Networks
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/causal-inference-with-bayesian-networks
 Date: 2026-09-06
-Tags: causal-inference, bayesian-statistics, bayesian-networks, research-methods
+Tags: causal-inference, causal-graphs, bayesian-statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-09-06-causal-inference-with-bayesian-networks/
 
 I recently got early access to [*Causal Inference with Bayesian Networks*](https://www.packtpub.com/en-us/product/causal-inference-with-bayesian-networks-9781835084984) by Yousri El Fattah and Reza Bagheri and was asked to review it. Here are a few thoughts in case they’re useful.
@@ -1959,7 +1959,7 @@ P.S. The page references above use the printed page numbers in the review copy I
 # The daughter effect
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/the-daughter-effect
 Date: 2026-08-30
-Tags: causal-inference, gender-bias, diversity, people-management, gender-pay-gap, recruitment
+Tags: gender-equality, leadership-and-management, causal-inference, quasi-experiments, compensation-and-incentives, recruitment-and-selection
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-08-30-the-daughter-effect/
 
 A new [study by Maddalena Ronchi and Nina Smith (2026)](https://www.restud.com/daddys-girl-daughters-managerial-decisions-and-gender-inequality/) uses Danish registry data to ask whether having a daughter changes how male managers treat women at work.
@@ -1999,7 +1999,7 @@ And fortunately, “have more daughters” is probably not the only intervention
 # From passive to active information acquisition
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/passive-versus-active-information-acquisition
 Date: 2026-08-28
-Tags: bayesian-statistics, psychometrics, simulation, adaptive-methods
+Tags: bayesian-statistics, psychometrics, simulation, teaching-tools, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-08-28-passive-versus-active-information-acquisition/
 
 Almost four years ago, I shared a [small animation](https://blog-about-people-analytics.netlify.app/posts/2022-10-27-bayesian-belief-updating/) illustrating Bayesian belief updating using a billiards-table thought experiment described in [Philip Tetlock’s](https://en.wikipedia.org/wiki/Philip_E._Tetlock) book [*Superforecasting*](https://en.wikipedia.org/wiki/Superforecasting:_The_Art_and_Science_of_Prediction).
@@ -2695,7 +2695,7 @@ render_comparison_gif()
 # Turning 165 Directionally Correct podcast episodes into an interactive topic explorer
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/directionally-correct-podcast-topic-explorer
 Date: 2026-08-18
-Tags: web-apps, knowledge-management, topic-analysis, network-analysis, data-visualization, generative-ai, embeddings, people-analytics-practice
+Tags: knowledge-management, text-analytics, network-analysis, embeddings, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-08-18-directionally-correct-podcast-topic-explorer/
 
 Currently, I’m exploring different ways to represent, visualize, and make knowledge and ideas easier to consume and navigate. As part of that, I recently shared the result of my attempt to build [a second brain rooted in my People Analytics blog](https://lstehlik2809.github.io/people-analytics-second-brain/), accessible to both people and AI agents.
@@ -2759,7 +2759,7 @@ I’ve added 13 more episodes to the [explorer](https://lstehlik2809.github.io/d
 # Turning Outlook calendar data into a collaboration map
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/meeting-ego-network-app
 Date: 2026-08-11
-Tags: web-apps, network-analysis, collaboration, meetings, generative-ai
+Tags: network-analysis, collaboration, meetings, web-apps, generative-ai
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-08-11-meeting-ego-network-app/
 
 Recently, at work, I came across another example of GenAI-driven commoditization of a data product that was once relatively rare and accessible only through collaboration with a third-party vendor or an internal expert equipped with highly specialized software.
@@ -2789,7 +2789,7 @@ P.S. To get a better sense of how the app works, you can check it out [here](htt
 # Women, men, and sixteen sinking ships
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/female-survival-in-marital-disasters
 Date: 2026-08-06
-Tags: statistics, causal-inference, research-methods, multilevel-modeling, regression-analysis, critical-thinking, r, replication, open-science
+Tags: research-methods, multilevel-modeling, regression-analysis, critical-thinking, causal-inference, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-08-06-female-survival-in-marital-disasters/
 
 ```r
@@ -3978,7 +3978,7 @@ sessionInfo()
 # My second People Analytics brain - both for people and AI agents
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-second-brain
 Date: 2026-07-28
-Tags: web-apps, people-analytics-practice, ai, agentic-ai, embeddings, nlp, knowledge-management, data-visualization
+Tags: knowledge-management, agentic-ai, generative-ai, embeddings, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-07-28-people-analytics-second-brain/
 
 Specifically, I built a public knowledge base from more than 200 posts on this People Analytics blog. It is browsable as a knowledge graph, searchable by keywords or meaning, and accessible to AI agents through a public MCP server. The complete corpus is also available as `llms-full.txt` - roughly 290k tokens, so it fits in one go only in the largest context windows - plus a compact `llms.txt` index.
@@ -4064,7 +4064,7 @@ There are plenty more gems and learnings in the book itself - so if you still ha
 # ‘You Said, We Did’ matters - maybe just not as distinctly as we assume
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/you-said-we-did
 Date: 2026-07-07
-Tags: employee-survey, employee-engagement, employee-experience, employee-listening, survey-participation, regression-analysis, psychometrics, statistics
+Tags: employee-survey, engagement-and-satisfaction, regression-analysis, psychometrics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-07-07-you-said-we-did/
 
 If there is one piece of widely accepted wisdom in the employee listening space, it is this: *organizations need to respond visibly and credibly to employee input, or employees will eventually stop giving it*.
@@ -4124,7 +4124,7 @@ Curious if anyone has done a similar exercise, and with what results.
 # Before you blame the driver, check the denominator
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/car-accidents-near-home
 Date: 2026-06-29
-Tags: fun-with-data, cognitive-biases
+Tags: critical-thinking, cognitive-biases, teaching-tools, simulation, web-apps, fun-with-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-29-car-accidents-near-home/
 
 Recently, we had a family discussion about why so many car accidents happen relatively close to home. It nicely illustrated one of the cognitive blind spots all of us run into from time to time.
@@ -4164,7 +4164,7 @@ P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/
 # Company culture as a forward signal of financial performance?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/company-culture-and-financial-performance
 Date: 2026-06-25
-Tags: organizational-culture, glassdoor, performance, bayesian-statistics
+Tags: organizational-culture, glassdoor, business-outcomes, bayesian-statistics, multilevel-modeling
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-25-company-culture-and-financial-performance/
 
 Some time ago, in response to my [post about hidden trade-offs in corporate culture](https://blog-about-people-analytics.netlify.app/posts/2025-09-17-corporate-culture-trade-offs/), Nick Hudgell, suggested examining how different aspects of culture are associated with subsequent financial performance.
@@ -4239,7 +4239,7 @@ P.S. If you would like to replicate or extend the analysis, you can find the dat
 # A nerdy way to choose your next holiday destination
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cultural-traveler
 Date: 2026-06-21
-Tags: web-apps, cross-cultural-differences, fun-with-data, data-visualization
+Tags: cross-cultural-differences, fun-with-data, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-21-cultural-traveler/
 
 My recent encounter with [Hofstede’s cultural dimensions model](https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/6d-model-of-national-culture/) in the context of the [work-from-home topic](https://blog-about-people-analytics.netlify.app/posts/2026-06-18-hofstede-wfh/) reminded me of a nerdy and probably not very practical idea I had some time ago.
@@ -4281,7 +4281,7 @@ P.S. Hofstede’s country scores are broad national averages. They capture only 
 # What does national culture have to do with working from home?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hofstede-wfh
 Date: 2026-06-18
-Tags: web-apps, remote-work, cross-cultural-differences, organizational-culture, open-science
+Tags: remote-work, cross-cultural-differences, bayesian-statistics, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-18-hofstede-wfh/
 
 Recently, I listened to a podcast episode featuring Nicholas Bloom, where he mentioned an interesting finding from his recent research with colleagues ([Zarate et al., 2025](https://www.pnas.org/doi/10.1073/pnas.2529036122)):
@@ -4341,7 +4341,7 @@ P.S. To explore the raw country-level correlations and see where your country fa
 # Before you believe the £70,000 cat
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/impact-of-pets-on-life-satisfaction
 Date: 2026-06-14
-Tags: causal-inference, research-methods, critical-thinking
+Tags: causal-inference, quasi-experiments, research-methods, critical-thinking, well-being
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-06-14-impact-of-pets-on-life-satisfaction/
 
 We are about to get a cat for our son, so it is no big surprise that the Internet started feeding us more information about pets even without being asked. Normal stuff in the algorithmic age, I suppose.
@@ -4381,7 +4381,7 @@ P.S. For our household, the causal model is simpler: *Child wants cat → parent
 # The Laws of Thought: The Quest for a Mathematical Theory of the Mind
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/the-laws-of-thought
 Date: 2026-05-31
-Tags: cognitive-science, ai, machine-learning, generative-ai
+Tags: cognitive-science, generative-ai, knowledge-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-05-31-the-laws-of-thought/
 
 I just finished reading Tom Griffiths’ amazing book, [*The Laws of Thought: The Quest for a Mathematical Theory of the Mind*](https://www.amazon.com/Laws-Thought-Quest-Mathematical-Theory/dp/1250358353), over the weekend.
@@ -4417,7 +4417,7 @@ Methodological note on the knowledge graph: The relationships were not inferred 
 # Can AI help us fight the bullshit asymmetry?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-and-bullshit-asymmetry
 Date: 2026-05-22
-Tags: causal-inference, critical-thinking, employee-experience, ai, human-ai-interaction
+Tags: critical-thinking, causal-inference, generative-ai, human-ai-interaction, business-outcomes
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-05-22-ai-and-bullshit-asymmetry/
 
 It's often said that critical thinking is one of the human skills that will stay important even in a world increasingly shaped by AI.
@@ -4472,7 +4472,7 @@ P.S. If you don’t follow Paul, you should. His LinkedIn posts may challenge so
 # Agentic workflow for causal inference
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/agentic-workflow-for-causal-inference
 Date: 2026-05-16
-Tags: causal-inference, agentic-ai, ai, generative-ai, impact-evaluation, human-ai-interaction
+Tags: causal-inference, causal-graphs, agentic-ai, generative-ai
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-05-16-agentic-workflow-for-causal-inference/
 
 While preparing causal inference workshops for two recent conferences - SIOP 2026 and Machine Learning Prague 2026 - our team started experimenting with adding AI automation to our usual causal analysis workflow.
@@ -4609,7 +4609,7 @@ I would also be very interested to see related efforts. If you are building agen
 # Goals saved above expected… for managers?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/value-added-modeling
 Date: 2026-05-12
-Tags: performance-management, people-management, statistics, causal-inference, ai
+Tags: leadership-and-management, performance-management, causal-inference, statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-05-12-value-added-modeling/
 
 A hockey stat sent me down a rabbit hole this weekend 🤓
@@ -4643,7 +4643,7 @@ Question for the PA folks here: Are you using "above expected" style models in P
 # SIOP through the wisdom of crowds: What I may have missed
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/siop-2026-reflection
 Date: 2026-05-06
-Tags: web-apps, siop, topic-analysis, decision-making
+Tags: siop, text-analytics, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-05-06-siop-2026-reflection/
 
 After my first SIOP conference, I found myself wondering what useful content I might have missed simply because of the sessions I chose to attend. Think of it as a retrospective “lost opportunity cost” analysis 🤓
@@ -4695,7 +4695,7 @@ P.S. If interested, you can check out [this simple interactive dashboard](https:
 # No Experiment, No Problem? Causal Inference in Applied Quasi-Experimental Settings (Session ID 830)
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/siop-2026-causal-inference-workshop
 Date: 2026-04-18
-Tags: causal-inference, siop, impact-evaluation
+Tags: causal-inference, impact-evaluation, siop, double-machine-learning
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-causal-inference-workshop/
 
 Excited to share that Marissa Post and I will be co-delivering a workshop at the [2026 SIOP Annual Conference in New Orleans](https://www.siop.org/events/the-annual-conference/program/schedule/).
@@ -4725,7 +4725,7 @@ If you're at SIOP and interested in making causal thinking more practical in app
 # SIOP 2026 Recommender
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/siop-2026-recommender
 Date: 2026-04-18
-Tags: web-apps, siop, machine-learning
+Tags: siop, embeddings, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-recommender/
 
 **Update** · RIP, SIOP 2026 Recommender. You served us well 🫡 I took the app offline after the conference. Thanks to everyone who tried it - it was fun building this.
@@ -4793,7 +4793,7 @@ Here’s what the app looked like in action. Select any screenshot to open the f
 # What a European cigarette tax study taught me about employee listening
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/did-with-repeated-cross-sectional-data
 Date: 2026-04-15
-Tags: causal-inference, panel-data, employee-survey, difference-in-differences, double-machine-learning, impact-evaluation
+Tags: causal-inference, quasi-experiments, double-machine-learning, employee-survey, impact-evaluation, longitudinal-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-04-15-did-with-repeated-cross-sectional-data/
 
 Recently, a LinkedIn recommendation algo brought a [working paper](https://arxiv.org/abs/2604.05841) by Stoller and Huber (April 2026) to my feed. It's a Difference-in-Differences study estimating how cigarette tax increases affected smoking rates across 27 EU countries between 2012 and 2020. The topic was outside my day job at Sanofi. The methodology wasn't. By the second read, I was redrawing how we should think about impact evaluation in our employee listening architecture.
@@ -4981,7 +4981,7 @@ P.S. A recent critical systematic review of the performance feedback literature 
 # Beyond the “flat Earth”
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/mixed-level-ml
 Date: 2026-03-23
-Tags: machine-learning, multilevel-modeling, causal-inference, predictive-analytics
+Tags: machine-learning, multilevel-modeling, causal-inference, double-machine-learning, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-03-23-mixed-level-ml/
 
 I have to reluctantly admit that, until recently, my approach to predictive machine learning (ML) tasks relied on one major simplification: I ignored the hierarchical structure in my data and treated observations as [i.i.d.](https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables) Part of that was convenience, and part of it was the practical belief that standard ML often captures most of the predictive signal while being much simpler to implement than a full mixed-effects model.
@@ -5343,7 +5343,7 @@ Seems that sometimes sin is the way 🙃
 # The hidden skill map - where life meets work
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/daily-activities-among-business-skills
 Date: 2026-03-18
-Tags: skills, time-management, embeddings
+Tags: skills, embeddings, fun-with-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-03-18-daily-activities-among-business-skills/
 
 While stress-testing a team skills app, just for fun I tried searching in the semantic space of existing business skills for everyday activities like parenting and cooking.
@@ -5372,7 +5372,7 @@ Check out where these two landed in the attached pics. Does it resonate? 🙃 Fo
 # Encouragement Design using instrumental variables
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/encouragement-design-and-ivs
 Date: 2026-03-12
-Tags: causal-inference, experiments, impact-evaluation
+Tags: causal-inference, quasi-experiments, impact-evaluation, experiments
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-03-12-encouragement-design-and-ivs/
 
 This post can be seen as a follow-up to the [article](https://blog-about-people-analytics.netlify.app/posts/2025-05-21-causal-inference-in-people-analytics/) Cole Napper and I wrote on the use of causal inference methods in the People Analytics space. One of its sections discusses instrumental variables (IV) as a very useful and powerful - but also often very hard to find - method for estimating causal effects.
@@ -5425,7 +5425,7 @@ The question was about the pros/cons of the nudging approach versus a difference
 # AI as friction
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-as-friction
 Date: 2026-03-10
-Tags: ai, learning-and-development, behavioral-science, time-management, human-ai-interaction, ai-at-work
+Tags: human-ai-interaction, ai-at-work, behavioral-science, meetings
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-03-10-ai-as-friction/
 
 When we think about using AI, we often think about how to make things easier for us. But maybe we’re missing the use cases where AI can help us introduce some meaningful friction into our lives.
@@ -5451,7 +5451,7 @@ Curious whether you’ve come across examples like this - or maybe you’re alre
 # Pay gap estimation for small worker categories
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/euptd-pay-gap-reporting
 Date: 2026-03-01
-Tags: gender-pay-gap, multilevel-modeling, bayesian-statistics
+Tags: compensation-and-incentives, gender-equality, multilevel-modeling, bayesian-statistics, hr-metrics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-03-01-euptd-pay-gap-reporting/
 
 How are you planning to handle the statistical analysis for EUPTD pay gap reporting - especially for small worker categories?
@@ -5492,7 +5492,7 @@ June 2027 is closer than it looks 😉
 # The Triple-Filter Test: How to prioritize HR interventions with panel data
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/the-triple-filter-test
 Date: 2026-02-12
-Tags: evidence-based-management, panel-data, employee-survey, causal-inference
+Tags: employee-survey, longitudinal-data, causal-inference, structural-equation-modeling, evidence-based-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-02-12-the-triple-filter-test/
 
 As People Analytics practitioners, we’re often asked: “*Which lever should we pull to drive engagement, retention, productivity… [fill in your favorite outcome]?*”
@@ -5553,7 +5553,7 @@ In some cases, the fix is Who: “Hire for this trait” or “Staff for this mi
 # Is contagious turnover overrated? Probably only if you ignore the managers.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/contagious-turnover
 Date: 2026-02-05
-Tags: employee-turnover, people-management, panel-data, statistics, causal-inference
+Tags: employee-turnover, leadership-and-management, longitudinal-data, regression-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-02-05-contagious-turnover/
 
 Recently, I dug into the well-known phenomenon of “*contagious turnover*” and found some compelling - and sobering - results.
@@ -5637,7 +5637,7 @@ To strengthen the conclusions in future iterations, the gold standard would be a
 # Luck, cutoffs, and the stories we tell about success
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/matthew-effect-and-success-stories
 Date: 2026-01-23
-Tags: meritocracy, cumulative-advantage, education, inequality
+Tags: career-development, behavioral-science, critical-thinking
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-01-23-matthew-effect-and-success-stories/
 
 It’s easy to underestimate how much small, seemingly arbitrary factors shape long-term outcomes - especially when we’re used to telling clean stories about talent, effort, and merit.
@@ -5665,7 +5665,7 @@ And of course, school entry dates are just one example. We could start with bein
 # Making abstract ideas digestible with knobs and sliders
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/dunning-kruger-effect-simulation
 Date: 2026-01-20
-Tags: web-apps, learning-and-development, generative-ai, ai, cognitive-biases
+Tags: teaching-tools, cognitive-biases, simulation, generative-ai, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-01-20-dunning-kruger-effect-simulation/
 
 As an illustration from my own practice, I wanted to give the audience in a lecture on cognitive biases a tangible experience of the ideas behind the famous [“debunking”](https://www.sciencedirect.com/science/article/pii/S0160289620300271?via%3Dihub) of the even more famous phenomenon of the [Dunning-Kruger Effect](https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect) (DKE).
@@ -5693,7 +5693,7 @@ If you’ve come across or built simple simulators, demos, or visualizations tha
 # Can flatter orgs undermine people management?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/span-of-control-and-managerial-behavior
 Date: 2026-01-08
-Tags: organizational-design, leadership, people-management, future-of-work
+Tags: organizational-design, leadership-and-management, causal-inference, machine-learning, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2026-01-08-span-of-control-and-managerial-behavior/
 
 Many companies these days are pushing to flatten their org structures, hoping it will bring the well-known benefits of a leaner org profile - e.g., faster decision-making, reduced bureaucratic overhead, and greater employee autonomy.
@@ -5983,7 +5983,7 @@ if __name__ == "__main__":
 # Refactoring the "Garden of Forking Paths"
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/garden-of-forking-paths-redo
 Date: 2025-12-17
-Tags: career-development, time-series
+Tags: career-development, decision-making
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-12-17-garden-of-forking-paths-redo/
 
 Reading the book [*Existential Physics: A Scientist's Guide to Life's Biggest Questions*](https://en.wikipedia.org/wiki/Existential_Physics) (btw, highly recommended) made me rethink the popular image many people (including myself) use to signal their openness to new career and life directions - a [“garden of forking paths”](https://en.wikipedia.org/wiki/The_Garden_of_Forking_Paths) where the future is a blank canvas of almost infinite potential, constrained only by our imagination.
@@ -6023,7 +6023,7 @@ Not sure if you’ll be interested in using this updated version of the image - 
 # Hidden DAG geometry of version control
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/git-and-dags
 Date: 2025-12-15
-Tags: data-science, causal-inference, network-analysis, critical-thinking
+Tags: causal-graphs, causal-inference
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-12-15-git-and-dags/
 
 Not being a heavy Git user, I was surprised to learn that to gain a deeper understanding and a solid mental model of how Git works, DAGs - well known from the world of causal inference, where I feel a bit more at home - are very handy. They make it much easier to deal with more complex operations like rebasing or fixing merge conflicts - at its core, it’s just graph manipulation.
@@ -6088,7 +6088,7 @@ For policy and practice, we must stop assuming "what works" and demand fundament
 # When facial similarity meets Network Science
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ona-and-face-similarity
 Date: 2025-12-11
-Tags: psychology, network-analysis, ai, fun-with-data, computer-vision
+Tags: network-analysis, computer-vision, fun-with-data, behavioral-science
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-12-11-ona-and-face-similarity/
 
 As psychological research suggests, we tend to be drawn to people who are like us - psychologically, sociodemographically, and physically.
@@ -6128,7 +6128,7 @@ P.S. Out of curiosity, I also ran the analysis with my own photo, and it seems I
 # Loftus & Palmer 2.0: Replicating human bias in AI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-suggestibility
 Date: 2025-12-07
-Tags: generative-ai, behavioral-science, data-science, cognitive-science, human-ai-interaction
+Tags: generative-ai, cognitive-biases, cognitive-science, experiments
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-12-07-ai-suggestibility/
 
 We’ve all seen how GenAI chatbot responses can shift depending on the exact phrasing of our prompts. A recent complaint from a friend about this behavior inspired me to partially replicate a classic psychological experiment - but with GenAI as the subject instead of humans.
@@ -6184,7 +6184,7 @@ P.S. By coincidence, while working on this post I stumbled upon a much more rigo
 # How AI is reshaping HR-tech
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hr-tech-ai-shift
 Date: 2025-12-02
-Tags: ai, generative-ai, agentic-ai, collaboration, ai-at-work
+Tags: ai-at-work, collaboration
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-12-02-hr-tech-ai-shift/
 
 As many of you can probably attest, AI is dominating a lot of today’s debates about the future of work - both near and distant. And, unsurprisingly, this is also showing up in the more or less aggressive pivots of several HR-tech vendors that not so long ago focused on different workplace topics.
@@ -6218,7 +6218,7 @@ P.S. This was also a nice test of current agentic tools (Google [Antigravity](ht
 # Do Insights Discovery ‘colors’ relate to self-reported skills?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/insights-discovery-and-skills
 Date: 2025-11-12
-Tags: personality, skills, psychometrics, validity
+Tags: personality, validity, skills
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-11-12-insights-discovery-and-skills/
 
 Recently, I had a chance to take a quick look at a small piece of criterion-related validity evidence for the (in)famous psychometric tool known as [Insights Discovery](https://www.insights.com/products/insights-discovery/) (ID).
@@ -6271,7 +6271,7 @@ Besides that, some other interesting patterns emerged. For example:
 # Making talk cheap: How GenAI may disrupt labor-market signalling
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/genai-and-disrupt-of-labor-market-signalling
 Date: 2025-11-06
-Tags: ai, generative-ai, labor-economics, future-of-work, human-ai-interaction
+Tags: generative-ai, recruitment-and-selection, labor-economics, ai-at-work
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-11-06-genai-and-disrupt-of-labor-market-signalling/
 
 Historically, written communication served as a costly signal of competence. Producing a tailored proposal required effort, skill and relevance, and employers used this as a cue of ability. With LLMs, that cost has basically dropped to zero, which might weaken the signal it used to carry.
@@ -6302,7 +6302,7 @@ There are obvious limitations - the study focuses on one platform and one type o
 # A graph approach to reporting structures: stop wrestling recursion
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/org-stats-and-graph-analysis
 Date: 2025-10-31
-Tags: network-analysis, python
+Tags: organizational-design, network-analysis, hr-metrics, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-10-31-org-stats-and-graph-analysis/
 
 From time to time, I need to compute organizational stats related to manager-report relationships.
@@ -6360,7 +6360,7 @@ out = (pd.DataFrame(rows, columns=['manager_id','direct','indirect','total'])
 # Can a simple coin flip help you decide and avoid overanalyzing?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/coin-flip-as-a-decision-aid
 Date: 2025-10-29
-Tags: decision-making, behavioral-science, cognitive-science
+Tags: decision-making, behavioral-science, experiments
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-10-29-coin-flip-as-a-decision-aid/
 
 Research by [Douneva et al. (2019)](https://www.sciencedirect.com/science/article/pii/S0022103118303950) suggests there might be a surprisingly simple decision aid to help us move forward: a coin flip 🪙
@@ -6388,7 +6388,7 @@ Curious if anyone here has experience with this specific decision aid and how it
 # Getting (more) causal insights from employee survey data (without an RCT)
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cross-lagged-panel-modeling
 Date: 2025-10-21
-Tags: employee-experience, employee-survey, causal-inference, panel-data
+Tags: employee-survey, causal-inference, longitudinal-data, structural-equation-modeling, engagement-and-satisfaction, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-10-21-cross-lagged-panel-modeling/
 
 The usual “driver analysis” (regress outcome on multiple drivers + controls, or use relative weights analysis) is useful but purely correlational - it doesn’t support directional claims that inform interventions.
@@ -6740,7 +6740,7 @@ P.S. The whole exercise reminded me of a [*semantic differential*](https://en.wi
 # Testing my GenAI skepticism
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ai-powered-data-exploration-assistant
 Date: 2025-10-09
-Tags: web-apps, agentic-ai, data-science, generative-ai, human-ai-interaction
+Tags: agentic-ai, generative-ai, human-ai-interaction, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-10-09-ai-powered-data-exploration-assistant/
 
 As a data scientist and analyst who spends a lot of time knee-deep in data, trying to figure out how to use it to answer stakeholders’ questions and help them solve the problems they’re facing, I used to be pretty skeptical about the quality and actual value that GenAI could bring to data analysis.
@@ -6783,7 +6783,7 @@ P.S. If you’re interested, you can grab the code behind the app from my [GitHu
 # Conspiracy theories as a specific example of overfitting?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/conspiracy-theories-and-overfitting
 Date: 2025-09-29
-Tags: cognitive-science, data-science, critical-thinking, well-being, rationality
+Tags: cognitive-science, critical-thinking, cognitive-biases
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-29-conspiracy-theories-and-overfitting/
 
 I came across this idea when reading another great book, [*A Trick of the Mind*](https://www.amazon.com/Trick-Mind-Brain-Invents-Reality/dp/1538725207) by Daniel Yon.
@@ -6812,7 +6812,7 @@ P.S. This is also a topic close to me personally. In my Ph.D. dissertation, I lo
 # Agentic AI for visual data exploration
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/agentic-ai-for-visual-data-exploration
 Date: 2025-09-24
-Tags: web-apps, agentic-ai, generative-ai, organizational-culture, employee-experience, glassdoor
+Tags: agentic-ai, generative-ai, organizational-culture, glassdoor, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-24-agentic-ai-for-visual-data-exploration/
 
 It’s a [simple agentic app](https://corporate-culture-explorer.ludek-stehlik.workers.dev/) for plain-language exploration of corporate culture data. Ask a question in everyday language, and a team of AI agents will plan the analysis, generate the visualization, and explain the findings.
@@ -6856,7 +6856,7 @@ P.S. You can still find the code for the original Streamlit version [here](https
 # Can genAI help people managers lead better?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/genai-and-leadership-judgement
 Date: 2025-09-22
-Tags: leadership, generative-ai, human-ai-interaction, ai-at-work
+Tags: generative-ai, leadership-and-management, decision-making, ai-at-work, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-22-genai-and-leadership-judgement/
 
 Many of us have probably read about recent [OpenAI research](https://go.sparkpostmail2.com/f/a/2coy4p_7T3W9fFCvydrRxA~~/AAA-fBA~/SrWxfCzqkYIc4YBJbUbAcKC1heZK5iLCyQsE-BKLz5oLGJBugTP8-oWsMWMPo6mGTQFbvhUFGRY3qhVAmCLhEOkN9ijhDjGtO_0yfkjWxeCCZfeAMyUmEuSFgFCNsAcqrU-LvdmeplQkrvKnoJPh3Kc1t4ejHe9lGQUoP_UEdzNlbsl6rMBJlLXlr5SYECoCEUSth9AdamjpMrCzNT5HQHexqveh27VgiSIXdCNi_Vo~) on how customers are using their tool. The study found, among other things, that asking for information or advice to support decision-making is the single biggest use case, making up 49% of all user interactions.
@@ -6974,7 +6974,7 @@ The possible takeaway? With full awareness of the obvious limitations of this sm
 # The hidden trade-offs in corporate culture?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/corporate-culture-trade-offs
 Date: 2025-09-17
-Tags: organizational-culture, network-analysis, employee-experience, glassdoor
+Tags: organizational-culture, network-analysis, glassdoor, remote-work, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-17-corporate-culture-trade-offs/
 
 Recently, I came across an [article in *The Economist*](https://www.economist.com/business/2025/07/07/does-working-from-home-kill-company-culture) analyzing ~890 firms, which suggested that employee experiences in flexible vs. full-time office setups might involve a trade-off between agility and other elements of corporate culture.
@@ -7119,7 +7119,7 @@ datatable(
 # Dimensional Traits vs. Personality Types
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/dimensional-traits-vs-personality-types
 Date: 2025-09-09
-Tags: web-apps, personality, big-five, machine-learning, psychometrics, data-visualization
+Tags: personality, big-five, data-visualization, teaching-tools, machine-learning, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-dimensional-traits-vs-personality-types/
 
 For a guest lecture I’m giving on personality in the business world, I built a [simple interactive dataviz](https://lstehlik2809.github.io/personality-mapping/) that clearly demonstrates just how futile (and a bit naïve) it is to try to squeeze the huge variability of personality characteristics into a handful of types like… [insert your favorite typology 😉].
@@ -7143,7 +7143,7 @@ If you find it useful for your teaching or training, check out the dataviz [here
 # When to forgive, when to close the book
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/trust-errors-learning-reflection
 Date: 2025-09-09
-Tags: statistics
+Tags: statistics, critical-thinking
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-09-trust-errors-learning-reflection/
 
 Supposedly, great minds can entertain contradictory ideas at once with ease. I’d love to think I’m one of them, but the truth is I even struggle to keep reading books on new, complex topics when the author makes basic mistakes in areas I actually do still understand. I know I shouldn’t throw the baby out with the bathwater, but it gives me trust issues: what if the author makes similar mistakes in the parts I don’t understand? 😯
@@ -7169,7 +7169,7 @@ P.S. This rant-ish post was prompted by my recent reading on causal inference, w
 # Big Five vs. HEXACO
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/big-five-vs-hexaco
 Date: 2025-09-02
-Tags: personality, big-five, validity, performance, i-o-psychology
+Tags: personality, big-five, validity, job-performance, meta-analysis, recruitment-and-selection, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-09-02-big-five-vs-hexaco/
 
 One of my old work friends asked me recently whether I’d recommend a [Big Five–](https://en.wikipedia.org/wiki/Big_Five_personality_traits) or [HEXACO](https://en.wikipedia.org/wiki/HEXACO_model_of_personality_structure)-based psychometric tool for employee selection, with predictive validity as the main criterion. Not being a super-expert on this topic, I told her that AFAIK they’re more or less equivalent, with HEXACO having that extra Honesty–Humility dimension, so if counterproductive work behavior (CWB) is a big deal for them, HEXACO might have a slight edge over the Big Five.
@@ -7383,7 +7383,7 @@ Curious about others’ experiences with switching from the Big Five to HEXACO. 
 # Want to maximize your impact as a leader?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/impact-of-leaders
 Date: 2025-08-21
-Tags: leadership, causal-inference
+Tags: leadership-and-management, causal-inference, business-outcomes
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-08-21-impact-of-leaders/
 
 At least, that’s the somewhat unexpected takeaway from a [2021 study by Berry & Fowler](https://www.science.org/doi/10.1126/sciadv.abe3404) who found that…
@@ -7419,7 +7419,7 @@ I wonder if anyone in the people analytics space has tried applying this method 
 # Tracking talent moves in the (in)famous 9-box grid over time
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/9-box-grid-dataviz-over-time
 Date: 2025-08-20
-Tags: data-visualization, hr-management
+Tags: data-visualization, performance-management, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-08-20-9-box-grid-dataviz-over-time/
 
 In one of my projects, I’m really struggling to find an effective and intuitive way to visualize YoY movements of people within the [9-box grid](https://www.aihr.com/blog/9-box-grid/) - a well-known talent management tool combining information about people’s performance and potential.
@@ -7624,7 +7624,7 @@ Would be super grateful for any tips or suggestions on dataviz tools or approach
 # Adjusting priors on your “emotional radar” for smoother cross-cultural encounters
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/expressive-differences-around-the-world
 Date: 2025-08-20
-Tags: communication, cross-cultural-differences
+Tags: cross-cultural-differences, communication
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-08-20-expressive-differences-around-the-world/
 
 I know the summer holidays - often spent abroad, outside our home countries - are wrapping up for many of us, but some of you might still find it handy to know what research by [Matsumoto et al. (2008)](https://www.researchgate.net/publication/259383504_Mapping_expressive_differences_around_the_world) says about cultural differences in emotional expressivity.
@@ -7650,7 +7650,7 @@ Sure, there’s still a lot of variation within each country, and individual dif
 # Happy today, richer tomorrow?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/happiness-and-income
 Date: 2025-07-31
-Tags: well-being, psychology, causal-inference
+Tags: well-being, causal-inference, longitudinal-data, labor-economics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-07-31-happiness-and-income/
 
 My personal "edu bot", whose task is to supply me with engaging articles from behavioral science, recently served me - quite fittingly for the summer season (at least here in the Northern Hemisphere) - an interesting study by [De Neve & Oswald (2013)](https://www.pnas.org/doi/10.1073/pnas.1211437109) that flipped the usual question from "*Does money buy happiness?*" to "*Does happiness create money?*". The study measured two key components of well-being - *positive affect* (everyday positive emotions) and *life satisfaction* (overall life evaluation) - to see if they influenced later income.
@@ -7688,7 +7688,7 @@ These results thus suggest that happiness isn’t merely a byproduct of financia
 # How personality risks co-occur?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/how-personality-risks-co-occur
 Date: 2025-07-15
-Tags: leadership, personality, psychometrics, network-analysis
+Tags: personality, hogan-assessments, network-analysis, leadership-and-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-07-15-how-personality-risks-co-occur/
 
 Some of you might be familiar with the psychometric tool [Hogan Development Survey (HDS)](https://www.hogandarkside.com/?lang=en), which measures the so‑called “dark side” of personality—essentially strengths overused under stress or when self-control wears thin, leading to behaviors that can derail performance, relationships, and leadership effectiveness. For example, a skeptical person’s vigilance and critical thinking can morph into distrust, negativity, or expecting betrayal, while a colorful person’s charisma and expressiveness can shift into being dramatic, attention-seeking, and overly bold.
@@ -7730,7 +7730,7 @@ Anything that surprised you or caught your attention?
 # What does a typical people manager value chain look like?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-manager-value-chain
 Date: 2025-07-09
-Tags: people-management, hr-management
+Tags: leadership-and-management, hr-management, business-outcomes
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-07-09-people-manager-value-chain/
 
 One of the projects I’m currently working on involves generating specific people-related insights to help managers be more successful at what they do—delivering results through others.
@@ -7877,7 +7877,7 @@ Curious if anyone’s already used ONA techniques with skill data like this—es
 # Novel way to measure leadership skills via causal inference (and AI)?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/causal-impact-of-leadership-skills
 Date: 2025-06-12
-Tags: leadership, psychometrics, causal-inference, ai, generative-ai, agentic-ai, human-ai-interaction
+Tags: leadership-and-management, psychometrics, causal-inference, experiments, generative-ai, teams
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-06-12-causal-impact-of-leadership-skills/
 
 It never occurred to me that causal inference principles could be used effectively to measure something like leadership skills, but two pre-registered WIP studies by Weidmann et al. ([2024](https://www.nber.org/system/files/working_papers/w32699/w32699.pdf), [2025](https://www.nber.org/system/files/working_papers/w33662/w33662.pdf)) illustrate it actually could make good sense.
@@ -7917,7 +7917,7 @@ P.S. Thanks to my boss, Nadzeya Laurentsyeva, for pointing me to this interestin
 # An interactive demo of Computerized Adaptive Testing
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cat-and-irt-demo
 Date: 2025-06-02
-Tags: web-apps, psychometrics, bayesian-statistics, adaptive-methods
+Tags: psychometrics, bayesian-statistics, teaching-tools, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-06-02-cat-and-irt-demo/
 
 Specifically, I decided to reimplement in [Streamlit](https://streamlit.io/)<sup><a href="#streamlit-note" aria-label="Read the note about the current version" data-router-ignore="true">*</a></sup> a [Computerized Adaptive Testing (CAT)](https://en.wikipedia.org/wiki/Computerized_adaptive_testing) and [Item Response Theory (IRT)](https://en.wikipedia.org/wiki/Item_response_theory) demo I originally built years ago in good old Excel.
@@ -7948,7 +7948,7 @@ Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testi
 # Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/predictors-of-stay-intentions-vs-actual-resignations
 Date: 2025-05-28
-Tags: employee-turnover, behavioral-science, predictive-analytics
+Tags: employee-turnover, employee-survey, behavioral-science
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-05-28-predictors-of-stay-intentions-vs-actual-resignations/
 
 At least since [Richard LaPiere’s 1934 study](https://academic.oup.com/sf/article-abstract/13/2/230/1989679?redirectedFrom=fulltext&login=true) comparing what hotel and restaurant staff said about ethnic minorities with how they actually treated them*, we’ve known that people’s stated attitudes and intentions can be worlds apart from their actual behavior.
@@ -7980,7 +7980,7 @@ Curious if anyone has done a similar analysis on their data and put the findings
 # Beyond prediction: Exploiting organizational events for causal inference in people analytics
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/causal-inference-in-people-analytics
 Date: 2025-05-21
-Tags: causal-inference, experiments, data-science, people-analytics-practice, python, r, impact-evaluation
+Tags: causal-inference, quasi-experiments, experiments, impact-evaluation, people-analytics-practice, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-05-21-causal-inference-in-people-analytics/
 
 # Introduction
@@ -8281,7 +8281,7 @@ A [GitHub repository](https://github.com/lstehlik2809/Beyond-Prediction-Exploiti
 # Can a simple algorithm read your personality from your face?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/detecting-personality-in-the-face
 Date: 2025-05-20
-Tags: personality, big-five, machine-learning, python, r, computer-vision
+Tags: personality, big-five, computer-vision, machine-learning, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-05-20-detecting-personality-in-the-face/
 
 Recently, I happened to stumble across some data I collected during my general psychology lab sessions with my students, where we explored whether our faces really show detectable traces of our personalities.
@@ -8472,7 +8472,7 @@ It worked surprisingly well given how simple the approach is—at least for me a
 # What actually makes us happier?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/systematic-review-of-happiness-interventions
 Date: 2025-05-06
-Tags: well-being, psychology, meta-analysis
+Tags: well-being, meta-analysis, experiments, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-05-06-systematic-review-of-happiness-interventions/
 
 A recent systematic review by [Folk & Dunn (2024)](https://www.annualreviews.org/content/journals/10.1146/annurev-psych-022423-030818) explored what actually boosts our subjective well-being by focusing only on preregistered experiments—studies with pre-declared analysis plans that help prevent cherry-picking and the inflated effect sizes that plagued earlier happiness research.
@@ -8586,7 +8586,7 @@ ggplot(points, aes(d, y)) +
 # I’ve finally lived to see the day…
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-and-market-basket-analysis
 Date: 2025-04-30
-Tags: machine-learning, teams, motivation, personality
+Tags: machine-learning, teams, hogan-assessments, personality, motivation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-30-people-analytics-and-market-basket-analysis/
 
 Early in my data science journey, one method that kept popping up in courses and study materials was market basket analysis—a simple technique designed to identify items that commonly occur together, typically in retail scenarios. In this context, many of you probably remember the famous “beer and diapers” example from the ’90s—the finding that young dads were often picking up a six-pack and diapers in the same trip to the store.
@@ -8610,7 +8610,7 @@ The long wait was probably simply because the PA problems I’d worked on hadn�
 # RWA – A go-to tool for key drivers analysis of employee survey data?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/rwa
 Date: 2025-04-22
-Tags: employee-survey, regression-analysis
+Tags: employee-survey, regression-analysis, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-22-rwa/
 
 If you've been working with employee survey data for a while, you're probably familiar with [Relative Weights Analysis (RWA)](https://www.scotttonidandel.com/rwa-web). But for those of us who started working with this type of data on a regular basis more recently, discovering RWA can be a (very welcome) surprise. 🤓
@@ -8991,7 +8991,7 @@ ggplot2::ggplot(final_results, aes(x = Predictor, y = RescaledWeight)) +
 # Why do psychologists disagree—even when they use the same data and methods?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/scientific-divides-and-cognitive-traits
 Date: 2025-04-18
-Tags: psychology, critical-thinking, cognitive-science, diversity
+Tags: cognitive-science, research-methods, diversity
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-18-scientific-divides-and-cognitive-traits/
 
 An interesting new study published in *Nature Human Behaviour* by [Sulik et al. (2025)](https://doi.org/10.1038/s41562-025-02153-1) suggests the answer might lie within the psychologists themselves.
@@ -9021,7 +9021,7 @@ The study thus serves as a valuable reminder that scientific disagreements may n
 # Causal insights with no code?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/visual-diff-in-diff
 Date: 2025-04-15
-Tags: data-science, causal-inference, difference-in-differences, evidence-based-management, impact-evaluation
+Tags: causal-inference, quasi-experiments, impact-evaluation, dashboards, employee-turnover
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-15-visual-diff-in-diff/
 
 If there’s one causal inference method that is both intuitive and easy to explain—even to non-data folks—it’s difference-in-differences (DiD).
@@ -9053,7 +9053,7 @@ What do you think? Could this be a useful piece of the puzzle in boosting data l
 # Putting the "ideal" personality for high work engagement in a broader context
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-and-work-engagement
 Date: 2025-04-08
-Tags: employee-engagement, personality, big-five, meta-analysis
+Tags: personality, big-five, engagement-and-satisfaction, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-08-personality-and-work-engagement/
 
 It's well-known that personality explains a large part of work engagement. For example, a recent meta-analysis by [Fokuzaki & Iwata (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980698/?hl=en-US) on this topic concluded that “*conscientiousness had the strongest association with WE (ρ=0.41), followed by extraversion and openness to experience (0.38), neuroticism (−0.36), and agreeableness (0.27). Moreover, 30% of the WE variance could be explained by the five-factor model (R^2^=0.33, 95%CI=0.26–0.49)*”.
@@ -9105,7 +9105,7 @@ In short, personality matters, but it seems to be far from the one-ideal-persona
 # What topics might you encounter at the SIOP 2025 conference?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/siop-2025-conference-events
 Date: 2025-04-04
-Tags: siop, i-o-psychology, topic-analysis
+Tags: text-analytics, siop
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-04-04-siop-2025-conference-events/
 
 My LinkedIn bubble these days is full of posts from the [SIOP](https://www.siop.org/) 2025 conference. Unfortunately, it’s too far for me to attend in person. So, to participate at least symbolically, I quickly ran a [BERTopic](https://maartengr.github.io/BERTopic/index.html) pipeline on the SIOP event schedule to see what some of the major topics are and what I'll be missing. 😁
@@ -9131,7 +9131,7 @@ To everyone attending, enjoy the conference—and please share some summaries on
 # Did the Nobel Prize put causal inference on the public radar?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/nobel-prize-and-causal-inference-popularity
 Date: 2025-03-30
-Tags: causal-inference, segmented-regression, time-series, bayesian-statistics, r
+Tags: causal-inference, quasi-experiments, time-series, bayesian-statistics, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-03-30-nobel-prize-and-causal-inference-popularity/
 
 For me—and probably for many others—the final wake-up call to start taking causal inference seriously came when [David Card, Joshua Angrist, and Guido Imbens were awarded the Nobel Prize (NP)](https://www.nobelprize.org/prizes/economic-sciences/2021/press-release/) in October 2021 for demonstrating "*what conclusions about cause and effect can be drawn from natural experiments*" using econometric methods.
@@ -9623,7 +9623,7 @@ posterior_plots(model=data_analysis_model, search_term_name = "data_analysis")
 # How to get causal interpretation for the Employee Attrition dataset?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/econml-and-employee-attriton
 Date: 2025-03-18
-Tags: causal-inference, python, employee-turnover
+Tags: causal-inference, double-machine-learning, machine-learning, employee-turnover, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-03-18-econml-and-employee-attriton/
 
 To be honest, whenever I see an analysis using the popular [IBM Employee Attrition dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset), I tend to ignore it and quickly skip to something more interesting and engaging. A classic search for shiny new things in action. 😉
@@ -9659,7 +9659,7 @@ IMO, pretty cool stuff. It seems we indeed live not only in an AI revolution but
 # How to analyze employee survey results with less (selection) bias?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/psw-and-selection-bias-in-employee-surveys
 Date: 2025-03-10
-Tags: employee-survey, causal-inference
+Tags: employee-survey, causal-inference, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-03-10-psw-and-selection-bias-in-employee-surveys/
 
 When analyzing employee survey results, do you systematically account for the fact that your response rate isn't 100% and that participation isn't random, as employees probably decide to participate based on their satisfaction levels—the very thing you're aiming to measure?
@@ -9918,7 +9918,7 @@ What’s your perspective? Have you seen an example of turning demographic data 
 # Experiencing and seeing team similarities and differences
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/team-maps
 Date: 2025-02-26
-Tags: personality, teams, data-visualization, feedback
+Tags: personality, hogan-assessments, teams, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-02-26-team-maps/
 
 One of the most powerful and impactful ways to present team personality profiles during team development workshops—at least in my experience—is by allowing people to experience their similarities and differences as spatial distances in the real world.
@@ -9948,7 +9948,7 @@ To sum it up, if you run team development workshops, give it a try—your client
 # A way to make prediction models more precise and interpretable at the same time?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/causal-identification-and-feature-selection
 Date: 2025-02-13
-Tags: causal-inference, machine-learning, predictive-analytics, interpretability
+Tags: causal-inference, machine-learning, causal-graphs, interpretability
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-02-13-causal-identification-and-feature-selection/
 
 I just came across an interesting paper by [Ding, Zhang, & Bos (2018)](https://arxiv.org/abs/1712.07708?utm_source=chatgpt.com), who used automatic causal identification algorithms for feature selection and achieved better prediction performance with models based on these features than with models built in a more traditional way.
@@ -9982,7 +9982,7 @@ Does anyone have experience with this specific approach to feature selection? Fe
 # And what are your career hurdles?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/career-hurdles
 Date: 2025-02-05
-Tags: career-development, i-o-psychology, meta-analysis
+Tags: career-development, meta-analysis, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-02-05-career-hurdles/
 
 I came across an interesting meta-analytic review by [Ng & Feldman (2014)](https://www.sciencedirect.com/science/article/pii/S0001879114000761) that might be useful for setting priors about the hurdles people face when it comes to their perception of subjective career success (SCS). The authors estimated the impact of 54 specific hurdles, grouped into six categories that can potentially lower people's SCS:
@@ -10074,7 +10074,7 @@ P.S. As is evident from the code snippet above, the attached chart isn't straigh
 # How variations in analytic choices affect results?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/analytical-choices-and-variability
 Date: 2025-02-02
-Tags: open-science, data-science
+Tags: research-methods, statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-02-02-analytical-choices-and-variability/
 
 Unfortunately, the same bias can also creep into data analysis. Along the way, we make numerous decisions—some small, some significant—that impact our results. Yet, we often act as if none of these choices happened, believing we've arrived at the one true, objective finding.
@@ -10102,7 +10102,7 @@ P.S. If you want to see how your own approach would shape the results, you can d
 # Does your personality interfere with your self-awareness?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/self-awareness-and-personality
 Date: 2025-01-20
-Tags: personality, feedback
+Tags: personality, hogan-assessments, feedback, cognitive-biases, leadership-and-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-01-20-self-awareness-and-personality/
 
 Many wise people (starting with Plato and his 'Know thyself' idea?) suggest that [self-awareness](https://journals.sagepub.com/doi/full/10.1177/1052562921990065) is one of the key ingredients for psychological well-being, career success, and effective leadership, among other things.
@@ -10170,7 +10170,7 @@ Caveat: The sample used was very small (just 72 people!) and highly specific—m
 # We are probably more similar - and different - than expected
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-and-cultural-values
 Date: 2025-01-17
-Tags: personality, big-five, organizational-culture, multilevel-modeling, cross-cultural-differences
+Tags: personality, big-five, cross-cultural-differences, multilevel-modeling
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-01-17-personality-and-cultural-values/
 
 An interesting research paper by [Stackhouse et al. (2024)](https://www.sciencedirect.com/science/article/pii/S0191886924002551?ssrnid=4460757&dgcid=SSRN_redirect_SD) looked at the sources of variance in people’s [Big Five personality](https://www.sciencedirect.com/topics/psychology/five-factor-model-of-personality) and [Hofstede cultural values](https://en.wikipedia.org/wiki/Hofstede%27s_cultural_dimensions_theory) (individual-level vs nation-level differences), and at the relationship between these two types of individual characteristics, while taking into account the multi-level nature of the data.
@@ -10203,7 +10203,7 @@ All this suggests that the next time you feel an urge to guess someone’s perso
 # Unexpected protective effect of having a good manager?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/managerial-quality
 Date: 2025-01-15
-Tags: people-management, employee-turnover, causal-inference, statistics
+Tags: leadership-and-management, employee-turnover, causal-inference
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-01-15-managerial-quality/
 
 Until now, based on my personal experience and common sense, I would have been quite certain that it would increase the odds of a direct report's departure. After all, we like good bosses so much that we might follow them – even outside our current company, right?
@@ -10223,7 +10223,7 @@ Now, besides cross-validating the results, I am trying to understand the potenti
 # Self-Leadership: A New Superpower?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/self-leadership
 Date: 2025-01-09
-Tags: leadership, performance, remote-work, meta-analysis
+Tags: leadership-and-management, job-performance, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2025-01-09-self-leadership/
 
 A recent meta-analysis by [Knotts et al. (2022)](https://www.tandfonline.com/doi/abs/10.1080/1359432X.2021.1953988), covering 57 studies with over 16K participants, put some numbers on just how important this skill may be when it comes to improving individual outcomes. Here are some of the key findings:
@@ -10251,7 +10251,7 @@ And here's some food for thought to end on: With companies implementing flexible
 # Stop. Start. Continue.
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/new-years-resolution
 Date: 2024-12-30
-Tags: goal-setting, learning-and-development, fun-with-data
+Tags: motivation, behavioral-science, fun-with-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-12-30-new-years-resolution/
 
 As we enter this part of the year when the 'fresh start' effect can kick in and help us make some desirable changes in our lives, I began to wonder what types of changes people are most inclined to pursue. One way to approach this question is through the well-known [Stop, Start, Continue framework](https://clickup.com/blog/start-stop-continue/), commonly used in employee feedback and development.
@@ -10281,7 +10281,7 @@ More importantly, whatever stops, starts, and continues make it onto your New Ye
 # Divorce usually impacts both sides - but does that hold true for Brexit?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/brexit-uk-eurozone
 Date: 2024-12-15
-Tags: causal-inference, fun-with-data
+Tags: causal-inference, quasi-experiments, fun-with-data, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-12-15-brexit-uk-eurozone/
 
 This gap in the conversation provides a great opportunity to try out a causal inference method from the [CausalPy](https://causalpy.readthedocs.io/en/latest/?s=09) package, specifically, the [synthetic control method](https://en.wikipedia.org/wiki/Synthetic_control_method) (with the caveat that its implementation is still a wip, so the outputs should be taken with a grain of salt). Generally, this technique constructs a weighted combination of control units to mimic the characteristics of a treated unit, enabling us to estimate the causal effect of an intervention without a traditional control group.
@@ -10532,7 +10532,7 @@ plt.show()
 # "A new broom sweeps clean"
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/managers-and-performance-evaluations
 Date: 2024-12-12
-Tags: performance-management, employee-survey, i-o-psychology
+Tags: performance-management, leadership-and-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-12-12-managers-and-performance-evaluations/
 
 As the year comes to a close, my LinkedIn feed is buzzing with posts about performance evaluations - some positive, but mostly calling out the negatives. This, combined with reflecting on one of my own past experiences as a people manager, got me wondering: do managers who are relatively new to their direct reports tend to be stricter (or perhaps more objective?) in their evaluations, on average?
@@ -10562,7 +10562,7 @@ Curious if anyone has practical experiences with systematically studying the mec
 # Not all workplace relationships are created equal when it comes to retaining talent
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/instrumental-and-expressive-networks
 Date: 2024-11-21
-Tags: network-analysis, employee-turnover, meta-analysis
+Tags: network-analysis, employee-turnover, meta-analysis, collaboration
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-11-21-instrumental-and-expressive-networks/
 
 I recently came across an interesting and potentially useful meta-analysis by [Porter et al. (2018)](https://www.researchgate.net/publication/328379014_How_Do_Instrumental_and_Expressive_Network_Positions_Relate_to_Turnover_A_Meta-Analytic_Investigation/link/5bd1ee3fa6fdcc3a8da63aee/download?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InB1YmxpY2F0aW9uIiwicGFnZSI6InB1YmxpY2F0aW9uIn19) that used meta-analytic path analysis to explore specific mechanisms through which two types of workplace networks are related to employee turnover:
@@ -10591,7 +10591,7 @@ While there are some limitations to consider - such as the relatively small numb
 # ChatGPT as a new email writing coach?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/chatgpt-emails-and-causalpy
 Date: 2024-11-13
-Tags: communication, generative-ai, fun-with-data, causal-inference, python, human-ai-interaction
+Tags: generative-ai, time-series, causal-inference, quasi-experiments, communication, fun-with-data, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-11-13-chatgpt-emails-and-causalpy/
 
 I wanted to try out the new [CausalPy](https://causalpy.readthedocs.io/en/latest/?s=09) package for causal inference and was brainstorming interesting research questions to apply it to. My inspiration came from a recent wave of LI posts in my feed, all sharing a chart showing a drop in Stack Overflow traffic after ChatGPT’s release in November 2022.
@@ -10714,7 +10714,7 @@ az.summary(last_cumulative_estimate)
 # How does your company stack up in the Big Nine Cultural Values?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/culture-500
 Date: 2024-11-11
-Tags: web-apps, organizational-culture, employee-survey, glassdoor, nlp
+Tags: organizational-culture, glassdoor, text-analytics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-11-11-culture-500/
 
 I recently came across the [Culture 500](https://sloanreview.mit.edu/culture500) - an interesting tool created by MIT Sloan Management Review and CultureX, which offers a data-driven evaluation of corporate culture across the Big Nine Cultural Values as assessed through analysis of over 1 million employee reviews on Glassdoor. The model used includes the following nine culture values:
@@ -10760,7 +10760,7 @@ To learn more about the methodology behind the tool, check out [this site](https
 # Do you use XmR charts for People Analytics use cases?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/xmr-charts-in-people-analytics
 Date: 2024-10-30
-Tags: web-apps, time-series, statistics, data-visualization, dashboards
+Tags: hr-metrics, time-series, dashboards, data-visualization
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-10-30-xmr-charts-in-people-analytics/
 
 I'm curious if anyone in People Analytics space has experience - good, bad, or a bit of both - using XmR charts for tracking and interpreting HR-related metrics and guiding follow-up process improvements, especially among non-technical end users.
@@ -10794,7 +10794,7 @@ P.S. The attached charts were created with [Xmrit, a free online tool](https://c
 # Do people’s personalities vary across different jobs?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-personality-fit
 Date: 2024-10-29
-Tags: web-apps, personality, big-five, career-development
+Tags: personality, big-five, career-development
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-10-29-job-personality-fit/
 
 Over the years, it seems I’ve gravitated toward a job family that aligns well with my personality - or at least, that’s how it appears when you find job choices of other similarly-minded people as a validation of your own choices 😉
@@ -10828,7 +10828,7 @@ If you’d like to try the tool yourself, here’s the [link](https://apps.psych
 # Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-and-non-linearities
 Date: 2024-10-26
-Tags: personality, predictive-analytics, regression-analysis, machine-learning, interpretability
+Tags: personality, hogan-assessments, machine-learning, interpretability, job-performance, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-10-26-personality-and-non-linearities/
 
 I recently came across a post discussing research that highlights how the prediction power of personality traits in relation to business outcomes may be underestimated because most studies rely on linear analytical methods, which, unlike many ML algorithms like Random Forest or XGBoost, fail to capture and utilize nonlinear signals in the data.
@@ -11013,7 +11013,7 @@ ggplot()+
 # Simulating the "survivorship" effect in employee satisfaction data over time
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/tenure-vs-satisfaction
 Date: 2024-10-02
-Tags: employee-turnover, employee-satisfaction, simulation, r
+Tags: employee-turnover, engagement-and-satisfaction, simulation, longitudinal-data, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-10-02-tenure-vs-satisfaction/
 
 In a [recent post on LinkedIn](https://www.linkedin.com/posts/ludekstehlik_employeesatisfaction-tenure-age-activity-7237423725715820545-Gr7x?utm_source=share&utm_medium=member_desktop), I shared a research paper by [Dobrow & Ganzach (2014)](https://www.researchgate.net/publication/276893636_Job_Satisfaction_over_Time_A_Longitudinal_Study_of_the_Differential_Roles_of_Age_and_Tenure) that used longitudinal data to disentangle the effects of age and job tenure on employee satisfaction and concluded that people are on average more satisfied with their jobs over their lifetimes, but their satisfaction declines over time within a given company (see the illustrative chart below).
@@ -11188,7 +11188,7 @@ Although this mechanism seems to provide a plausible answer to the reader's ques
 # Motivation vs. Performance: What causes what?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/performance-vs-motivation
 Date: 2024-09-20
-Tags: performance, motivation, meta-analysis, causal-inference
+Tags: motivation, job-performance, meta-analysis, causal-inference, structural-equation-modeling
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-09-20-performance-vs-motivation/
 
 The authors of the paper examined four competing hypotheses:
@@ -11229,7 +11229,7 @@ For a deeper dive into this research, check out the full article [here](https://
 # Why are introverts often described in terms of negative emotionality, and should they be?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/extraversion-vs-neuroticism
 Date: 2024-09-18
-Tags: personality, big-five
+Tags: personality, big-five, psychometrics, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-09-18-extraversion-vs-neuroticism/
 
 In public discourse, one often encounters defenses of the strengths and advantages of introverts in a world that generally prefers and celebrates more extroverted behaviors. While this advocacy can have many positive effects, it seems to me that those defending introverts often (mistakenly?) describe them in terms of negative emotionality, such as shyness, anxiety, fear, insecurity, etc., i.e. in terms of qualities that fall under the umbrella of the trait of Neuroticism rather than Extraversion.
@@ -11421,7 +11421,7 @@ These patterns could indeed provide an answer to the question posed in the title
 # Are people during exit surveys more honest in their responses than in engagement surveys?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/honesty-in-engagement-vs-exit-surveys
 Date: 2024-09-12
-Tags: employee-experience, employee-survey, psychometrics
+Tags: employee-survey, psychometrics, employee-turnover, longitudinal-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-09-12-honesty-in-engagement-vs-exit-surveys/
 
 One way to test whether this ‘political distortion’ exists, or to what extent, is to examine how consistent the responses of voluntarily departing employees are across the exit and engagement surveys. If such a distortion exists, one would expect to see in the data that the primary reason people gave for leaving is NOT reflected in lower scores on the corresponding items in the most recent engagement survey they completed before leaving the company, compared to leavers who gave a different primary reason. Another compatible observation would be that the primary reason for leaving DOES translate into lower scores, but this effect diminishes with the longer lag between the administration of the two surveys, because people further away from the actual date of departure may not have decided whether to leave and may therefore feel less free to express their true positions on politically sensitive topics.
@@ -11465,7 +11465,7 @@ Despite all the uncertainty, it was a very useful exercise to confront my though
 # Unpacking surprises in the women’s 100m World Championships
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/sprint
 Date: 2024-09-04
-Tags: fun-with-data, project-management, performance, statistics
+Tags: fun-with-data, statistics, multilevel-modeling, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-09-04-sprint/
 
 I just finished watching Netflix's excellent sport documentary [Sprint](https://www.imdb.com/title/tt28669701/), which shows the ups and downs of several top male and female sprinters during their 2023 season.
@@ -11724,7 +11724,7 @@ DT::datatable(
 # People may signal their exit intentions not only by their actions but also by their inactions
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/survey-participation-and-attrition-prediction
 Date: 2024-08-29
-Tags: web-apps, employee-turnover, employee-survey, survey-participation, predictive-analytics
+Tags: employee-turnover, employee-survey
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-survey-participation-and-attrition-prediction/
 
 I recently came across a LI post discussing a more or less surprising fact about the relatively high predictive power of a single item from employee surveys in relation to employee turnover. The item in question was a simple question about the employee's intention to stay with the company if they were offered the same job at another organization. An insight corresponding to my mom’s wise advice she gave me when I was a small child: If you don’t know, just ask, most people will be happy to answer 🙂
@@ -11758,7 +11758,7 @@ Have you noticed any other forms of inaction that might predict an intention to 
 # Insights from the Team Assessment Survey results of C-suite teams
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/tas-c-suit-teams
 Date: 2024-08-29
-Tags: teams, network-analysis
+Tags: teams, network-analysis, leadership-and-management, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-tas-c-suit-teams/
 
 Recently, [Dr. Gordon (Gordy) Curphy](https://www.linkedin.com/in/gordoncurphy/) posted an insightful [article discussing lessons learned from working with nearly 40 C-suite teams](https://www.linkedin.com/pulse/lessons-learned-working-c-suite-teams-gordon-gordy-curphy-phd-yezgc/?trackingId=jSnNpf%2B89EccpKTSog38IA%3D%3D), based on their results in the [Team Assessment Survey (TAS)](https://rocketmodelforteams.com/what-is-rocket-model/), a tool designed to evaluate the efficiency and effectiveness of teams by assessing various factors that contribute to team performance.
@@ -11852,7 +11852,7 @@ P.S. Kudos to ChatGPT for extracting the data from the screenshot of the data ta
 # Kohonen's Self-Organizing Maps
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/kohonen-self-organizing-maps
 Date: 2024-08-21
-Tags: data-visualization, data-science, machine-learning, personality, big-five, work-life-balance
+Tags: machine-learning, data-visualization, personality, big-five, well-being, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-08-21-kohonen-self-organizing-maps/
 
 Recently, I needed to explore the interactions of several variables in relation to a variable of interest, and I was wondering what tool could help me, until I remembered that in the distant past I had used [Kohonen's Self-Organizing Maps (SOMs)](https://en.wikipedia.org/wiki/Self-organizing_map) in such situations - an artificial neural network designed for unsupervised learning that relies on competitive learning mechanism to preserve topological properties of high-dimensional data and map them onto a lower-dimensional grid for visualization and clustering.
@@ -12015,7 +12015,7 @@ If you find yourself in a similar situation, definitely give it a try. Happy exp
 # Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/linkedin-contacts-job-positions
 Date: 2024-08-15
-Tags: nlp, generative-ai, topic-analysis, linkedin, collaboration
+Tags: text-analytics, generative-ai, embeddings, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-08-15-linkedin-contacts-job-positions/
 
 I took advantage of one rainy day during my vacation to dive into some LI data and explore what my nearly 7K contacts are doing professionally.
@@ -12161,7 +12161,7 @@ P.S. If interested, feel free to check out [one of my earlier apps](https://blog
 # Does a stick work?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-insecurity-and-behavioral-outcomes
 Date: 2024-07-01
-Tags: motivation, meta-analysis, performance-management, incentives
+Tags: motivation, compensation-and-incentives, performance-management, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-07-01-job-insecurity-and-behavioral-outcomes/
 
 Such data seems to be provided by an interesting meta-analysis conducted by [Jiang, Lawrence, and Xu (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/job.2652). The authors conclude that although job insecurity has curvilinear relationships with some employee workplace behaviors, such as task performance and organizational citizenship behavior (OCB-organization) (i.e., they first decrease and then increase with increasing job insecurity after reaching a certain inflection point), it is not a good motivational strategy for several reasons:
@@ -12192,7 +12192,7 @@ For more interesting details of the study, check the original paper [here](https
 # Using network graph modeling to capture overarching thematic clusters in employee comments
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/network-graph-employee-comments
 Date: 2024-06-24
-Tags: employee-survey, topic-analysis, network-analysis, generative-ai, ai, python, r
+Tags: text-analytics, network-analysis, employee-survey, generative-ai, glassdoor, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-06-24-network-graph-employee-comments/
 
 I recently came across a [qualitative study](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1293171/full?utm_source=F-AAE&utm_source=sfmc&utm_medium=EMLF&utm_medium=email&utm_campaign=MRK_2309690_a0P58000000G0YfEAK_Psycho_20240227_arts_A&utm_campaign=Article%20Alerts%20V4.1-Frontiers&id_mc=312035856&utm_id=2309690&Business_Goal=%25%25__AdditionalEmailAttribute1%25%25&Audience=%25%25__AdditionalEmailAttribute2%25%25&Email_Category=%25%25__AdditionalEmailAttribute3%25%25&Channel=%25%25__AdditionalEmailAttribute4%25%25&BusinessGoal_Audience_EmailCategory_Channel=%25%25__AdditionalEmailAttribute5%25%25) that used interviews with NHS Covid staff to explore the impact of working in COVID during a pandemic on their experience, ability to work effectively together and the impact of social dynamics (e.g. cohesion, social support) on teamwork and mental health.
@@ -12525,7 +12525,7 @@ networkD3::forceNetwork(
 # Can there be too much cognitive diversity in teams?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cognitive-diversity
 Date: 2024-06-04
-Tags: diversity, cognitive-science, teams
+Tags: teams, diversity, cognitive-science
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-06-04-cognitive-diversity/
 
 In a very interesting study, [Aggarwal et al. (2019)](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00112/full) investigated how the diversity of cognitive styles in teams (as measured by object-spatial imagery and OSIVQ verbal questionnaire) indirectly affects team learning through collective intelligence (as measured by a battery of various tasks, including the minimum-effort tacit coordination game to estimate team learning).
@@ -12552,7 +12552,7 @@ These results thus suggest that good old "moderation" might be a sound guiding p
 # Estimating body height using an inventory?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/body-height-inventory
 Date: 2024-05-30
-Tags: web-apps, psychometrics, learning-and-development
+Tags: psychometrics, teaching-tools
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-05-30-body-height-inventory/
 
 Out of curiosity and a bit for fun, I just completed the 11-item height inventory by Hynek Cigler from the Department of Psychology, FSS MU, a teaching aid designed to demonstrate some of the basics of measurement in psychology and related fields.
@@ -12581,7 +12581,7 @@ The inventory is in Czech, but the online translation in Chrome does a pretty go
 # What makes people more likely to comment on a question in an employee survey?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/probability-of-comments-in-a-survey
 Date: 2024-05-21
-Tags: employee-survey, employee-experience, machine-learning, interpretability, python
+Tags: employee-survey, machine-learning, interpretability, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-05-21-probability-of-comments-in-a-survey/
 
 I've been curious about this for a while, but until recently, I only had my personal pet theories to rely on. Luckily, one of my recent projects gave me the chance to explore this question with real-world data and satisfy my curiosity a bit.
@@ -12779,7 +12779,7 @@ for item in items:
 # NetLogo: Don’t tell me, show me
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/netlogo
 Date: 2024-04-28
-Tags: simulation, learning-and-development
+Tags: simulation, teaching-tools
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-04-28-netlogo/
 
 Recently, my 10-year-old son came across the concept of the [exploration vs. exploitation dilemma](https://en.wikipedia.org/wiki/Exploration-exploitation_dilemma) in one of his popular science books and asked me to help him understand it.
@@ -12815,7 +12815,7 @@ Btw, I can't wait for my son to stumble upon the topic of how order can arise wi
 # Feedback can be a gift or a curse...
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/feedback-effect-on-performance
 Date: 2024-04-21
-Tags: feedback, performance, meta-analysis
+Tags: feedback, job-performance, meta-analysis, motivation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-04-21-feedback-effect-on-performance/
 
 From personal experience, I've “always” known that feedback can have both positive and negative effects on my performance, depending on various factors (e.g. clarity, tone, timing, etc.). However, I wasn't aware of the data supporting this **dual nature of feedback** until I stumbled upon [a meta-analysis by Kluger & DeNisi (1996)](https://www.researchgate.net/publication/232458848_The_Effects_of_Feedback_Interventions_on_Performance_A_Historical_Review_a_Meta-Analysis_and_a_Preliminary_Feedback_Intervention_Theory).
@@ -12845,7 +12845,7 @@ The results showed that the effectiveness of FI indeed tends to decrease as the 
 # If you are a leader, don't be afraid to be a nice one
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/nice-leaders
 Date: 2024-03-21
-Tags: personality, big-five, leadership
+Tags: leadership-and-management, personality, big-five, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-03-21-nice-leaders/
 
 Contrary to the old adage that "nice guys finish last", a [meta-analysis by Blake et al. (2022)](https://www.sciencedirect.com/science/article/pii/S1048984321000989) that examined the relationship between leader agreeableness and leadership outcomes found that leader agreeableness was positively related to both leadership effectiveness and leadership emergence, though more strongly to the latter.
@@ -12873,7 +12873,7 @@ The article also contains other interesting results of various moderation and po
 # Does agile pay off?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/agile-project-management
 Date: 2024-03-06
-Tags: i-o-psychology, project-management, meta-analysis
+Tags: teams, meta-analysis, engagement-and-satisfaction, job-performance
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-03-06-agile-project-management/
 
 I must admit with some shame that it was only when I came across the meta-analysis by [Koch et al. (2023)](https://bpspsychub.onlinelibrary.wiley.com/doi/pdf/10.1111/joop.12429) that I wondered whether there was any systematic evidence to support the benefits of an Agile Project Management (APM).
@@ -12906,7 +12906,7 @@ So pretty good news for APM proponents, however, it's good to keep in mind that 
 # A showdown between the Big Five, Enneagram, MBTI, and astrology
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-frameworks-contest
 Date: 2024-02-29
-Tags: personality, validity, big-five, critical-thinking
+Tags: personality, big-five, validity, critical-thinking
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-02-29-personality-frameworks-contest/
 
 Just came across a nice, however small (N=559) and, AFAIK, non-peer reviewed, [study](https://www.clearerthinking.org/post/how-accurate-are-popular-personality-test-frameworks-at-predicting-life-outcomes-a-detailed-investi) comparing accuracy of popular personality test frameworks at predicting 37 different life outcomes (e.g., frequency of exercise, life satisfaction, number of close friends, etc.).
@@ -13091,7 +13091,7 @@ remaining_plot(data_wine, "Wines", last_start=10)
 # Biases introduced by video backgrounds during video interviews
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/video-interviews-and-biases
 Date: 2024-02-15
-Tags: employee-selection, cognitive-biases
+Tags: recruitment-and-selection, cognitive-biases, experiments
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-02-15-video-interviews-and-biases/
 
 A recent set of experimental studies conducted by [Roulin et al. (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/job.2680) sought to determine whether and how the backgrounds in video interviews (VIs) could influence evaluators' judgments by revealing potentially stigmatizing features that are typically hidden in traditional selection contexts, but can become visible during VIs. The research specifically explored the impact of parental status, sexual orientation, and political affiliation on evaluators' perceptions.
@@ -13120,7 +13120,7 @@ These results suggest that standardizing video backgrounds during virtual interv
 # Creating new candidate topic labels on the fly during topic analysis with GenAI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/topic-analysis-with-genai
 Date: 2024-02-05
-Tags: topic-analysis, employee-survey, generative-ai, ai
+Tags: text-analytics, generative-ai, employee-survey, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-02-05-topic-analysis-with-genai/
 
 One way to use GenAI for topic analysis of employee or customer feedback is to use zero-shot learning and test each comment against a pre-set list of topics that you think cover all relevant themes of interest.
@@ -13209,7 +13209,7 @@ for topic in topic_labels:
 # Fostering psychological safety in the workplace
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/psychological-safety-and-rct
 Date: 2024-01-21
-Tags: teams, experiments, evidence-based-management, causal-inference, impact-evaluation
+Tags: teams, leadership-and-management, experiments, causal-inference, impact-evaluation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-01-21-psychological-safety-and-rct/
 
 At Sanofi, we recently welcomed [Prof. Dr. Florian Englmaier](https://www.linkedin.com/in/florian-englmaier-4759b05/?originalSubdomain=de) at our People Insights Seminar, where he shared with us his intriguing [research on interventions that enhance psychological safety](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4141538).
@@ -13253,7 +13253,7 @@ For more details, see the [original paper](https://papers.ssrn.com/sol3/papers.c
 # Fighting with faking in personality assessments
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/personality-assessments-and-faking
 Date: 2024-01-11
-Tags: personality, psychometrics, validity
+Tags: personality, psychometrics, validity, recruitment-and-selection, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-01-11-personality-assessments-and-faking/
 
 If you are using personality assessments in a high-stakes setting where faking is a more frequent problem, such as in the context of employee selection, you should pay attention to the meta-analytic study by [Speer et al. (2023)](https://www.researchgate.net/publication/371619243_Comparing_forced-choice_and_single-stimulus_personality_scores_on_a_level_playing_field_A_meta-analysis_of_psychometric_properties_and_susceptibility_to_faking) that compared forced-choice (FC) and traditional single-stimulus (SS) personality assessments in terms of criterion-related validity and susceptibility to faking in terms of mean shifts and decreases in validity.
@@ -13282,7 +13282,7 @@ So, although FC measures are not completely immune to faking, they seem to show 
 # How should teams be designed to be creative and innovative?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/team-design-creativity-innovation
 Date: 2024-01-08
-Tags: teams, innovation, leadership, meta-analysis
+Tags: teams, meta-analysis, leadership-and-management, diversity, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-01-08-team-design-creativity-innovation/
 
 If you are responsible for managing a team that is expected to be creative and come up with innovative solutions, you may be interested in the findings of [Byron et al.'s (2023)](https://onlinelibrary.wiley.com/doi/abs/10.1111/peps.12501) meta-analysis of team-design-related antecedents of team creativity and innovation. The meta-analysis aggregated results from 134 field studies (11,353 teams) and 35 student studies (2,485 teams) and revealed the following regularities, among others:
@@ -13383,7 +13383,7 @@ What might be the practical implications for managers?
 # Do high-low range goals aid in maintaining motivation over time?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/goal-setting
 Date: 2024-01-02
-Tags: goal-setting, motivation
+Tags: motivation, behavioral-science
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-01-02-goal-setting/
 
 Being at the time of year when [the "fresh start" effect](https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf) can help with achieving goals, like many, I'm contemplating what goals to set for the upcoming year and exploring strategies to enhance their attainability.
@@ -13403,7 +13403,7 @@ However, given the low-stakes circumstances, the minimal investment required, th
 # Strength-based development and power-law vs. normal distribution of performance
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/strength-based-development-and-distributions
 Date: 2024-01-02
-Tags: performance-management, learning-and-development, python
+Tags: job-performance, learning-and-development, statistics, simulation, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2024-01-02-strength-based-development-and-distributions/
 
 I just came across the notion that power-law distribution of performance, as opposed to normal distribution, supports the concept of strength-based development. The reasoning was that developing specific strengths can lead to greater success than trying to raise all skills to at least average level.
@@ -13515,7 +13515,7 @@ Given these results, one should feel motivated to identify among the mix of fact
 # Does GenAI make me a better (more rational) thinker?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/gai-simulation-work-habits
 Date: 2023-12-13
-Tags: time-management, generative-ai, critical-thinking, decision-making, rationality, human-ai-interaction, ai-at-work
+Tags: generative-ai, human-ai-interaction, decision-making, critical-thinking, simulation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-12-13-gai-simulation-work-habits/
 
 When someone recently asked me how GenAI has changed my work habits, I realized that one of the profound changes is that I'm more often testing my ideas, assumptions, and hypotheses with various simulations, usually implemented in Python or R.
@@ -13537,7 +13537,7 @@ What about you? What work habits has GenAI changed in your case, if any?
 # Reflective and intuitive thinking styles
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/reflective-and-intuitive-thinking-styles
 Date: 2023-12-12
-Tags: meta-analysis, performance, employee-selection, learning-and-development, psychometrics
+Tags: cognitive-science, job-performance, recruitment-and-selection, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-12-12-reflective-and-intuitive-thinking-styles/
 
 [Alaybek et al. (2021)](https://onlinelibrary.wiley.com/doi/full/10.1111/peps.12443) quite recently conducted a meta-analysis examining the relations between individual differences in reflective (rational) and intuitive thinking styles and workplace task performance, and showed that reflective thinking style has a positive and non-zero relation with task performance (*ρ* = 0.213).
@@ -13559,7 +13559,7 @@ It seems that a reflective thinking style may bear some extra clues to workplace
 # Link between the Big Five personality traits and earnings
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/big-five-personality-and-earnings
 Date: 2023-11-29
-Tags: personality, big-five, labor-economics, meta-analysis
+Tags: personality, big-five, labor-economics, meta-analysis, compensation-and-incentives
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-29-big-five-personality-and-earnings/
 
 I recently stumbled upon [a meta-analysis by Alderotti, Rapallini, & Traverso (2023)](https://www.econstor.eu/bitstream/10419/237085/1/GLO-DP-0902rev.pdf) that explores the interesting topic of the link between the Big Five personality traits and earnings.
@@ -13584,7 +13584,7 @@ I know of at least two aspects of my personality that are unnecessarily costing 
 # How to support the adoption of Evidence-Based Management with a specialized GPT bot
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/ebm-gpt-bot
 Date: 2023-11-29
-Tags: evidence-based-management, i-o-psychology, generative-ai, ai, human-ai-interaction
+Tags: evidence-based-management, generative-ai
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-29-ebm-gpt-bot/
 
 One of the reasons why managers and organizations generally don't apply the principles of Evidence-Based Management as often as they could or should is the perceived difficulty and complexity of the entire process. Hiring professional consultants is one solution, but it may be too expensive for many.
@@ -13610,7 +13610,7 @@ Give it a try and let me know what you think about this approach. Or even better
 # Rebuilding an employee survey with the help of NLP tools
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/rebuilding-a-survey-with-the-help-of-nlp-tools
 Date: 2023-11-27
-Tags: employee-survey, nlp, generative-ai, psychometrics
+Tags: employee-survey, embeddings, text-analytics, generative-ai, psychometrics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-27-rebuilding-a-survey-with-the-help-of-nlp-tools/
 
 Sometimes you need to incorporate a new construct into an existing employee survey, but you also don't want to burden respondents with too many items.
@@ -13632,7 +13632,7 @@ I know this use case is not that common, but IMO still enough to make it worth k
 # Evidence on the presence of gender bias in selection settings
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/gender-gap-in-hiring-decisions
 Date: 2023-11-22
-Tags: gender-bias, diversity, experiments, meta-analysis, open-science, time-series
+Tags: gender-equality, recruitment-and-selection, experiments, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-22-gender-gap-in-hiring-decisions/
 
 [Schaerer et al. (2023)](https://www.sciencedirect.com/science/article/pii/S0749597823000560) conducted a pre-registered meta-analysis of 44 years of field experiments on gender gaps in hiring decisions with quite interesting results:
@@ -13660,7 +13660,7 @@ Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-22-
 # Surprising finding on the impact of job demands and control on workers’ well-being
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-demands-job-control-wellbeing
 Date: 2023-11-18
-Tags: well-being, meta-analysis
+Tags: well-being, meta-analysis, bayesian-statistics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-11-18-job-demands-job-control-wellbeing/
 
 According to [Huth & Chung-Yan (2023)](https://psyarxiv.com/z5bdk/), contrary to the position of many theories in the field of occupational health and stress, job control does not reduce the negative impact of job demands on workers' well-being.
@@ -14048,7 +14048,7 @@ Maybe you'll find the method described here useful in one of your ML projects. H
 # Sentiment analysis of employee survey comments using zero-shot classification
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/sentiment-analysis-validation
 Date: 2023-10-24
-Tags: machine-learning, ai, nlp, employee-survey, python
+Tags: text-analytics, employee-survey, machine-learning, r, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-10-24-sentiment-analysis-validation/
 
 Recently, I experimented with [zero-shot classification](https://huggingface.co/tasks/zero-shot-classification) - a machine learning task where the model classifies data into categories it hasn't encountered during training - to determine the sentiment of comments from an employee survey (positive, negative, mixed, neutral).
@@ -14148,7 +14148,7 @@ df['sentiment_score_mixed'] = prediction.apply(lambda x: x['scores'][x['labels']
 # Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/nlp-llm-and-onboarding
 Date: 2023-10-23
-Tags: web-apps, employee-experience, nlp, generative-ai, embeddings, ai, ai-at-work
+Tags: knowledge-management, embeddings, generative-ai, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-10-23-nlp-llm-and-onboarding/
 
 I believe that many of you have had a similar experience when you joined a new company: you have taken a ton of notes from various meetings and trainings, you know that the answer to your immediate question is in there somewhere, but it is too hard to find the right notes, so you capitulate and decide to try to find the answer in a different way, e.g. by asking a more tenured colleague.
@@ -14202,7 +14202,7 @@ Maybe you'll find some of these insights helpful in finding a better balance bet
 # Harnessing Bayesian analysis for business process simulation
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/bayesian-simulation
 Date: 2023-09-17
-Tags: bayesian-statistics, simulation, python, decision-making
+Tags: bayesian-statistics, simulation, decision-making, recruitment-and-selection, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-09-17-bayesian-simulation/
 
 One of the advantages of doing statistical analysis in a Bayesian framework is that its generative part makes it a natural fit for business process simulation, which incorporates all the uncertainties inherent in the statistical models we use to capture the patterns of interest.
@@ -14385,7 +14385,7 @@ And it doesn't have to end there. For example, this estimate can be combined wit
 # A plausible model of data-generating process eats ML algorithms for breakfast
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/dag-and-double-ml
 Date: 2023-09-03
-Tags: causal-inference, double-machine-learning, python
+Tags: causal-inference, double-machine-learning, causal-graphs, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-09-03-dag-and-double-ml/
 
 I'm just in the middle of studying the use of meta-learners for causal inference, i.e. how to repurpose conventional ML models to estimate treatment effect. One of the lessons I took away from this study so far is that no matter how fancy the ML algorithm we use, without a plausible model of the data-generating process, we cannot hope for an unbiased estimate of the treatment effect as without it, it is difficult to select relevant covariates and avoid those that introduce bias into our estimation (e.g. colliders, mediators and their descendants).
@@ -14653,7 +14653,7 @@ dml_plr_xgb.confint()
 # Embedding R (or Python) ML models in Power BI dashboards
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/r-and-power-bi
 Date: 2023-08-22
-Tags: data-visualization, r, python, machine-learning, dashboards
+Tags: dashboards, machine-learning, data-visualization, employee-turnover, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-08-22-r-and-power-bi/
 
 Note to start: Although the example presented in this post is demonstrated in R, it could be analogously implemented in Python as well.
@@ -14978,7 +14978,7 @@ This completed the work on our local computer. You can download the final dashbo
 # Vocational interests don't seem so uninteresting after all
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/vocational-interests
 Date: 2023-07-20
-Tags: career-development, meta-analysis, validity, performance
+Tags: career-development, meta-analysis, validity, job-performance
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-07-20-vocational-interests/
 
 To be honest, until recently, I tended to underestimate the importance of vocational interests in job performance prediction and considered questions about them during a job interview as a formality. In my defense, this view has also been supported by the low estimates of their predictive validity reported by classics such as [Schmidt & Hunter (1998)](https://psycnet.apa.org/record/1998-10661-006).
@@ -15006,7 +15006,7 @@ Note: The attached schemes are taken from another excellent resource on this top
 # Induced centralities
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/induced-centrality
 Date: 2023-07-14
-Tags: network-analysis, r
+Tags: network-analysis, collaboration, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-07-14-induced-centrality/
 
 While reading the excellent publication [Social Networks at Work](https://www.amazon.com/Social-Networks-Work-Organizational-Frontiers/dp/1138572632) from SIOP's Organizational Frontiers series (btw, highly recommended to all PA professionals), I came across the interesting and useful concept of induced centrality.
@@ -15186,7 +15186,7 @@ ggraph::ggraph(g, layout = "kk") + # other available layouts: 'star', 'circle', 
 # Searching & querying AIHR blog posts on People Analytics topics
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/searching-and-querying-aihr-blog-posts
 Date: 2023-07-11
-Tags: web-apps, people-analytics-practice, embeddings, learning-and-development
+Tags: people-analytics-practice, knowledge-management, embeddings, web-apps, generative-ai
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-07-11-searching-and-querying-aihr-blog-posts/
 
 It’s an app that allows you to quickly search for People Analytics topics in a database of almost 260 [AIHR blog posts](https://www.aihr.com/blog/) and get key ideas and insights from the posts that best match your search topic, with the possibility to go to the original post via a provided link.
@@ -15220,7 +15220,7 @@ GPT-6.1 Terra answers your question using my notes on individual sections of the
 # Using Bayesian shrinkage in reporting employee turnover
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/bayesian-shrinkage
 Date: 2023-07-03
-Tags: employee-turnover, hr-metrics, bayesian-statistics, r
+Tags: employee-turnover, hr-metrics, bayesian-statistics, multilevel-modeling, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-07-03-bayesian-shrinkage/
 
 It's a no-brainer that when comparing team performance on retention, the departure of one person in small teams with fewer members will have a more significant impact on turnover rates than it does in larger teams. However, this creates room for potential misinterpretation and inadequate actions.
@@ -15389,7 +15389,7 @@ If you are trying to deal with this effect in your reporting practice, can you s
 # A bet on a new job
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-comparator
 Date: 2023-06-28
-Tags: web-apps, career-development, bayesian-statistics, simulation, decision-making, decision-analysis
+Tags: decision-making, career-development, bayesian-statistics, simulation, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-28-job-comparator/
 
 Being in the final phase of my new job search, I wanted to be able to aggregate the information and impressions I gathered during the hiring process, with all the uncertainties, to make the best decision possible.
@@ -15427,7 +15427,7 @@ If you have at least two job offers to choose from, you may find the app as usef
 # Themes in Deloitte's Global Human Capital Trends between 2011 and 2023
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/deloitte-hc-trends-themes
 Date: 2023-06-27
-Tags: web-apps, future-of-work, generative-ai, embeddings, topic-analysis, dashboards, r, python
+Tags: text-analytics, embeddings, generative-ai, hr-management, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-27-deloitte-hc-trends-themes/
 
 Aside from satisfying a simple curiosity, it was also a good opportunity to try out a nerdy combination of various cool DS tools: openAI’s embeddings for determining trends similarity, UMAP for dimensionality reduction, DBSCAN for cluster analysis, openAI’s chat completion for cluster summarization and naming, Plotly and Shiny for the original dashboard, and Python and R for orchestrating it all.
@@ -15465,7 +15465,7 @@ If interested, explore [the interactive dashboard](https://lstehlik2809.github.i
 # Team-level predictors of innovation at work
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/team-level-predictors-of-innovation
 Date: 2023-06-22
-Tags: innovation, teams, meta-analysis
+Tags: teams, meta-analysis, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-22-team-level-predictors-of-innovation/
 
 At least this is suggested by an interesting [meta-analysis of team-level predictors of innovation at work](https://www.researchgate.net/publication/26762638_Team-Level_Predictors_of_Innovation_at_Work_A_Comprehensive_Meta-Analysis_Spanning_Three_Decades_of_Research) by Hülsheger, Anderson, & Salgado (2009).
@@ -15805,7 +15805,7 @@ It would certainly be possible to delve deeper into the results, but for a basic
 # Use of Bayesian networks in people analytics?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/bayesian-networks-in-people-analytics
 Date: 2023-06-05
-Tags: bayesian-statistics
+Tags: bayesian-statistics, causal-graphs, machine-learning
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-05-bayesian-networks-in-people-analytics/
 
 In a people analytics project I'm involved in, we were asked to come up with a prediction model that would perform reasonably well while being very easy to understand and interpret for non-technical users.
@@ -15832,7 +15832,7 @@ However, when searching for information about this method, we found that it is n
 # Another positive effect of mindfulness meditation on the horizon?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/mindfulness-and-objectivity
 Date: 2023-06-05
-Tags: decision-making, well-being, experiments, mindfulness
+Tags: well-being, experiments, decision-making
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-06-05-mindfulness-and-objectivity/
 
 Maybe, at least this is suggested by a pre-registered field experiment by [Ash et al. (2023)](https://www.sciencedirect.com/science/article/pii/S0165176523000228?via%3Dihub+), where people practicing [mindfulness meditation](https://en.wikipedia.org/wiki/Mindfulness) for 15 minutes a day for 2 weeks compared to an active control (listening to relaxing music) showed a reduced tendency to avoid painful information that may trigger worry or regret, with a likely mechanism for this effect being improved emotion regulation.
@@ -15850,7 +15850,7 @@ It's true that the observed effect was rather small and barely distinguishable f
 # Visualizing shifts in validity estimates for selection procedures
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/selection-procedures-validity-update
 Date: 2023-05-26
-Tags: i-o-psychology, validity, employee-selection, meta-analysis, data-visualization
+Tags: recruitment-and-selection, validity, meta-analysis, data-visualization, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-05-26-selection-procedures-validity-update/
 
 I suppose that many, if not the majority, of I/O psychology and people analytics folks have already heard about a new meta-analytic estimation of validity for selection procedures that is based on a more realistic range-restriction correction performed by [Sackett et al. (2022)](https://psycnet.apa.org/record/2022-17327-001).
@@ -15951,7 +15951,7 @@ Maybe the visualization will come in handy for you as well when trying to "rewir
 # Psychometric network analysis & employee survey data
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/psychometric-network-analysis
 Date: 2023-05-16
-Tags: network-analysis, psychometrics, employee-survey, employee-engagement, employee-satisfaction, r
+Tags: network-analysis, psychometrics, employee-survey, engagement-and-satisfaction, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-05-16-psychometric-network-analysis/
 
 If you're looking for an alternative to [factor analysis](https://en.wikipedia.org/wiki/Factor_analysis) for processing employee survey data, consider using psychometric network analysis (hereafter PNA).
@@ -16348,7 +16348,7 @@ I hope you find this post useful and that it inspires you to try PNA on your own
 # Employee commitment over time & regression to the mean
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/regression-to-the-mean
 Date: 2023-05-10
-Tags: critical-thinking, statistics, r
+Tags: statistics, critical-thinking, simulation, engagement-and-satisfaction, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-05-10-regression-to-the-mean/
 
 A vendor specializing in employee engagement measurements recently [presented their findings](https://www.cultureamp.com/blog/company-layoffs-myths) that companies with the highest and lowest levels of commitment prior to a layoff compared to the benchmark, experienced the largest decreases and largest increases in commitment post-layoff, respectively. They post-hoc-hypothesized that highly committed employees feel especially hurt and betrayed when layoffs occur.
@@ -16501,7 +16501,7 @@ Feel free to share your own experiences and encounters with the phenomena of reg
 # Improving a company career site with AI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/cv-job-match-career-site
 Date: 2023-05-04
-Tags: web-apps, recruitment, generative-ai, embeddings
+Tags: recruitment-and-selection, embeddings, generative-ai, web-apps, career-development
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-05-04-cv-job-match-career-site/
 
 My recent exploration of new job opportunities has inspired me to consider what I would appreciate as a job candidate when visiting the career site of a company I'd like to work for. Specifically, I would appreciate the following flow:
@@ -16533,7 +16533,7 @@ Let me know in the comments what you think about the flow and/or how you would i
 # GPT-4's performance in the knowledge test of evidence-based HRM practices
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/gpt4-and-e-b-hrm-practices
 Date: 2023-05-01
-Tags: generative-ai, ai, evidence-based-management, hr-management, people-management
+Tags: generative-ai, evidence-based-management, hr-management, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-05-01-gpt4-and-e-b-hrm-practices/
 
 Some time ago, I "replicated" [Rynes, Colbert, and Brown's 2002 study](https://psycnet.apa.org/record/2003-99255-001) on HR practitioners' beliefs about effective HR practices on a convenience sample of more than 140 LinkedIn users. [The results of this "replication"](https://blog-about-people-analytics.netlify.app/posts/2023-01-08-evidence-based-hrm-knowledge-test-results/) closely resembled the results of the original study. On average, respondents correctly answered 19.4 out of 35 items, achieving a 55% success rate, which was very close to the 57% average success rate in the original study (and also quite close to the 50% success rate that corresponds to random choice, given the TRUE/FALSE response format).
@@ -16593,7 +16593,7 @@ P.S. I didn't test the reliability of GPT-4's responses, nor did I set its tempe
 # Employee feedback analysis using tools from OpenAI
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/employee-feedback-analysis-using-openai
 Date: 2023-04-28
-Tags: web-apps, generative-ai, embeddings, feedback, topic-analysis, glassdoor, dashboards, python
+Tags: text-analytics, generative-ai, embeddings, employee-survey, glassdoor, web-apps, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-28-employee-feedback-analysis-using-openai/
 
 A while ago, I posted about the [potential of using GPT for processing open-ended feedback from employees](https://blog-about-people-analytics.netlify.app/posts/2023-02-26-chatgpt-and-employee-feedback/). I simply inputted a block of text into GPT and asked for a summary of the major topics found in the feedback. Although the output was quite accurate and the information compression achieved was very useful, this approach was somewhat limited in terms of scalability and granularity of the information provided.
@@ -16624,7 +16624,7 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 # When flawed statistical & causal reasoning leads to a valid conclusion anyway
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/glassdoor
 Date: 2023-04-24
-Tags: glassdoor, employee-experience, employee-satisfaction, employee-turnover
+Tags: glassdoor, engagement-and-satisfaction, employee-turnover, multilevel-modeling, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-24-glassdoor/
 
 One simple lesson from the observation that former employees tend to rate their employers more harshly on Glassdoor compared to current employees: **Strive to retain your employees, and you'll likely have a more satisfied workforce and better Glassdoor ratings** 😁
@@ -16797,7 +16797,7 @@ However, it doesn't mean that there is no signal in Glassdoor ratings. For examp
 # In need of multilevel correlations?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/multilevel-correlation
 Date: 2023-04-18
-Tags: statistics, multilevel-modeling, r
+Tags: multilevel-modeling, statistics, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-18-multilevel-correlation/
 
 I am currently in the middle of a project where I am working with nested data and need to report multilevel correlations.
@@ -16929,7 +16929,7 @@ ggplot(points, aes(AgilityMaturity, JobSatisfaction)) +
 # Consequences of time management in the workplace
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/time-management
 Date: 2023-04-17
-Tags: time-management, meta-analysis, employee-satisfaction, performance, well-being
+Tags: time-management, meta-analysis, engagement-and-satisfaction, job-performance, well-being
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-17-time-management/
 
 [Bedi & Sass (2022)](https://www.tandfonline.com/doi/abs/10.1080/00224545.2022.2159302?journalCode=vsoc20) conducted a meta-analytic review of the consequences of employee time management behaviors on several employee outcomes. What are the main insights?
@@ -16951,7 +16951,7 @@ Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-17-
 # Interpretable machine learning with modelStudio
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/interpretable-ml
 Date: 2023-04-13
-Tags: web-apps, interpretability, machine-learning, predictive-analytics, r
+Tags: machine-learning, interpretability, employee-turnover, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-13-interpretable-ml/
 
 There's a great new R package, [modelStudio](https://cran.r-project.org/web/packages/modelStudio/index.html), that makes it much easier for analysts to create both global and local interpretations of predictive models using an interactive interface.
@@ -17163,7 +17163,7 @@ modelStudio::modelStudio(
 # Estimating the impact of a new business app by piloting & method of difference-in-differences
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/app-piloting-and-dif
 Date: 2023-04-11
-Tags: experiments, difference-in-differences, impact-evaluation
+Tags: causal-inference, quasi-experiments, impact-evaluation
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-app-piloting-and-dif/
 
 When considering the introduction of a new business app, one of the benefits of piloting it is that it provides a great opportunity to test its causal impact on business processes or outcomes of interest. For example, in our pilots, apps are typically implemented for 3 or 6 months only in some teams and not in others. Such a situation creates ideal conditions for applying the difference-in-differences (DiD) method, which is used to approximate an experimental research design with observational data only.
@@ -17185,7 +17185,7 @@ So, next time you consider introducing a new business app, consider piloting it 
 # Impact of employee satisfaction at work on a company's bottom line
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/employee-satisfaction-and-company-bottom-line
 Date: 2023-04-11
-Tags: performance, employee-satisfaction, meta-analysis, i-o-psychology
+Tags: engagement-and-satisfaction, business-outcomes, longitudinal-data, meta-analysis, causal-inference
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-employee-satisfaction-and-company-bottom-line/
 
 There is now little doubt that employee attitudes, such as employee satisfaction or employee engagement, are to some extent related to performance - for some evidence in support of this claim, see, for example, the meta-analysis of the relationships between employee satisfaction, employee engagement and business unit-level performance conducted by [Harter, Schmidt, & Hayes (2002)](https://psycnet.apa.org/doiLanding?doi=10.1037%2F0021-9010.87.2.268).
@@ -17211,7 +17211,7 @@ Despite not being free of potential biases, these results add more weight to the
 # Effectiveness of interventions for encreasing employee engagement
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/engagement-interventions
 Date: 2023-04-11
-Tags: employee-engagement, causal-inference, meta-analysis, i-o-psychology, impact-evaluation
+Tags: engagement-and-satisfaction, impact-evaluation, meta-analysis, causal-inference
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-engagement-interventions/
 
 There is some evidence that engagement of employees has positive causal impact on the bottom line of organizations (see, for example, the meta-analysis by [Harter et al. (2010)](https://journals.sagepub.com/doi/abs/10.1177/1745691610374589), however, be aware of the specific definition of engagement used there, which focuses more on the contextual factors and conditions enabling engagement and less on the psychological states of engagement). Consequently, we might be naturally interested in whether we can positively influence engagement of employees through the use of certain interventions.
@@ -17235,7 +17235,7 @@ Have you implemented any interventions to boost engagement of employees in your 
 # Excel + Python = Word Document
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/excel-and-python
 Date: 2023-04-11
-Tags: data-science, python, ai
+Tags: python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-excel-and-python/
 
 In the spirit of "Excel isn't dead and is actually doing well" posts, I'm sharing one practical example of combining Excel and Python to do one specific job. It's not as exciting and sexy as ChatGPT, but it may still come in handy for someone, as it did for one of my friends.
@@ -17259,7 +17259,7 @@ May the Excel be with you 🙂
 # Employee outcomes & employees' job attitudes
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/job-attitudes-and-employee-outcomes
 Date: 2023-04-11
-Tags: employee-satisfaction, performance, employee-turnover, i-o-psychology
+Tags: engagement-and-satisfaction, job-performance, employee-turnover, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-job-attitudes-and-employee-outcomes/
 
 If you've ever measured employee job attitudes (i.e. constructs such as organizational commitment, procedural justice, distributive justice, job involvement,  job engagement, job satisfaction, etc.), you probably won't be surprised to learn that job attitudes are usually quite strongly correlated.
@@ -17287,7 +17287,7 @@ What job attitudes do you regularly measure in your company? And does it pay off
 # Where do managers put on their rose-tinted glasses the most?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/managers-overconfidence
 Date: 2023-04-11
-Tags: people-management, personality, teams
+Tags: leadership-and-management, cognitive-biases, teams
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-managers-overconfidence/
 
 The "illusory superiority" or "better-than-average effect" causes individuals to overestimate their abilities compared to others. Unsurprisingly, even managers and leaders fall for this trap. After all, they're human too, right? 😉 For a review of studies on this topic, see, for example, the systematic review by [Heavey et al. (2022)](https://journals.sagepub.com/doi/full/10.1177/01492063211062566).
@@ -17317,7 +17317,7 @@ Obviously, the size and demographics of the sample used are limited and conclusi
 # Are there meeting “yes-men”?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/meeting-yes-men
 Date: 2023-04-11
-Tags: meetings
+Tags: meetings, collaboration
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-meeting-yes-men/
 
 To test this hypothesis, they looked at the monthly number of meetings people attended and the relative frequency of their responses to meeting invitations. Here's what they found:
@@ -17342,7 +17342,7 @@ While the client couldn’t rule out that there might be some individuals fittin
 # Ask your personality using GPT
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/openai-personality-interpretation
 Date: 2023-04-11
-Tags: web-apps, generative-ai, ai, personality
+Tags: personality, hogan-assessments, generative-ai, psychometrics, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-openai-personality-interpretation/
 
 One of my friends recently asked me if I could provide him with an interpretation of a free personality test he took on the internet. As a joke, I asked him if he had already tried using GPT for this.
@@ -17384,7 +17384,7 @@ All the original caveats still apply, including the one about the Barnum effect.
 # Effectiveness of micro-breaks at work
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/micro-breaks
 Date: 2023-03-05
-Tags: well-being, performance, meta-analysis
+Tags: well-being, job-performance, meta-analysis
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-03-05-micro-breaks/
 
 If you feel you need a short break, take one - even if it is no longer than 10 minutes, it can increase your perceived well-being and some types of performance.
@@ -17430,7 +17430,7 @@ I suppose it's a **trade-off** that can't be completely solved in principle, but
 # Using ChatGPT to summarize and explore employee feedback?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/chatgpt-and-employee-feedback
 Date: 2023-02-26
-Tags: generative-ai, ai, hr-management, employee-engagement, employee-survey, ai-at-work
+Tags: generative-ai, text-analytics, employee-survey
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-26-chatgpt-and-employee-feedback/
 
 IMHO, ChatGPT and similar tools may be quite useful in the near future (and probably to some extent even today) to quickly summarize and explore the feedback provided by employees through open-ended questions in employee engagement and satisfaction surveys.
@@ -17452,7 +17452,7 @@ Has anyone experimented with ChatGPT on similar kinds of HR data?
 # Where to look first when considering meeting reset?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/large-and-recurring-meetings
 Date: 2023-02-26
-Tags: meetings
+Tags: meetings, time-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-26-large-and-recurring-meetings/
 
 When thinking about the meeting reset like they did in [Asana](https://hbr.org/2022/10/meeting-overload-is-a-fixable-problem), IMHO, it's not a bad idea to focus on one specific category of meetings first.
@@ -17476,7 +17476,7 @@ As illustrated in the attached chart, large and recurring meetings can represent
 # Attaching numbers to best practices for instant messaging
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/slack-best-practices
 Date: 2023-02-09
-Tags: communication, evidence-based-management
+Tags: communication, collaboration, hr-metrics
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-09-slack-best-practices/
 
 As many of you can probably confess, Slack and other instant messaging (IM) platforms can be both a blessing and a curse. To support the former and suppress the latter, authors of these tools and their users themselves have come up with several recommendations on how to use them effectively.
@@ -17504,7 +17504,7 @@ Would you add some other best practices for IM that have worked well for you and
 # HRM value chain and structural equation modeling - Moneyball case
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hrm-value-chain-and-sem
 Date: 2023-02-08
-Tags: hr-management, people-analytics-practice, structural-equation-modeling, bayesian-statistics, r
+Tags: hr-management, structural-equation-modeling, business-outcomes, bayesian-statistics, people-analytics-practice, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-hrm-value-chain-and-sem/
 
 As the economy cooled, more posts started appearing in my social bubble about how people analytics can prove its value, justify its existence, and increase its resilience to layoffs.
@@ -18094,7 +18094,7 @@ Would you consider such a visualization useful if you were engaged in organizati
 # Warning system for overloaded employees
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/overloaded-employees
 Date: 2023-02-08
-Tags: collaboration, layoffs, employee-turnover, employee-engagement
+Tags: collaboration, well-being, employee-turnover
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-overloaded-employees/
 
 One of the negative side-effects of layoffs and efforts to achieve the same (or ideally more) with fewer employees can be an increased workload for those who stay because they have to do the work of those who have left, which may lead to an increased risk of overload, disengagement, and voluntary quits.
@@ -18126,7 +18126,7 @@ What tools and/or signals do you use in your company to identify employees at in
 # Always messaging
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/slack-batching
 Date: 2023-02-08
-Tags: communication, collaboration, time-management, psychometrics
+Tags: communication, collaboration, time-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-slack-batching/
 
 When dealing with a large number of tasks and frequent task switching, two related concepts originating from computer science can be used: **[batch processing](https://en.wikipedia.org/wiki/Batch_processing)** and **[interrupt coalescing](https://en.wikipedia.org/wiki/Interrupt_coalescing)**.
@@ -18153,7 +18153,7 @@ There are advantages and disadvantages to both methods (face validity, accuracy,
 # Span of control and collaboration data
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/span-of-control
 Date: 2023-02-08
-Tags: organizational-design, collaboration, meetings
+Tags: organizational-design, collaboration, meetings, leadership-and-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-02-08-span-of-control/
 
 In determining the "optimal" span of control (SOC) for the company and specific departments and teams, it is always advisable to consider the context and strategy of the company, the way in which individual departments and teams should perform their work, and the level of competence of individual managers.
@@ -18182,7 +18182,7 @@ What factors do you typically consider when determining the optimal span of cont
 # Evaluation of the results of the evidence-based HRM knowledge test
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/evidence-based-hrm-knowledge-test-results
 Date: 2023-01-08
-Tags: evidence-based-management, hr-management, people-management
+Tags: evidence-based-management, hr-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2023-01-08-evidence-based-hrm-knowledge-test-results/
 
 In one of my <a href="https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/" target="_blank" rel="noopener" data-router-ignore="true">previous posts</a>, I shared an <a href="https://lstehlik2809.github.io/evidence-based-hrm-test/" target="_blank" rel="noopener" data-router-ignore="true">app</a> that tests knowledge of evidence-based HRM practices using items from <a href="https://psycnet.apa.org/record/2003-99255-001" target="_blank" rel="noopener" data-router-ignore="true">Rynes, Colbert, and Brown's 2002 study</a> on HR practitioners' beliefs about effective HR practices. The fact that more than 140 people completed the test allowed me to compare our current results with those of the participants in the original study (959 HR practitioners, mostly HR managers, with an average of 13.8 years of HR experience).
@@ -18226,7 +18226,7 @@ Please keep in mind that the comparison presented here is not entirely an apples
 # Can you really unplug?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/collaboration-during-vacations
 Date: 2022-12-17
-Tags: work-life-balance, well-being, collaboration
+Tags: well-being, collaboration, leadership-and-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-17-collaboration-during-vacations/
 
 Although most people know they need time off to stay mentally sharp, productive, and resilient over the long term, many confess they work when they're on vacation.
@@ -18252,7 +18252,7 @@ How are you doing in this respect? And do you have any tricks that help you unpl
 # Evidence-based HRM knowledge test
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/evidence-based-hrm-knowledge-test
 Date: 2022-12-17
-Tags: web-apps, evidence-based-management, hr-management, people-management
+Tags: evidence-based-management, hr-management, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-17-evidence-based-hrm-knowledge-test/
 
 ```r
@@ -18292,7 +18292,7 @@ Update: With more than 140 people completing the test, I was able to compare our
 # Signals of a good manager
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/good-manager
 Date: 2022-12-17
-Tags: people-management, collaboration, performance-management
+Tags: leadership-and-management, collaboration
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-17-good-manager/
 
 Many of you have probably already heard about [Google's Oxygen project](https://rework.withgoogle.com/blog/the-evolution-of-project-oxygen/) and its findings on the factors differentiating the highest and lowest-rated managers based on performance reviews, employee engagement surveys, interviews, and other sources of employee feedback. The final list included the following eight characteristics:
@@ -18331,7 +18331,7 @@ P.S. In a [later update](https://rework.withgoogle.com/blog/the-evolution-of-pro
 # One does not simply do a business without getting lost
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/mission-scale-from-tas
 Date: 2022-12-07
-Tags: teams, organizational-culture, motivation, goal-setting, hr-metrics
+Tags: teams, motivation, employee-survey
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-07-mission-scale-from-tas/
 
 ```r
@@ -18368,7 +18368,7 @@ That sounds a lot like the description of our last family trip. `r emoji::emoji(
 # How to quickly navigate dashboard users to what they need to know?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/change-detection
 Date: 2022-12-02
-Tags: data-visualization, time-series, python, dashboards
+Tags: dashboards, data-visualization, time-series, collaboration, python
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-12-02-change-detection/
 
 Since the beginning of our efforts at [Time is Ltd.](https://www.timeisltd.com/) to develop a comprehensive collaboration analytics platform, we have created several hundred collaboration metrics. As you can probably imagine, with such a huge amount of metrics, it was quite difficult for users to get something useful out of the platform.
@@ -18423,7 +18423,7 @@ Btw, what is your guess as to how much time you spend in each cell of the meetin
 # Some resources on staff retention and downsizing
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/resources-on-retention-and-downsizing
 Date: 2022-11-26
-Tags: web-apps, employee-turnover, layoffs, evidence-based-management
+Tags: employee-turnover, evidence-based-management
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-11-26-resources-on-retention-and-downsizing/
 
 I referred them to the following resources - maybe some of you will find them useful as well:
@@ -18445,7 +18445,7 @@ Feel free to share any other resources on this topic you think might be useful t
 # Evidence-based interventions that help reduce the gender pay gap
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/interventions-reducing-gender-pay-gap
 Date: 2022-11-18
-Tags: gender-pay-gap, gender-bias, evidence-based-management, impact-evaluation
+Tags: gender-equality, compensation-and-incentives, evidence-based-management, impact-evaluation, recruitment-and-selection
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-11-18-interventions-reducing-gender-pay-gap/
 
 If you are responsible for DEI initiatives in your company, you might be interested in a paper by [The Behavioural Insights Team](https://www.bi.team/) that lists several possible interventions to close the gender pay gap, divided into three categories based on the extent to which their effectiveness is supported by empirical evidence.
@@ -18496,7 +18496,7 @@ A final note. As useful as it is to know which interventions have a decent chanc
 # It's perfectly normal not to be normal
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-related-metrics-distribution
 Date: 2022-11-15
-Tags: hr-metrics, statistics, collaboration, performance, r
+Tags: hr-metrics, statistics, job-performance, collaboration, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-11-15-people-related-metrics-distribution/
 
 The fact is that many HR practitioners overestimate the frequency with which the phenomena they commonly encounter in their practice have a normal, bell-shaped, symmetrical distribution.
@@ -18895,7 +18895,7 @@ P.S. If you ever need to check the shape distribution of any of your metrics, yo
 # A visual introduction to Bayesian belief updating
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/bayesian-belief-updating
 Date: 2022-10-27
-Tags: bayesian-statistics, simulation, critical-thinking, rationality, r
+Tags: bayesian-statistics, simulation, teaching-tools, critical-thinking, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-10-27-bayesian-belief-updating/
 
 When trying to reduce uncertainty, even very small pieces of information count if you are patient and have some tool to combine them effectively. I recently re-read [Philip Tetlock's](https://en.wikipedia.org/wiki/Philip_E._Tetlock) book [Superforecasting](https://en.wikipedia.org/wiki/Superforecasting:_The_Art_and_Science_of_Prediction) and came across an excellent illustration of such a tool: [Bayesian belief updating](https://en.wikipedia.org/wiki/Bayesian_inference).
@@ -19070,7 +19070,7 @@ For those who would like to incorporate Bayesian reasoning into their managerial
 # Police cadet evaluation dataset
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/police-cadet-evaluation-dataset
 Date: 2022-10-24
-Tags: data-science, recruitment, learning-and-development
+Tags: recruitment-and-selection, job-performance, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-10-24-police-cadet-evaluation-dataset/
 
 While cleaning out my (very) old computer, I came across a hidden gem: a dataset with real-world data about police cadet evaluation. It was part of a tutorial from [Peltarion](https://en.wikipedia.org/wiki/Peltarion), an AI software company providing specialized software ([Synapse](https://en.wikipedia.org/wiki/Peltarion_Synapse)) for creating, training, evaluating, and deploying artificial neural networks and other adaptive systems (recently acquired by [King](https://en.wikipedia.org/wiki/King_(company))). AFAIK, this dataset is not part of any publicly available database with training datasets, so it may add a bit to the portfolio of possibilities for those involved and interested in people analytics.
@@ -19189,7 +19189,7 @@ If you want to download the dataset, you can do so here via the table above or v
 # Divide and... understand
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/conditional-inference-tree
 Date: 2022-10-18
-Tags: machine-learning, statistics, interpretability, predictive-analytics, r
+Tags: machine-learning, statistics, interpretability, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-10-18-conditional-inference-tree/
 
 When correlating collaboration metrics with business criteria that our clients are interested in, such as the size of the internal network of salespeople vs. their sales performance, we often encounter the question of where the breakpoint is when people start to score significantly higher/lower on a given criterion.
@@ -19371,7 +19371,7 @@ P.S. Thanks to [Filip Trojan](https://www.linkedin.com/in/filip-trojan-2543a36/)
 # Timeboxing. Does it really work?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/timeboxing
 Date: 2022-10-11
-Tags: time-management, regression-analysis, causal-inference
+Tags: time-management, causal-inference, regression-analysis, collaboration
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-10-11-timeboxing/
 
 In one of my [previous posts](https://blog-about-people-analytics.netlify.app/posts/2022-06-11-visual-inference-statistics/), I addressed the question of why people don't make more use of **[timeboxing](https://clockify.me/timeboxing)**, a time management tool relying on a well-researched self-regulatory technique called **[implementation intention](https://en.wikipedia.org/wiki/Implementation_intention)** - planning what you will do, when, and how.
@@ -19393,7 +19393,7 @@ Using this approach and our clients' collaborative data, I looked at the relatio
 # Are back-to-back meetings for good or bad?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/back-to-back-meetings
 Date: 2022-09-17
-Tags: meetings
+Tags: meetings, time-management, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-back-to-back-meetings/
 
 "Context, Context, Context" could be the headline of this post.
@@ -19477,7 +19477,7 @@ What is your approach to back-to-back meetings? Do you try to always have at lea
 # Collaboration and personality
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/collaboration-and-personality
 Date: 2022-09-17
-Tags: collaboration, communication, personality, big-five
+Tags: collaboration, communication, personality, big-five, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-collaboration-and-personality/
 
 One of [our](https://www.timeisltd.com/) clients once asked us to what extent employees’ level of engagement in corporate communication and collaboration is driven by their personality and to what extent by their job role, the conditions in which they work, and other factors outside their personality.
@@ -19794,7 +19794,7 @@ For more tips on how to leverage collaboration data in the current uncertain eco
 # Multilevel modeling in people analytics
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/multilevel-modeling
 Date: 2022-09-17
-Tags: multilevel-modeling, bayesian-statistics, collaboration, employee-engagement, r
+Tags: multilevel-modeling, bayesian-statistics, collaboration, engagement-and-satisfaction, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-multilevel-modeling/
 
 In one of [our](https://www.timeisltd.com/) projects, where we were trying to find out how collaborative behavior relates to employee engagement, we repeatedly came across patterns that reminded the client of internally well-known differences between the behavior of teams from different parts of the company. For example, we found that more frequent participation in short and small meetings was related to lower employee engagement. This pattern matched well the client's observation that one particular part of the company had regular daily stand-up meetings and also lower engagement scores compared to the rest of the company due to some other aspects of their work. As further analysis confirmed, this pattern was really just a statistical artifact caused by the coincidence of these two facts.
@@ -19996,7 +19996,7 @@ For an accessible discussion of this topic in the context of people analytics, i
 # People Analytics Challenge from Orgnostic: Plan for high growth
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-challenge-from-orgnostic
 Date: 2022-08-20
-Tags: recruitment, statistics, r
+Tags: recruitment-and-selection, people-analytics-practice, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-08-20-people-analytics-challenge-from-orgnostic/
 
 During the last few nights, I had the opportunity to participate in an interesting **People Analytics Challenge** from [Orgnostic](https://orgnostic.com/), a company providing people analytics platform that links scattered HR and finance data, run surveys on top, analyses the data, and get answers to the critical questions about organizations and their employees.
@@ -20025,7 +20025,7 @@ P.S. Oh, I almost forgot - there are exciting prizes in the form of tickets to H
 # The impact of the COVID pandemic on the popularity of people analytics
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/people-analytics-popularity-after-covid
 Date: 2022-08-20
-Tags: remote-work, segmented-regression, time-series, bayesian-statistics, r
+Tags: people-analytics-practice, time-series, quasi-experiments, bayesian-statistics, causal-inference, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-08-20-people-analytics-popularity-after-covid/
 
 ## People analytics popularity after pandemic
@@ -20396,7 +20396,7 @@ The overall resulting picture thus partially supports the impression of many of 
 # Visual statistical inference
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/visual-inference-statistics
 Date: 2022-06-11
-Tags: statistics, bayesian-statistics, r
+Tags: statistics, bayesian-statistics, data-visualization, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-06-11-visual-inference-statistics/
 
 Do you have any experience with **[visual statistical inference](https://www.tandfonline.com/doi/abs/10.1080/01621459.2013.808157)**? Not only is it a valid alternative to standard statistical inference, but as a by-product it helps with building intuition about [the difference between signal and noise](https://www.tandfonline.com/doi/full/10.1080/26939169.2021.1920866).
@@ -20574,7 +20574,7 @@ If you would like to apply the visual statistical inference approach to your own
 # Standard vs. trend predictors
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/standard-and-trend-predictors
 Date: 2022-02-06
-Tags: predictive-analytics, machine-learning, employee-experience, employee-engagement, employee-satisfaction, employee-turnover, collaboration
+Tags: machine-learning, engagement-and-satisfaction, collaboration, employee-turnover
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-02-06-standard-and-trend-predictors/
 
 As predictive analytics practitioners know, **trend variables** can be more useful in many situations for predicting certain phenomena than **standard variables** that simply refer to the state of the world at a particular time point or period.
@@ -20602,7 +20602,7 @@ Do you have a similar experience with or just a strong hunch about other metrics
 # Fighting meeting overload
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/meeting-planning
 Date: 2022-01-30
-Tags: meetings
+Tags: meetings, time-management, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-01-30-meeting-planning/
 
 One of the recommended ways to save time in meetings is to plan them better in terms of the time we allocate for them. As in other activities, even here the well-known [Parkinson's rule](https://en.wikipedia.org/wiki/Parkinson%27s_law) applies that "work expands so as to fill the time available for its completion." When this is combined with the automatic use of default meeting lengths, it leads to spending more time in meetings than is necessary.
@@ -20697,7 +20697,7 @@ How do you feel about finishing meetings too early or too late? Are both similar
 # How do we perceive probability words?
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/probability-words
 Date: 2022-01-18
-Tags: statistics, cognitive-science
+Tags: statistics, cognitive-science, communication, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-01-18-probability-words/
 
 Nowadays - probably also due to the Covid pandemic and the associated predictions - we are more and more frequently encountering various probabilistic statements, but these are often expressed not in terms of precise numerical probabilities, but in terms of relatively vague probability words such as "probably", "maybe", "unlikely", etc.
@@ -20809,7 +20809,7 @@ How about your perception of probability words? Is there anything in the graphs 
 # Hofstede's theory of cultural dimensions
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hofstede-theory-of-cultural-dimensions
 Date: 2022-01-03
-Tags: web-apps, cross-cultural-differences, teams, data-visualization
+Tags: cross-cultural-differences, diversity, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2022-01-03-hofstede-theory-of-cultural-dimensions/
 
 One of the advantages of switching to remote working is that companies can expand the pool of talent from which they choose their employees, without being too constrained by country or even continental boundaries. However, the resulting cultural diversity can bring not only positive effects (e.g. a broader set of perspectives, a more diverse skill base, local market knowledge and insight, better creativity and innovation, etc.) but also some challenges (e.g. risk of prejudice or negative cultural stereotypes, misinterpretation of communication, conflicting work styles, different understanding of professional etiquette, etc.).
@@ -20842,7 +20842,7 @@ Check it out here ➡️ [https://lstehlik2809.github.io/hofstede-cultural-dimen
 # Makers' schedule and managers' schedule in collaboration data
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/makers-and-managers-schedule
 Date: 2021-12-19
-Tags: time-management, collaboration
+Tags: time-management, collaboration, meetings
 Original post: https://blog-about-people-analytics.netlify.app/posts/2021-12-19-makers-and-managers-schedule/
 
 I am sure that many of you have heard of the two types of schedules as described by Paul Graham in his famous article [Maker's Schedule, Manager's Schedule](http://www.paulgraham.com/makersschedule.html):
@@ -20877,7 +20877,7 @@ How about you? Where would you fit in? And is there anyone among you who would f
 # Exploring your LinkedIn connections
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/linkedin-connections-analysis
 Date: 2021-12-16
-Tags: web-apps, linkedin, collaboration, network-analysis
+Tags: network-analysis, web-apps, fun-with-data
 Original post: https://blog-about-people-analytics.netlify.app/posts/2021-12-16-linkedin-connections-analysis/
 
 If you like to use the end of the year as an opportunity for deeper self-reflection, you might enjoy <a href="https://lstehlik2809.github.io/linkedin-connections-analysis/" target="_blank" rel="noopener" data-router-ignore="true">this simple app</a> I have put together over the past weekend.
@@ -20909,7 +20909,7 @@ P.P.S. Big thanks to [Sebastian Vorac](https://www.linkedin.com/in/sebastian-vor
 # Overview of predictors of voluntary employee turnover
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/overview-of-predictors-of-voluntary-employee-turnover
 Date: 2021-12-12
-Tags: web-apps, employee-turnover, meta-analysis, data-visualization
+Tags: employee-turnover, meta-analysis, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2021-12-12-overview-of-predictors-of-voluntary-employee-turnover/
 
 ```r
@@ -20942,7 +20942,7 @@ And here is the original research paper on which the interactive app is based.
 # Firemní audit rozdílu mezi platy mužů a žen
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/paygap
 Date: 2021-01-29
-Tags: gender-pay-gap, gender-bias, regression-analysis, r, web-apps
+Tags: gender-equality, compensation-and-incentives, regression-analysis, hr-metrics, bayesian-statistics, web-apps, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2021-01-29-paygap/
 
 ```r
@@ -21741,7 +21741,7 @@ Skript k analýze je k dispozici ke stažení v podobě Jupyter Notebooku na mý
 # Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/segmentedregression
 Date: 2020-12-31
-Tags: well-being, work-life-balance, remote-work, segmented-regression, time-series, bayesian-statistics, r
+Tags: well-being, time-series, quasi-experiments, bayesian-statistics, causal-inference, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2020-12-31-segmentedregression/
 
 The turn of the year, which is full of all sorts of resolutions to change for the better in our private lives and in our organizations, is a good time to remind ourselves that analytic tools can be very helpful in our efforts to make these resolutions come true. One way they can help us is by verifying that we have really achieved our stated goals and that we are not just fooling ourselves into believing so. We need to keep in mind [Richard Feynman](https://en.wikipedia.org/wiki/Richard_Feynman)'s famous principle of critical thinking...
@@ -22192,7 +22192,7 @@ In conclusion, we can say that there is some evidence that the COVID-19 pandemic
 # HR analytika a odchodovost zaměstnanců
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/hr-analytika-a-odchodovost-zamstnanc
 Date: 2018-10-14
-Tags: web-apps, employee-turnover, evidence-based-management, dashboards
+Tags: employee-turnover, machine-learning, dashboards, people-analytics-practice, web-apps
 Original post: https://blog-about-people-analytics.netlify.app/posts/2018-10-14-hr-analytika-a-odchodovost-zamstnanc/
 
 ```r
@@ -22346,7 +22346,7 @@ Jak je z výše uvedeného výčtu otázek patrné, dashboard obsahuje informace
 # Moneyball v HR
 URL: https://lstehlik2809.github.io/people-analytics-second-brain/posts/moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt
 Date: 2018-10-11
-Tags: employee-selection, statistics, regression-analysis, structural-equation-modeling, r
+Tags: recruitment-and-selection, regression-analysis, structural-equation-modeling, people-analytics-practice, r
 Original post: https://blog-about-people-analytics.netlify.app/posts/2018-10-11-moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/
 
 ```r

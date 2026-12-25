@@ -6,16 +6,15 @@ tags:
 - machine-learning
 - statistics
 - interpretability
-- predictive-analytics
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-10-18-conditional-inference-tree/
 ---
 
 When correlating collaboration metrics with business criteria that our clients are interested in, such as the size of the internal network of salespeople vs. their sales performance, we often encounter the question of where the breakpoint is when people start to score significantly higher/lower on a given criterion.  
 
-To answer this question, I find very handy the [Conditional Inference Tree algorithm](https://cran.r-project.org/web/packages/partykit/vignettes/ctree.pdf) - a non-parametric class of [decision trees](https://en.wikipedia.org/wiki/Decision_tree) that, unlike traditional decision trees, use a significance/permutation test (corrected for multiple testing) to select covariates to split and recurse the variable. 
+To answer this question, I find very handy the [Conditional Inference Tree algorithm](https://cran.r-project.org/web/packages/partykit/vignettes/ctree.pdf) - a non-parametric class of [decision trees](https://en.wikipedia.org/wiki/Decision_tree) that, unlike traditional decision trees, use a significance/permutation test (corrected for multiple testing) to select covariates to split and recurse the variable.
 
-When applied to just one numerical predictor, it will provide a set of partitions that allow you to split that predictor into bins in such a way that you end up with statistically significant differences between some of the identified bins. With this information in hand, it is much easier for you to find the "sweet spots" (there may be more than one) where the criterion starts to behave differently in relation to the predictor values. See charts below for illustration. 
+When applied to just one numerical predictor, it will provide a set of partitions that allow you to split that predictor into bins in such a way that you end up with statistically significant differences between some of the identified bins. With this information in hand, it is much easier for you to find the "sweet spots" (there may be more than one) where the criterion starts to behave differently in relation to the predictor values. See charts below for illustration.
 
 
 ```r
@@ -187,7 +186,7 @@ P.S. Thanks to [Filip Trojan](https://www.linkedin.com/in/filip-trojan-2543a36/)
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[interpretable-ml|Interpretable machine learning with modelStudio]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
+- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 <!-- RELATED:END -->
 
 ---

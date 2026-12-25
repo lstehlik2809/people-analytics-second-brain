@@ -4,9 +4,10 @@ description: Comparison of Glassdoor ratings from current and former employees.
 date: '2023-04-24'
 tags:
 - glassdoor
-- employee-experience
-- employee-satisfaction
+- engagement-and-satisfaction
 - employee-turnover
+- multilevel-modeling
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-24-glassdoor/
 ---
 
@@ -174,10 +175,10 @@ However, it doesn't mean that there is no signal in Glassdoor ratings. For examp
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
 - [[company-culture-and-financial-performance|Company culture as a forward signal of financial performance?]]
 - [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
 - [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
+- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
 <!-- RELATED:END -->
 
 ---

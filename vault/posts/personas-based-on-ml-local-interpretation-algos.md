@@ -365,8 +365,8 @@ Maybe you'll find the method described here useful in one of your ML projects. H
 ## Related notes
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
-- [[conditional-inference-tree|Divide and... understand]]
 - [[interpretable-ml|Interpretable machine learning with modelStudio]]
+- [[conditional-inference-tree|Divide and... understand]]
 - [[mixed-level-ml|Beyond the “flat Earth”]]
 <!-- RELATED:END -->
 

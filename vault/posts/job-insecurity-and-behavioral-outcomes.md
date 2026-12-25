@@ -4,9 +4,9 @@ description: Probably each of us has experienced, or at least heard of, the prac
 date: '2024-07-01'
 tags:
 - motivation
-- meta-analysis
+- compensation-and-incentives
 - performance-management
-- incentives
+- meta-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2024-07-01-job-insecurity-and-behavioral-outcomes/
 ---
 
@@ -34,8 +34,8 @@ For more interesting details of the study, check the original paper [here](https
 - [[performance-vs-motivation|Motivation vs. Performance: What causes what?]]
 - [[job-demands-job-control-wellbeing|Surprising finding on the impact of job demands and control on workers’ well-being]]
 - [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
+- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[pay-for-prominence|What if your bonus depended on being the office go-to person?]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
 <!-- RELATED:END -->
 
 ---

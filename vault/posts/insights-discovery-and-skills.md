@@ -4,9 +4,8 @@ description: A mini validity check from a curious data dive.
 date: '2025-11-12'
 tags:
 - personality
-- skills
-- psychometrics
 - validity
+- skills
 original: https://blog-about-people-analytics.netlify.app/posts/2025-11-12-insights-discovery-and-skills/
 ---
 
@@ -28,7 +27,7 @@ I didn’t have any strong hypotheses in advance, so at best this is exploratory
 * Green and Yellow individuals would report a relatively higher proportion of Interpersonal skills compared with other colors.
 * Blue individuals would report a relatively higher proportion of Functional/Technical and Cognitive skills compared with other colors.
 
-To my surprise, the majority of these expectations were more or less met, as illustrated in the two charts below, although the effects are often not large enough to be reliably detected with such a small number of observations. 
+To my surprise, the majority of these expectations were more or less met, as illustrated in the two charts below, although the effects are often not large enough to be reliably detected with such a small number of observations.
 
 <div style="text-align:center">
 

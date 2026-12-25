@@ -3,13 +3,13 @@ title: Nothing changed. The dashboard disagrees.
 description: Sharing an app that grew as a byproduct of an internal discussion about how to report and interpret turnover rates.
 date: '2026-09-28'
 tags:
-- web-apps
 - employee-turnover
 - hr-metrics
 - statistics
 - time-series
 - simulation
 - dashboards
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-28-turnover-signal-and-noise/
 ---
 
@@ -47,9 +47,9 @@ P.S. The first part of the app builds on a neat Monte Carlo illustration credite
 ## Related notes
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
+- [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
-- [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
-- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
+- [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
 <!-- RELATED:END -->
 
 ---

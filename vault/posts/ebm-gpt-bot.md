@@ -4,10 +4,7 @@ description: Let's create your own consultant to help you apply the principles o
 date: '2023-11-29'
 tags:
 - evidence-based-management
-- i-o-psychology
 - generative-ai
-- ai
-- human-ai-interaction
 original: https://blog-about-people-analytics.netlify.app/posts/2023-11-29-ebm-gpt-bot/
 ---
 
@@ -27,9 +24,9 @@ Give it a try and let me know what you think about this approach. Or even better
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
 <!-- RELATED:END -->

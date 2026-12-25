@@ -3,10 +3,11 @@ title: The impact of the COVID pandemic on the popularity of people analytics
 description: Many people analytics professionals think that after the COVID pandemic, organizations are more willing to listen to their insights and recommendations. Can we find any empirical support for their hunch? Let's check it out with data provided by Google Trends and segmented regression analysis of interrupted time series.
 date: '2022-08-20'
 tags:
-- remote-work
-- segmented-regression
+- people-analytics-practice
 - time-series
+- quasi-experiments
 - bayesian-statistics
+- causal-inference
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-08-20-people-analytics-popularity-after-covid/
 ---
@@ -375,8 +376,8 @@ The overall resulting picture thus partially supports the impression of many of 
 - [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
+- [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 
 ---

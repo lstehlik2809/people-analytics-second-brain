@@ -3,8 +3,8 @@ title: Adjusting priors on your “emotional radar” for smoother cross-cultura
 description: On interesting research that may come in handy during summer vacations abroad.
 date: '2025-08-20'
 tags:
-- communication
 - cross-cultural-differences
+- communication
 original: https://blog-about-people-analytics.netlify.app/posts/2025-08-20-expressive-differences-around-the-world/
 ---
 
@@ -18,7 +18,7 @@ They found some universal patterns - for example, pretty much everywhere, people
 
 </div>
 
-Sure, there’s still a lot of variation within each country, and individual differences can be as big as the ones between countries. Still, keeping these broad patterns in mind and adjusting the priors on your “emotional radar” a little when you’re interacting across cultures may help you be less likely to over- or underestimate what someone’s really feeling. 
+Sure, there’s still a lot of variation within each country, and individual differences can be as big as the ones between countries. Still, keeping these broad patterns in mind and adjusting the priors on your “emotional radar” a little when you’re interacting across cultures may help you be less likely to over- or underestimate what someone’s really feeling.
 
 \#HappySummer 😎
 

@@ -3,8 +3,8 @@ title: Do high-low range goals aid in maintaining motivation over time?
 description: Is there enough evidence to bet on this technique and give it a try?
 date: '2024-01-02'
 tags:
-- goal-setting
 - motivation
+- behavioral-science
 original: https://blog-about-people-analytics.netlify.app/posts/2024-01-02-goal-setting/
 ---
 
@@ -21,7 +21,7 @@ However, given the low-stakes circumstances, the minimal investment required, th
 - [[job-insecurity-and-behavioral-outcomes|Does a stick work?]]
 - [[new-years-resolution|Stop. Start. Continue.]]
 - [[start-stop-continue-feedback|Do we give more "Try This", "Knock It Off", or "Keep It Up" recommendations in 360-degree feedback?]]
-- [[strength-based-development-and-distributions|Strength-based development and power-law vs. normal distribution of performance]]
+- [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
 - [[timeboxing|Timeboxing. Does it really work?]]
 <!-- RELATED:END -->
 

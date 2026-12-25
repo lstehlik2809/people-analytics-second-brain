@@ -3,10 +3,10 @@ title: Sentiment analysis of employee survey comments using zero-shot classifica
 description: An attempt to validate a zero-shot sentiment classification.
 date: '2023-10-24'
 tags:
-- machine-learning
-- ai
-- nlp
+- text-analytics
 - employee-survey
+- machine-learning
+- r
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2023-10-24-sentiment-analysis-validation/
 ---
@@ -104,8 +104,8 @@ df['sentiment_score_mixed'] = prediction.apply(lambda x: x['scores'][x['labels']
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
 - [[topic-analysis-with-genai|Creating new candidate topic labels on the fly during topic analysis with GenAI]]
-- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
+- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 <!-- RELATED:END -->
 
 ---

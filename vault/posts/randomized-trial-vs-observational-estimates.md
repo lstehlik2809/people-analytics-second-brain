@@ -4,12 +4,12 @@ description: What 37 job-training RCTs say about observational estimates in the 
 date: '2026-11-09'
 tags:
 - causal-inference
-- impact-evaluation
 - double-machine-learning
 - experiments
-- machine-learning
+- impact-evaluation
 - learning-and-development
 - labor-economics
+- machine-learning
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-09-randomized-trial-vs-observational-estimates/
 ---
 

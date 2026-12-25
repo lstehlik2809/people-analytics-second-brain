@@ -3,8 +3,8 @@ title: How variations in analytic choices affect results?
 description: It’s human nature to take things at face value, assuming they are exactly as they appear, without noticing the assumptions and choices shaping that appearance. Remember Kahneman’s WYSIATI principle—What You See Is All There Is?
 date: '2025-02-02'
 tags:
-- open-science
-- data-science
+- research-methods
+- statistics
 original: https://blog-about-people-analytics.netlify.app/posts/2025-02-02-analytical-choices-and-variability/
 ---
 

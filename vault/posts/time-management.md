@@ -5,8 +5,8 @@ date: '2023-04-17'
 tags:
 - time-management
 - meta-analysis
-- employee-satisfaction
-- performance
+- engagement-and-satisfaction
+- job-performance
 - well-being
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-17-time-management/
 ---
@@ -26,8 +26,8 @@ original: https://blog-about-people-analytics.netlify.app/posts/2023-04-17-time-
 - [[timeboxing|Timeboxing. Does it really work?]]
 - [[job-demands-job-control-wellbeing|Surprising finding on the impact of job demands and control on workers’ well-being]]
 - [[agile-project-management|Does agile pay off?]]
+- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[self-leadership|Self-Leadership: A New Superpower?]]
-- [[micro-breaks|Effectiveness of micro-breaks at work]]
 <!-- RELATED:END -->
 
 ---

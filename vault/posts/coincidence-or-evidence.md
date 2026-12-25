@@ -6,11 +6,8 @@ tags:
 - cognitive-science
 - bayesian-statistics
 - critical-thinking
-- rationality
 - cognitive-biases
-- causal-reasoning
 - psychometrics
-- cognitive-psychometrics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-30-coincidence-or-evidence/
 ---
 
@@ -66,7 +63,7 @@ In other words, participants used both the evidence and the prior plausibility o
   ![](./coincidence-or-evidence/fig1.png)
   <figcaption>Figure 1. The same statistical evidence moved judgments more in the genetic-engineering scenario than in the psychokinesis scenario. Error bars are 99% confidence intervals. Adapted from Graph 1 of the thesis.</figcaption>
 
-</figure> 
+</figure>
 
 A second result came from the spatial-pattern tasks. When the patterns were presented as bomb impacts, participants rated how suspicious a coincidence each pattern was. When the same patterns were presented as lemur colonies, they rated how strongly the pattern suggested a hidden cause.
 
@@ -77,14 +74,14 @@ At the level of the 12 map patterns, the two sets of average ratings were almost
   ![](./coincidence-or-evidence/fig2.png)
   <figcaption>Figure 2. Across the 12 spatial patterns, average ratings of "suspicious coincidence" (bomb impacts in wartime London framing) and "evidence for a hidden cause" (Lemur colonies framing) were almost identical (Spearman rho = 1.00 at the map-pattern level). Adapted from Graph 7 of the thesis.</figcaption>
 
-</figure> 
+</figure>
 
 <figure style="text-align:center;">
 
   ![](./coincidence-or-evidence/fig3.png)
   <figcaption>Figure 3. In these tasks, accuracy in evaluating statistical evidence and prior openness to hidden causes were essentially unrelated (Spearman rho = .044; BF01 about 30). Adapted from Graph 9 of the thesis.</figcaption>
 
-</figure> 
+</figure>
 
 The most interesting result for me was the separation between the two 'dials.' A person's ability to read the statistical evidence was essentially unrelated to their prior openness to unexpected hidden causes: Spearman's rho was .044, and the Bayes factor favored the null relationship by roughly 30 to 1.
 
@@ -136,8 +133,8 @@ P.P.S. The project also included Czech pilot localizations of five psychometric 
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[the-coincidence-audit|The Coincidence Audit: my PhD dissertation, now with aliens]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
+- [[the-coincidence-audit|The Coincidence Audit: my PhD dissertation, now with aliens]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[car-accidents-near-home|Before you blame the driver, check the denominator]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]

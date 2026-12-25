@@ -7,6 +7,7 @@ tags:
 - communication
 - personality
 - big-five
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-collaboration-and-personality/
 ---
 

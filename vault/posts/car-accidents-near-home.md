@@ -3,8 +3,12 @@ title: Before you blame the driver, check the denominator
 description: A short, nerdy reflection on a family discussion about why so many car accidents happen relatively close to home.
 date: '2026-06-29'
 tags:
-- fun-with-data
+- critical-thinking
 - cognitive-biases
+- teaching-tools
+- simulation
+- web-apps
+- fun-with-data
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-29-car-accidents-near-home/
 ---
 
@@ -39,10 +43,10 @@ P.S. I made [a simple tool](https://lstehlik2809.github.io/Car-Travel-Simulator/
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
 - [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
-- [[people-related-metrics-distribution|It's perfectly normal not to be normal]]
+- [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
+- [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
+- [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
 <!-- RELATED:END -->
 
 ---

@@ -6,8 +6,10 @@ tags:
 - personality
 - big-five
 - validity
-- performance
-- i-o-psychology
+- job-performance
+- meta-analysis
+- recruitment-and-selection
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-02-big-five-vs-hexaco/
 ---
 
@@ -216,10 +218,10 @@ Curious about others’ experiences with switching from the Big Five to HEXACO. 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[personality-frameworks-contest|A showdown between the Big Five, Enneagram, MBTI, and astrology]]
-- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
-- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
+- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
+- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 <!-- RELATED:END -->
 
 ---

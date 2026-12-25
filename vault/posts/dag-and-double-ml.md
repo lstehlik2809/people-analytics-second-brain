@@ -5,6 +5,7 @@ date: '2023-09-03'
 tags:
 - causal-inference
 - double-machine-learning
+- causal-graphs
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2023-09-03-dag-and-double-ml/
 ---
@@ -269,8 +270,8 @@ dml_plr_xgb.confint()
 ## Related notes
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[mixed-level-ml|Beyond the “flat Earth”]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[randomized-trial-vs-observational-estimates|Can observational estimates get close to randomized trial results?]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[causal-identification-and-feature-selection|A way to make prediction models more precise and interpretable at the same time?]]
 <!-- RELATED:END -->
 

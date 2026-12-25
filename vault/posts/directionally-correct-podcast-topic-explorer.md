@@ -3,14 +3,12 @@ title: Turning 165 Directionally Correct podcast episodes into an interactive to
 description: On using GenAI, topic analysis, and network visualization to make 165 Directionally Correct podcast episodes easier to explore.
 date: '2026-08-18'
 tags:
-- web-apps
 - knowledge-management
-- topic-analysis
+- text-analytics
 - network-analysis
-- data-visualization
-- generative-ai
 - embeddings
 - people-analytics-practice
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-08-18-directionally-correct-podcast-topic-explorer/
 ---
 

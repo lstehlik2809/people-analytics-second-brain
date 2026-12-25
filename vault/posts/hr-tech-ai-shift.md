@@ -3,11 +3,8 @@ title: How AI is reshaping HR-tech
 description: Tracing one concrete example of AI’s growing influence in HR-tech.
 date: '2025-12-02'
 tags:
-- ai
-- generative-ai
-- agentic-ai
-- collaboration
 - ai-at-work
+- collaboration
 original: https://blog-about-people-analytics.netlify.app/posts/2025-12-02-hr-tech-ai-shift/
 ---
 
@@ -36,10 +33,10 @@ P.S. This was also a nice test of current agentic tools (Google [Antigravity](ht
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 <!-- RELATED:END -->
 
 ---

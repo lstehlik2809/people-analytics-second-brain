@@ -3,9 +3,9 @@ title: Putting the "ideal" personality for high work engagement in a broader con
 description: Ever wondered whether or how personality affects your enthusiasm at work? If yes, then keep reading. 🤓
 date: '2025-04-08'
 tags:
-- employee-engagement
 - personality
 - big-five
+- engagement-and-satisfaction
 - meta-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-08-personality-and-work-engagement/
 ---
@@ -38,7 +38,7 @@ Second, various moderating mechanisms, such as workplace conditions, can be at p
 
 </div>
 
-Third, the relationship between the two can be more complex, as suggested by [Narayanasami et al. (2023)](https://www.researchgate.net/publication/376263593_Disentangling_the_relationship_between_Big-Five_personality_characteristics_and_work_engagement_Evidence_from_India), who offered a more nuanced view by examining personality in relation to three specific facets of engagement—vigor, dedication, and absorption. Surprisingly, they found that “*contrary to what was hypothesized, the results suggest that (i) extraversion is negatively related to absorption, (ii) agreeableness is negatively related to dedication, (iii) neuroticism is positively related to vigor, and (iv) openness to experience is negatively related to dedication.*” 
+Third, the relationship between the two can be more complex, as suggested by [Narayanasami et al. (2023)](https://www.researchgate.net/publication/376263593_Disentangling_the_relationship_between_Big-Five_personality_characteristics_and_work_engagement_Evidence_from_India), who offered a more nuanced view by examining personality in relation to three specific facets of engagement—vigor, dedication, and absorption. Surprisingly, they found that “*contrary to what was hypothesized, the results suggest that (i) extraversion is negatively related to absorption, (ii) agreeableness is negatively related to dedication, (iii) neuroticism is positively related to vigor, and (iv) openness to experience is negatively related to dedication.*”
 
 <div style="text-align:center">
 
@@ -54,8 +54,8 @@ In short, personality matters, but it seems to be far from the one-ideal-persona
 ## Related notes
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
-- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
+- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 <!-- RELATED:END -->
 

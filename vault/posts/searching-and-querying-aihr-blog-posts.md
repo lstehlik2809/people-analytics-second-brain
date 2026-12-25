@@ -3,10 +3,11 @@ title: Searching & querying AIHR blog posts on People Analytics topics
 description: I'm sharing a by-product of my learning about vector database search that may be useful to some of you who want to learn something new about People Analytics.
 date: '2023-07-11'
 tags:
-- web-apps
 - people-analytics-practice
+- knowledge-management
 - embeddings
-- learning-and-development
+- web-apps
+- generative-ai
 original: https://blog-about-people-analytics.netlify.app/posts/2023-07-11-searching-and-querying-aihr-blog-posts/
 ---
 

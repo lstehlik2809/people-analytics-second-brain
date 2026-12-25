@@ -4,8 +4,9 @@ description: An experiment with an agent that runs on GitHub Actions, finds up t
 date: '2026-11-14'
 tags:
 - people-analytics-practice
-- agentic-ai
 - knowledge-management
+- agentic-ai
+- generative-ai
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-13-people-analytics-news-feed/
 ---
 

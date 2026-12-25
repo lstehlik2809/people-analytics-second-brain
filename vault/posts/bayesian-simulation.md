@@ -5,8 +5,9 @@ date: '2023-09-17'
 tags:
 - bayesian-statistics
 - simulation
-- python
 - decision-making
+- recruitment-and-selection
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2023-09-17-bayesian-simulation/
 ---
 
@@ -187,7 +188,7 @@ And it doesn't have to end there. For example, this estimate can be combined wit
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
 - [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[bayesian-belief-updating|A visual introduction to Bayesian belief updating]]
+- [[job-comparator|A bet on a new job]]
 <!-- RELATED:END -->
 
 ---

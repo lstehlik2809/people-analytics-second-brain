@@ -5,8 +5,9 @@ date: '2025-09-17'
 tags:
 - organizational-culture
 - network-analysis
-- employee-experience
 - glassdoor
+- remote-work
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-17-corporate-culture-trade-offs/
 ---
 
@@ -103,7 +104,7 @@ The resulting network chart shows a few interesting patterns:
 * Leadership sits at the center, with strong positive connections to most other cultural dimensions.
 * Innovation appears relatively isolated compared to the rest.
 * Work-life balance shows negative associations with several factors, including innovation, strategy, and agility.
-* Agility is negatively related to non-toxic culture, supportive culture, work-life balance, and transparency, but positively associated with leadership and strategy. 
+* Agility is negatively related to non-toxic culture, supportive culture, work-life balance, and transparency, but positively associated with leadership and strategy.
 
 Sure, the correlations are far from perfect, so you can find plenty of exceptions to these patterns in the data. But still, imo, it’s interesting food for thought and potentially useful input into considerations about shaping corporate culture in one direction or another, as prioritizing one dimension may carry opportunity costs and unintended consequences.
 
@@ -147,8 +148,8 @@ datatable(
 ## Related notes
 - [[company-culture-and-financial-performance|Company culture as a forward signal of financial performance?]]
 - [[culture-500|How does your company stack up in the Big Nine Cultural Values?]]
-- [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
+- [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
 <!-- RELATED:END -->
 

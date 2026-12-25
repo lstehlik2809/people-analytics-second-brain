@@ -5,7 +5,7 @@ date: '2025-10-29'
 tags:
 - decision-making
 - behavioral-science
-- cognitive-science
+- experiments
 original: https://blog-about-people-analytics.netlify.app/posts/2025-10-29-coin-flip-as-a-decision-aid/
 ---
 

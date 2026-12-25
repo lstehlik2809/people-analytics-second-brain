@@ -3,13 +3,12 @@ title: Novel way to measure leadership skills via causal inference (and AI)?
 description: A post about a new, potentially useful method for measuring leadership skills, along with complementary findings highlighting the importance of objective, skill-based selection of future leaders.
 date: '2025-06-12'
 tags:
-- leadership
+- leadership-and-management
 - psychometrics
 - causal-inference
-- ai
+- experiments
 - generative-ai
-- agentic-ai
-- human-ai-interaction
+- teams
 original: https://blog-about-people-analytics.netlify.app/posts/2025-06-12-causal-impact-of-leadership-skills/
 ---
 
@@ -37,7 +36,7 @@ Besides that, the studies also uncovered several other interesting insights unde
 * Strong leaders tended to ask more questions and engage more actively in conversational turn-taking.  
 * Good managers boosted group performance by monitoring workers to prevent wasted time, assigning tasks based on comparative advantage, and motivating team members to put in their best effort.
 
-⚠️ Caveat: The papers referenced were intended for discussion and comment, and have not undergone peer review. 
+⚠️ Caveat: The papers referenced were intended for discussion and comment, and have not undergone peer review.
 
 P.S. Thanks to my boss, Nadzeya Laurentsyeva, for pointing me to this interesting research.
 

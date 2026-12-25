@@ -3,11 +3,13 @@ title: Firemní audit rozdílu mezi platy mužů a žen
 description: Platová nerovnost mezi muži a ženami není pro firmy jen záležitostí etickou a právní, ale také marketingovou - může mít totiž negativní dopad na jejich "employer brand" a atraktivitu coby zaměstnavatele. To znamená, že pokud firmy chtějí přilákat a také si udržet talentované zaměstnance, musí být schopny zajistit, že se u nich s muži a ženami bude v tomto ohledu zacházet stejně. Prvním krokem k tomu je zjistit, jak velký je rozdíl mezi platy mužů a žen ve firmě a do jaké míry ho lze vysvětlit jinými faktory než je samotné pohlaví zaměstnance. V tomto článku demonstruji, jak takovou analýzu provést s pomocí analytického nástroje R a dat, která má většina firem běžně k dispozici. Stručně se zmiňuji rovněž o tom, jaké mohou být případné další kroky a doporučení vyplývající z výsledků provedné analýzy.
 date: '2021-01-29'
 tags:
-- gender-pay-gap
-- gender-bias
+- gender-equality
+- compensation-and-incentives
 - regression-analysis
-- r
+- hr-metrics
+- bayesian-statistics
 - web-apps
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2021-01-29-paygap/
 ---
 
@@ -801,8 +803,8 @@ Skript k analýze je k dispozici ke stažení v podobě Jupyter Notebooku na mý
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[interventions-reducing-gender-pay-gap|Evidence-based interventions that help reduce the gender pay gap]]
-- [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
+- [[moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt|Moneyball v HR]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->

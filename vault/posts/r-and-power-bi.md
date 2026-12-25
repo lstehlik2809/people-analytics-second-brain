@@ -3,11 +3,11 @@ title: Embedding R (or Python) ML models in Power BI dashboards
 description: In my new job, we currently rely a lot on Power BI when presenting people-related insights to our stakeholders. Since I know Power BI quite superficially and we also want to share insights from more complex analyses with our stakeholders, I spent part of the weekend studying how to incorporate ML models created in R or Python into Power BI dashboards. I put my learnings in this blog post. It's definitely not rocket science, but it may still shorten the learning path for some of you who are in a similar situation.
 date: '2023-08-22'
 tags:
-- data-visualization
-- r
-- python
-- machine-learning
 - dashboards
+- machine-learning
+- data-visualization
+- employee-turnover
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-08-22-r-and-power-bi/
 ---
 
@@ -328,8 +328,8 @@ This completed the work on our local computer. You can download the final dashbo
 ## Related notes
 - [[interpretable-ml|Interpretable machine learning with modelStudio]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[bayes-in-your-browser|Bayes in your browser]]
+- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 <!-- RELATED:END -->
 

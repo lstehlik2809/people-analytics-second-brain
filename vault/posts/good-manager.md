@@ -3,9 +3,8 @@ title: Signals of a good manager
 description: Do you think it's possible to find signals in collaboration (meta)data that someone is a good manager? Let's give it some thought.
 date: '2022-12-17'
 tags:
-- people-management
+- leadership-and-management
 - collaboration
-- performance-management
 original: https://blog-about-people-analytics.netlify.app/posts/2022-12-17-good-manager/
 ---
 
@@ -38,11 +37,11 @@ P.S. In a [later update](https://rework.withgoogle.com/blog/the-evolution-of-pro
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 - [[overloaded-employees|Warning system for overloaded employees]]
-- [[managerial-quality|Unexpected protective effect of having a good manager?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 - [[manager-effect-lab|Good manager or lucky team?]]
+- [[managerial-quality|Unexpected protective effect of having a good manager?]]
 <!-- RELATED:END -->
 
 ---

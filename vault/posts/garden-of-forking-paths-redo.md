@@ -4,7 +4,7 @@ description: An updated look at the popular "Forking Paths" image to reflect pro
 date: '2025-12-17'
 tags:
 - career-development
-- time-series
+- decision-making
 original: https://blog-about-people-analytics.netlify.app/posts/2025-12-17-garden-of-forking-paths-redo/
 ---
 
@@ -39,10 +39,10 @@ Not sure if you’ll be interested in using this updated version of the image - 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[doppelganger-for-career-pathing|Using Doppelgänger for career pathing?]]
-- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
-- [[exploration-vs-exploitation-tradeoff|Exploration vs. Exploitation trade-off in our calendars]]
 - [[matthew-effect-and-success-stories|Luck, cutoffs, and the stories we tell about success]]
+- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
+- [[exploration-vs-exploitation-tradeoff|Exploration vs. Exploitation trade-off in our calendars]]
 <!-- RELATED:END -->
 
 ---

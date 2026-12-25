@@ -5,8 +5,9 @@ date: '2025-04-30'
 tags:
 - machine-learning
 - teams
-- motivation
+- hogan-assessments
 - personality
+- motivation
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-30-people-analytics-and-market-basket-analysis/
 ---
 
@@ -26,9 +27,9 @@ The long wait was probably simply because the PA problems Iâ€™d worked on hadnâ€
 ## Related notes
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[bayesian-networks-in-people-analytics|Use of Bayesian networks in people analytics?]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
+- [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 
 ---

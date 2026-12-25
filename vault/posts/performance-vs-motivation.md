@@ -3,10 +3,11 @@ title: 'Motivation vs. Performance: What causes what?'
 description: An interesting research paper by Wang, Luan & Ma (2024) in Nature explores the causal relationship between work motivation and job performance using longitudinal data from 11 independent studies and meta-analytic structural equation modeling.
 date: '2024-09-20'
 tags:
-- performance
 - motivation
+- job-performance
 - meta-analysis
 - causal-inference
+- structural-equation-modeling
 original: https://blog-about-people-analytics.netlify.app/posts/2024-09-20-performance-vs-motivation/
 ---
 
@@ -43,9 +44,9 @@ For a deeper dive into this research, check out the full article [here](https://
 ## Related notes
 - [[job-insecurity-and-behavioral-outcomes|Does a stick work?]]
 - [[employee-satisfaction-and-company-bottom-line|Impact of employee satisfaction at work on a company's bottom line]]
+- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[time-management|Consequences of time management in the workplace]]
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
-- [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 <!-- RELATED:END -->
 
 ---

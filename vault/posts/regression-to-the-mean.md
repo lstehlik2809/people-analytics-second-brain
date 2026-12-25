@@ -3,8 +3,10 @@ title: Employee commitment over time & regression to the mean
 description: A nice illustration of the regression to the mean phenomenon in the space of people analytics.
 date: '2023-05-10'
 tags:
-- critical-thinking
 - statistics
+- critical-thinking
+- simulation
+- engagement-and-satisfaction
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-05-10-regression-to-the-mean/
 ---
@@ -154,9 +156,9 @@ Feel free to share your own experiences and encounters with the phenomena of reg
 ## Related notes
 - [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
+- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
-- [[psw-and-selection-bias-in-employee-surveys|How to analyze employee survey results with less (selection) bias?]]
 <!-- RELATED:END -->
 
 ---

@@ -4,11 +4,9 @@ description: A longer note on our's team first experiment with an agentic workfl
 date: '2026-05-16'
 tags:
 - causal-inference
+- causal-graphs
 - agentic-ai
-- ai
 - generative-ai
-- impact-evaluation
-- human-ai-interaction
 original: https://blog-about-people-analytics.netlify.app/posts/2026-05-16-agentic-workflow-for-causal-inference/
 ---
 
@@ -29,7 +27,7 @@ The skill encodes a 10-step workflow:
 
 Steps 1-5 are design-focused. The agent should not write analysis code until the causal question, DAG, identification strategy, and estimator choice have been made explicit.
 
-The workflow is adapted from the [causal inference skill by Alexandre Andorra](https://github.com/Learning-Bayesian-Statistics/baygent-skills/tree/main/causal-inference) from Learning Bayesian Statistics. We adjusted it to be more broadly accessible, moving beyond a primarily Bayesian analytical framing while keeping the emphasis on causal design, identification, DAG-based reasoning, estimation strategy, diagnostics, and robustness checks. 
+The workflow is adapted from the [causal inference skill by Alexandre Andorra](https://github.com/Learning-Bayesian-Statistics/baygent-skills/tree/main/causal-inference) from Learning Bayesian Statistics. We adjusted it to be more broadly accessible, moving beyond a primarily Bayesian analytical framing while keeping the emphasis on causal design, identification, DAG-based reasoning, estimation strategy, diagnostics, and robustness checks.
 
 The skill follows the same `SKILL.md` plus `references/` structure with progressive disclosure, so the agent only loads the reference file relevant to the current step.
 
@@ -143,7 +141,7 @@ I would also be very interested to see related efforts. If you are building agen
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

@@ -4,10 +4,11 @@ description: '... at least in my projects 😉'
 date: '2024-10-26'
 tags:
 - personality
-- predictive-analytics
-- regression-analysis
+- hogan-assessments
 - machine-learning
 - interpretability
+- job-performance
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-10-26-personality-and-non-linearities/
 ---
 
@@ -25,7 +26,7 @@ For a quick visual, I’ve attached charts from one of my recent projects, illus
 
 With interpretable ML, exploring these nuances becomes pretty straightforward. If you haven’t dived into these waters yet, give it a try - you might be surprised (or not) by what you find 😉
 
-P.S. Below is a snippet of R code if you'd like to start experimenting with your own data. 
+P.S. Below is a snippet of R code if you'd like to start experimenting with your own data.
 
 
 ```r
@@ -186,11 +187,11 @@ ggplot()+
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
 - [[dimensional-traits-vs-personality-types|Dimensional Traits vs. Personality Types]]
 - [[collaboration-and-personality|Collaboration and personality]]
-- [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[conditional-inference-tree|Divide and... understand]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[how-personality-risks-co-occur|How personality risks co-occur?]]
 <!-- RELATED:END -->
 
 ---

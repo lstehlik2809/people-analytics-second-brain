@@ -5,8 +5,9 @@ date: '2026-06-25'
 tags:
 - organizational-culture
 - glassdoor
-- performance
+- business-outcomes
 - bayesian-statistics
+- multilevel-modeling
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-25-company-culture-and-financial-performance/
 ---
 

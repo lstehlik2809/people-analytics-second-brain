@@ -5,7 +5,6 @@ date: '2023-01-08'
 tags:
 - evidence-based-management
 - hr-management
-- people-management
 original: https://blog-about-people-analytics.netlify.app/posts/2023-01-08-evidence-based-hrm-knowledge-test-results/
 ---
 
@@ -47,7 +46,7 @@ Please keep in mind that the comparison presented here is not entirely an apples
 - [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
 - [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
-- [[managers-and-performance-evaluations|"A new broom sweeps clean"]]
+- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 <!-- RELATED:END -->
 
 ---

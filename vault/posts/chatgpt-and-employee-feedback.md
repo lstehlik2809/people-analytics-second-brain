@@ -4,11 +4,8 @@ description: What's the potential use of tools like ChatGPT in analyzing open-en
 date: '2023-02-26'
 tags:
 - generative-ai
-- ai
-- hr-management
-- employee-engagement
+- text-analytics
 - employee-survey
-- ai-at-work
 original: https://blog-about-people-analytics.netlify.app/posts/2023-02-26-chatgpt-and-employee-feedback/
 ---
 

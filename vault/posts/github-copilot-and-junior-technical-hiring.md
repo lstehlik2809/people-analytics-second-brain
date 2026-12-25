@@ -7,7 +7,8 @@ tags:
 - generative-ai
 - labor-economics
 - causal-inference
-- impact-evaluation
+- quasi-experiments
+- recruitment-and-selection
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-29-github-copilot-and-junior-technical-hiring/
 ---
 

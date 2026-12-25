@@ -3,18 +3,18 @@ title: Creating new candidate topic labels on the fly during topic analysis with
 description: Description of a simple hack to simulate the work of a qualitative researcher classifying comments from respondents using GenAI.
 date: '2024-02-05'
 tags:
-- topic-analysis
-- employee-survey
+- text-analytics
 - generative-ai
-- ai
+- employee-survey
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2024-02-05-topic-analysis-with-genai/
 ---
 
-One way to use GenAI for topic analysis of employee or customer feedback is to use zero-shot learning and test each comment against a pre-set list of topics that you think cover all relevant themes of interest. 
+One way to use GenAI for topic analysis of employee or customer feedback is to use zero-shot learning and test each comment against a pre-set list of topics that you think cover all relevant themes of interest.
 
 However, as you can imagine, real people can always surprise you and come up with themes that you hadn't thought of beforehand.
 
-A simple hack to deal with this is to dynamically update the list of candidate topic labels within a loop where GenAI first tries to use the currently existing topic labels to capture the meaning of the comment being analyzed and create new topic label(s) if the existing ones don't match the meaning of the comment. These new labels are then added to the list to be available for analysis of all subsequent comments. 
+A simple hack to deal with this is to dynamically update the list of candidate topic labels within a loop where GenAI first tries to use the currently existing topic labels to capture the meaning of the comment being analyzed and create new topic label(s) if the existing ones don't match the meaning of the comment. These new labels are then added to the list to be available for analysis of all subsequent comments.
 
 In another higher-level loop, this analysis can be performed several times to ensure that we capture all the themes present in the corpus of available comments, and that we consider all the identified topic labels for all comments.
 
@@ -22,7 +22,7 @@ The whole process is thus not dissimilar to what a qualitative researcher does w
 
 A bit of a challenge may be how to enforce that GenAI comes up with topic labels at a level of abstraction appropriate for a given use case. Based on my experiments, it seems that by providing some examples and counterexamples in the prompt and/or by providing "seed" topic labels at the "right" level of abstraction, you can nudge GenAI to create new labels at the desired level of abstraction.
 
-Below is a short snippet of Python code implementing this approach to topic analysis that you can use for inspiration. Happy topic modeling and exploration 😉 
+Below is a short snippet of Python code implementing this approach to topic analysis that you can use for inspiration. Happy topic modeling and exploration 😉
 
 ```python
 from openai import OpenAI
@@ -90,8 +90,8 @@ for topic in topic_labels:
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
-- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 - [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 <!-- RELATED:END -->

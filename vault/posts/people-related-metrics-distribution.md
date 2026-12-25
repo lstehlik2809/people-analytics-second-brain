@@ -5,15 +5,15 @@ date: '2022-11-15'
 tags:
 - hr-metrics
 - statistics
+- job-performance
 - collaboration
-- performance
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-11-15-people-related-metrics-distribution/
 ---
 
 The fact is that many HR practitioners overestimate the frequency with which the phenomena they commonly encounter in their practice have a normal, bell-shaped, symmetrical distribution.
 
-This is very much the case, for example, in the area of communication and collaboration that we deal with at [Time is Ltd.](https://www.timeisltd.com/), as illustrated in the attached chart with some of our collaboration metrics, which show a wide range of distributions from log-normal and power law to exponential, gamma, Weibull and beta. 
+This is very much the case, for example, in the area of communication and collaboration that we deal with at [Time is Ltd.](https://www.timeisltd.com/), as illustrated in the attached chart with some of our collaboration metrics, which show a wide range of distributions from log-normal and power law to exponential, gamma, Weibull and beta.
 
 ```r
 # uploading libraries
@@ -388,13 +388,13 @@ print(g)
 
 ![](./people-related-metrics-distribution/unnamed-chunk-1-1.png)
 
-But it also applies to more traditional areas of HR concern such as individual or team performance. For many job roles, especially knowledge-based ones, job performance has a power-law distribution, i.e., only a few percent of individuals or teams have disproportionately high performance and most have performance below the statistical average (many of you have probably heard of Pareto's law, and the 80/20 rule in this context). More detailed information on this particular topic can be found, for example, in the following two articles - [The Best and the Rest: Revisiting the Norm of Normality of Individual Performance](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1744-6570.2011.01239.x) by O'Boyle Jr. & Aguinis (2012) and [Team Performance: Nature and Antecedents of Nonnormal Distributions](https://pubsonline.informs.org/doi/full/10.1287/orsc.2022.1619) by Bradley & Aguinis (2022). 
+But it also applies to more traditional areas of HR concern such as individual or team performance. For many job roles, especially knowledge-based ones, job performance has a power-law distribution, i.e., only a few percent of individuals or teams have disproportionately high performance and most have performance below the statistical average (many of you have probably heard of Pareto's law, and the 80/20 rule in this context). More detailed information on this particular topic can be found, for example, in the following two articles - [The Best and the Rest: Revisiting the Norm of Normality of Individual Performance](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1744-6570.2011.01239.x) by O'Boyle Jr. & Aguinis (2012) and [Team Performance: Nature and Antecedents of Nonnormal Distributions](https://pubsonline.informs.org/doi/full/10.1287/orsc.2022.1619) by Bradley & Aguinis (2022).
 
-Why bother with that? Well, because, based on incorrect assumptions about the distribution of specific phenomena, companies may make decisions that ultimately harm them. For example, suppose a company applies the assumption of normal distribution in evaluating employees’ performance that actually has power law distribution. In that case, it will result in underestimating the contribution of the best performers and overestimating the contribution of the worst performers, which may be negatively reflected in various decisions regarding reward & compensation, learning & development, promotions, succession planning, etc. 
+Why bother with that? Well, because, based on incorrect assumptions about the distribution of specific phenomena, companies may make decisions that ultimately harm them. For example, suppose a company applies the assumption of normal distribution in evaluating employees’ performance that actually has power law distribution. In that case, it will result in underestimating the contribution of the best performers and overestimating the contribution of the worst performers, which may be negatively reflected in various decisions regarding reward & compensation, learning & development, promotions, succession planning, etc.
 
 Lessons learned? For frequent decisions or decisions with a significant expected impact, it is worth checking that our underlying assumptions match reality.
 
-Btw, this also applies to personal life. Here's an example from mine: I thought I was in control of watching movies and TV shows on streaming platforms, but I started getting signals from those around me that I was spending too much time there. So as a proper ['Quantified Selfer'](https://quantifiedself.com/), I decided to track my daily screen time for a month. To my surprise, I found that I was indeed spending a lot more time there than I thought and wished. I then put in place simple solutions to prevent me from watching more than I should - I have started to pay extra fees into the family budget for watching movies ([loss aversion](https://en.wikipedia.org/wiki/Loss_aversion)), I have pre-selected time slots for watching movies ([implementation intention](https://en.wikipedia.org/wiki/Implementation_intention)), I've removed streaming apps from my phone (lowering [salience](https://en.wikipedia.org/wiki/Salience_(neuroscience))), I've stopped watching movies alone (social control), and I'm also playing with the idea of asking my wife to change the PINs (preventing [impulsive](https://en.wikipedia.org/wiki/Impulsivity) watching). 
+Btw, this also applies to personal life. Here's an example from mine: I thought I was in control of watching movies and TV shows on streaming platforms, but I started getting signals from those around me that I was spending too much time there. So as a proper ['Quantified Selfer'](https://quantifiedself.com/), I decided to track my daily screen time for a month. To my surprise, I found that I was indeed spending a lot more time there than I thought and wished. I then put in place simple solutions to prevent me from watching more than I should - I have started to pay extra fees into the family budget for watching movies ([loss aversion](https://en.wikipedia.org/wiki/Loss_aversion)), I have pre-selected time slots for watching movies ([implementation intention](https://en.wikipedia.org/wiki/Implementation_intention)), I've removed streaming apps from my phone (lowering [salience](https://en.wikipedia.org/wiki/Salience_(neuroscience))), I've stopped watching movies alone (social control), and I'm also playing with the idea of asking my wife to change the PINs (preventing [impulsive](https://en.wikipedia.org/wiki/Impulsivity) watching).
 
 P.S. If you ever need to check the shape distribution of any of your metrics, you should definitely try the amazing [fitdistrplus R package](https://cran.r-project.org/web/packages/fitdistrplus/index.html).
 

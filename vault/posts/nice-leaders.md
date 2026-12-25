@@ -3,9 +3,10 @@ title: If you are a leader, don't be afraid to be a nice one
 description: Do nice guys really finish last?
 date: '2024-03-21'
 tags:
+- leadership-and-management
 - personality
 - big-five
-- leadership
+- meta-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2024-03-21-nice-leaders/
 ---
 
@@ -30,8 +31,8 @@ The article also contains other interesting results of various moderation and po
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
+- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
-- [[collaboration-and-personality|Collaboration and personality]]
 <!-- RELATED:END -->
 
 ---

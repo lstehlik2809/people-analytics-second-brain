@@ -3,9 +3,7 @@ title: Excel + Python = Word Document
 description: Using combination of Excel and Python for semi-automatic Word document generation.
 date: '2023-04-11'
 tags:
-- data-science
 - python
-- ai
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-excel-and-python/
 ---
 
@@ -25,9 +23,9 @@ May the Excel be with you 🙂
 ## Related notes
 - [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
-- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[r-and-power-bi|Embedding R (or Python) ML models in Power BI dashboards]]
-- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
+- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 <!-- RELATED:END -->
 
 ---

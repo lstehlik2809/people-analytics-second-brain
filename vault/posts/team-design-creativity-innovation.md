@@ -4,9 +4,11 @@ description: A brief overview of the results of a meta-analysis on the relations
 date: '2024-01-08'
 tags:
 - teams
-- innovation
-- leadership
 - meta-analysis
+- leadership-and-management
+- diversity
+- r
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2024-01-08-team-design-creativity-innovation/
 ---
 
@@ -105,7 +107,7 @@ What might be the practical implications for managers?
 - [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
 - [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
 - [[self-leadership|Self-Leadership: A New Superpower?]]
-- [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
+- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 <!-- RELATED:END -->
 
 ---

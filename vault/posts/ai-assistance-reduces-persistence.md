@@ -3,15 +3,12 @@ title: What happens to our own performance when the AI is suddenly gone?
 description: A short stint with an AI assistant, and then it’s gone. Do we do worse on our own and give up sooner? 🤔
 date: '2026-10-20'
 tags:
-- ai
 - generative-ai
-- causal-inference
-- experiments
-- learning-and-development
-- critical-thinking
-- research-methods
-- motivation
 - human-ai-interaction
+- experiments
+- causal-inference
+- learning-and-development
+- motivation
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-20-ai-assistance-reduces-persistence/
 ---
 
@@ -43,8 +40,8 @@ P.S. Link to the [paper](https://arxiv.org/abs/2604.04721) and [project site](ht
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
+- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]

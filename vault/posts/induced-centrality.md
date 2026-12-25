@@ -4,19 +4,20 @@ description: A post about useful complement to common ONA centrality measures.
 date: '2023-07-14'
 tags:
 - network-analysis
+- collaboration
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-07-14-induced-centrality/
 ---
 
-While reading the excellent publication [Social Networks at Work](https://www.amazon.com/Social-Networks-Work-Organizational-Frontiers/dp/1138572632) from SIOP's Organizational Frontiers series (btw, highly recommended to all PA professionals), I came across the interesting and useful concept of induced centrality. 
+While reading the excellent publication [Social Networks at Work](https://www.amazon.com/Social-Networks-Work-Organizational-Frontiers/dp/1138572632) from SIOP's Organizational Frontiers series (btw, highly recommended to all PA professionals), I came across the interesting and useful concept of induced centrality.
 
 It sort of reverses the logic of the [common ONA centrality measures](https://cambridge-intelligence.com/keylines-faqs-social-network-analysis/), which focus primarily on what one gets from the surrounding network of connections, and instead shows how individual nodes contribute to some global network characteristic of interest, i.e. what one does for the network as a whole.
 
-Its calculation is quite simple and straightforward - you just need to first calculate the global characteristic of the network that you are interested in as a reference point, e.g. its coherence, and then calculate how this measure changes when you remove individual nodes from the network. From this, you can deduce that the nodes that cause the most change in a specific direction contribute the most to a given measure. 
+Its calculation is quite simple and straightforward - you just need to first calculate the global characteristic of the network that you are interested in as a reference point, e.g. its coherence, and then calculate how this measure changes when you remove individual nodes from the network. From this, you can deduce that the nodes that cause the most change in a specific direction contribute the most to a given measure.
 
 In addition to its versatility and the interesting angle it offers, it can also be very useful in making visible otherwise hidden and invisible "heroes" who contribute to the greater good under the radar of public recognition.
 
-What follows is a small demonstration of using induced centrality to estimate which people play the role of expressive leaders who shorten the lengths of paths in the network. It’s an implementation of the idea briefly described in the aforementioned publication Social Networks at Work: 
+What follows is a small demonstration of using induced centrality to estimate which people play the role of expressive leaders who shorten the lengths of paths in the network. It’s an implementation of the idea briefly described in the aforementioned publication Social Networks at Work:
 
 *“For example, suppose one theorizes that there are certain individuals in groups (perhaps called expressive leaders) who provide a certain social glue such that they tend to shorten the lengths of paths in the network (see, for example, the Heidi Roizen case by McGinn and Tempest, 2010). This sounds like we should use closeness centrality, since it is concerned with path lengths. But there are two problems with this. First of all, closeness centrality only counts the shortest paths, and not the circuitous paths that things such as gossip often take. Second, closeness gets at how long it takes for information to reach a given node, who is then presumed to benefit from this information. But the concept we’ve just outlined is about individuals who enable others to have short paths so that the whole group benefits. Closeness was not designed to measure this, and doesn’t. However an induced centrality measure can be created to measure exactly this: to what degree paths lengthen when you remove each node from the network.”*
 
@@ -72,7 +73,7 @@ average_length_ref <- total_length / total_paths
 
 ```
 
-Now let’s remove each node one at a time from the network and calculate the average lengths of paths between pairs consisting of the remaining nodes. We also need to deal somehow with situations when node removal leads to the disconnection of previously connected nodes (in such situations, the distance between nodes is by default assumed to be infinite or undefined, which would bias our estimation). I have decided to take the three shortest paths from the complete network and add 1 (this is somewhat equivalent to the additional effort required to find a new bonding connection). After this step, we can subtract the reference point from the obtained values and get the information about the absence of which nodes lengthens the paths between other nodes and thus act as a kind of social glue that facilitates the spread of information between nodes. 
+Now let’s remove each node one at a time from the network and calculate the average lengths of paths between pairs consisting of the remaining nodes. We also need to deal somehow with situations when node removal leads to the disconnection of previously connected nodes (in such situations, the distance between nodes is by default assumed to be infinite or undefined, which would bias our estimation). I have decided to take the three shortest paths from the complete network and add 1 (this is somewhat equivalent to the additional effort required to find a new bonding connection). After this step, we can subtract the reference point from the obtained values and get the information about the absence of which nodes lengthens the paths between other nodes and thus act as a kind of social glue that facilitates the spread of information between nodes.
 
 ```r
 # vector for saving average lengths of paths for individual nodes
@@ -135,7 +136,7 @@ V(g)$avg_length_diff <- average_length_diff
 
 ```
 
-The graph below shows that nodes P2, P8, and P4 are the most critical in this respect. 
+The graph below shows that nodes P2, P8, and P4 are the most critical in this respect.
 
 ```r
 ggraph::ggraph(g, layout = "kk") + # other available layouts: 'star', 'circle', 'gem', 'dh', 'graphopt', 'grid', 'mds', 'randomly', 'fr', 'kk', 'drl', 'lgl'
@@ -182,7 +183,7 @@ ggraph::ggraph(g, layout = "kk") + # other available layouts: 'star', 'circle', 
 - [[pay-for-prominence|What if your bonus depended on being the office go-to person?]]
 - [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
 - [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
-- [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
+- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 <!-- RELATED:END -->
 
 ---

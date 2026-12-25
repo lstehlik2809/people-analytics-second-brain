@@ -3,8 +3,8 @@ title: 'People Analytics Challenge from Orgnostic: Plan for high growth'
 description: A brief summary of my participation in Orgnostic's People Analytics Challenge.
 date: '2022-08-20'
 tags:
-- recruitment
-- statistics
+- recruitment-and-selection
+- people-analytics-practice
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-08-20-people-analytics-challenge-from-orgnostic/
 ---
@@ -28,11 +28,11 @@ P.S. Oh, I almost forgot - there are exciting prizes in the form of tickets to H
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[cv-job-match-career-site|Improving a company career site with AI]]
+- [[night-shift|Night Shift: A People Analytics Escape Room]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[night-shift|Night Shift: A People Analytics Escape Room]]
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 
 ---

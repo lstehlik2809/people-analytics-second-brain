@@ -3,9 +3,8 @@ title: 'Self-Leadership: A New Superpower?'
 description: In today’s world of hybrid work and freelancing, people can no longer rely solely on external supervision. Instead, they need to build and cultivate self-leadership — the skill to guide themselves toward better performance and personal fulfillment by actively influencing their thoughts, emotions, and actions.
 date: '2025-01-09'
 tags:
-- leadership
-- performance
-- remote-work
+- leadership-and-management
+- job-performance
 - meta-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2025-01-09-self-leadership/
 ---
@@ -22,7 +21,7 @@ A recent meta-analysis by [Knotts et al. (2022)](https://www.tandfonline.com/doi
 
 </div>
 
-Caveat: Most of the studies included were correlational, meaning they show associations but don’t prove that self-leadership directly causes better performance. 
+Caveat: Most of the studies included were correlational, meaning they show associations but don’t prove that self-leadership directly causes better performance.
 
 And here's some food for thought to end on: With companies implementing flexible work policies, it may be valuable for them to consider self-leadership as part of employee selection criteria. Do you already take this into account? If so, how do you assess this skill in candidates? Asking for a friend 😉
 
@@ -30,8 +29,8 @@ And here's some food for thought to end on: With companies implementing flexible
 ## Related notes
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
-- [[manager-effect-lab|Good manager or lucky team?]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
+- [[manager-effect-lab|Good manager or lucky team?]]
 - [[team-design-creativity-innovation|How should teams be designed to be creative and innovative?]]
 <!-- RELATED:END -->
 

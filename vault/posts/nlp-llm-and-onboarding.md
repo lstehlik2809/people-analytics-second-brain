@@ -3,13 +3,10 @@ title: Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding
 description: How to make onboarding experience a little bit smoother with the help of NLP and LLM.
 date: '2023-10-23'
 tags:
-- web-apps
-- employee-experience
-- nlp
-- generative-ai
+- knowledge-management
 - embeddings
-- ai
-- ai-at-work
+- generative-ai
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2023-10-23-nlp-llm-and-onboarding/
 ---
 
@@ -27,8 +24,8 @@ If you want to check out the code behind the app, you can find it in [this GitHu
 ## Related notes
 - [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
+- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 

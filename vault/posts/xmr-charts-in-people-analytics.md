@@ -3,11 +3,10 @@ title: Do you use XmR charts for People Analytics use cases?
 description: Looking for tips from those who answered "Yes" to the question in the title of this post 🙂
 date: '2024-10-30'
 tags:
-- web-apps
+- hr-metrics
 - time-series
-- statistics
-- data-visualization
 - dashboards
+- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2024-10-30-xmr-charts-in-people-analytics/
 ---
 
@@ -36,10 +35,10 @@ P.S. The attached charts were created with [Xmrit, a free online tool](https://c
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[9-box-grid-dataviz-over-time|Tracking talent moves in the (in)famous 9-box grid over time]]
-- [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
+- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
+- [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 <!-- RELATED:END -->
 
 ---

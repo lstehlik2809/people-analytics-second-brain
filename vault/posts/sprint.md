@@ -4,9 +4,9 @@ description: How surprising was Sha’Carri Richardson’s victory in the women�
 date: '2024-09-04'
 tags:
 - fun-with-data
-- project-management
-- performance
 - statistics
+- multilevel-modeling
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-09-04-sprint/
 ---
 
@@ -260,8 +260,8 @@ DT::datatable(
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[female-survival-in-marital-disasters|Women, men, and sixteen sinking ships]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
+- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 - [[people-related-metrics-distribution|It's perfectly normal not to be normal]]
 <!-- RELATED:END -->

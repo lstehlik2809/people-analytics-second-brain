@@ -3,12 +3,11 @@ title: A bet on a new job
 description: Sharing a by-product of my search for a new full-time job.
 date: '2023-06-28'
 tags:
-- web-apps
+- decision-making
 - career-development
 - bayesian-statistics
 - simulation
-- decision-making
-- decision-analysis
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-28-job-comparator/
 ---
 
@@ -44,7 +43,7 @@ If you have at least two job offers to choose from, you may find the app as usef
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
-- [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
+- [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 <!-- RELATED:END -->
 
 ---

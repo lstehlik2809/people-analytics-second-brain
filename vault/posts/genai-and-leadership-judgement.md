@@ -3,10 +3,11 @@ title: Can genAI help people managers lead better?
 description: Sharing results from testing genAI’s leadership judgment.
 date: '2025-09-22'
 tags:
-- leadership
 - generative-ai
-- human-ai-interaction
+- leadership-and-management
+- decision-making
 - ai-at-work
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-22-genai-and-leadership-judgement/
 ---
 

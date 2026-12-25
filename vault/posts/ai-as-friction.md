@@ -3,12 +3,10 @@ title: AI as friction
 description: The case for AI that slows you down.
 date: '2026-03-10'
 tags:
-- ai
-- learning-and-development
-- behavioral-science
-- time-management
 - human-ai-interaction
 - ai-at-work
+- behavioral-science
+- meetings
 original: https://blog-about-people-analytics.netlify.app/posts/2026-03-10-ai-as-friction/
 ---
 
@@ -30,9 +28,9 @@ Curious whether you’ve come across examples like this - or maybe you’re alre
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
-- [[gai-simulation-work-habits|Does GenAI make me a better (more rational) thinker?]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
+- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 <!-- RELATED:END -->
 
 ---

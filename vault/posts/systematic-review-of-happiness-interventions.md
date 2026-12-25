@@ -4,8 +4,9 @@ description: A quick rundown of some surprising and not-so-surprising findings f
 date: '2025-05-06'
 tags:
 - well-being
-- psychology
 - meta-analysis
+- experiments
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-05-06-systematic-review-of-happiness-interventions/
 ---
 

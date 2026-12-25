@@ -4,9 +4,10 @@ description: Flat orgs offer speed, but do they kill coaching? A causal look at 
 date: '2026-01-08'
 tags:
 - organizational-design
-- leadership
-- people-management
-- future-of-work
+- leadership-and-management
+- causal-inference
+- machine-learning
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2026-01-08-span-of-control-and-managerial-behavior/
 ---
 
@@ -290,10 +291,10 @@ if __name__ == "__main__":
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[span-of-control|Span of control and collaboration data]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[impact-of-leaders|Want to maximize your impact as a leader?]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 

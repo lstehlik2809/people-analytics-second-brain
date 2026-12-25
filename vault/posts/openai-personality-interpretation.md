@@ -3,10 +3,11 @@ title: Ask your personality using GPT
 description: Can Generative AI like GPT meaningfully interpret personality profiles?
 date: '2023-04-11'
 tags:
-- web-apps
-- generative-ai
-- ai
 - personality
+- hogan-assessments
+- generative-ai
+- psychometrics
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-openai-personality-interpretation/
 ---
 
@@ -44,8 +45,8 @@ All the original caveats still apply, including the one about the Barnum effect.
 ## Related notes
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
+- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 <!-- RELATED:END -->
 

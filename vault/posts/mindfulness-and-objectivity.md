@@ -3,10 +3,9 @@ title: Another positive effect of mindfulness meditation on the horizon?
 description: Is it possibile to improve the objectivity of decision making through mindfulness meditation?
 date: '2023-06-05'
 tags:
-- decision-making
 - well-being
 - experiments
-- mindfulness
+- decision-making
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-05-mindfulness-and-objectivity/
 ---
 
@@ -22,7 +21,7 @@ It's true that the observed effect was rather small and barely distinguishable f
 - [[coin-flip-as-a-decision-aid|Can a simple coin flip help you decide and avoid overanalyzing?]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[reflective-and-intuitive-thinking-styles|Reflective and intuitive thinking styles]]
-- [[timeboxing|Timeboxing. Does it really work?]]
+- [[systematic-review-of-happiness-interventions|What actually makes us happier?]]
 <!-- RELATED:END -->
 
 ---

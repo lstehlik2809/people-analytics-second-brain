@@ -3,10 +3,9 @@ title: Exploring your LinkedIn connections
 description: An introduction to a simple web app for analysing LinkedIn connections.
 date: '2021-12-16'
 tags:
-- web-apps
-- linkedin
-- collaboration
 - network-analysis
+- web-apps
+- fun-with-data
 original: https://blog-about-people-analytics.netlify.app/posts/2021-12-16-linkedin-connections-analysis/
 ---
 
@@ -36,7 +35,7 @@ P.P.S. Big thanks to [Sebastian Vorac](https://www.linkedin.com/in/sebastian-vor
 - [[people-graph-query-demo|Querying a people graph: where graphs add value]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 <!-- RELATED:END -->
 
 ---

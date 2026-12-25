@@ -7,6 +7,7 @@ tags:
 - big-five
 - labor-economics
 - meta-analysis
+- compensation-and-incentives
 original: https://blog-about-people-analytics.netlify.app/posts/2023-11-29-big-five-personality-and-earnings/
 ---
 
@@ -18,7 +19,7 @@ The included meta-regression, which analysed the effect of differences between s
 
 * Part of the positive effect of Openness on earnings is mediated by cognitive ability, probably due to the fact that one aspect of Openness is correlated with intellect which directly and indirectly (through educational attainment) influences labor market success.
 * Conscientiousness can affect earnings not only directly, but also through its influence on workers' educational career.
-* Part of Neuroticism’s negative effect on earnings can be mediated by its negative impact on individual’s cognitive performance. 
+* Part of Neuroticism’s negative effect on earnings can be mediated by its negative impact on individual’s cognitive performance.
 * The influence of Extraversion and Agreeableness may be related to the fact that people choose/are chosen for different jobs that pay differently (e.g., extroverts may seek jobs that require more social interaction and pay better on average, and more agreeable individuals may be more likely to work in helping professions that offer lower pay on average).
 
 I know of at least two aspects of my personality that are unnecessarily costing me some of my potential money 🤑 Looks like I'm going to have to find a personality coach 🤓
@@ -26,8 +27,8 @@ I know of at least two aspects of my personality that are unnecessarily costing 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
-- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
+- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 <!-- RELATED:END -->

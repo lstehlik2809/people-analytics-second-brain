@@ -3,11 +3,10 @@ title: Testing my GenAI skepticism
 description: About my hands-on test of agentic AI in data analysis.
 date: '2025-10-09'
 tags:
-- web-apps
 - agentic-ai
-- data-science
 - generative-ai
 - human-ai-interaction
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2025-10-09-ai-powered-data-exploration-assistant/
 ---
 
@@ -45,10 +44,10 @@ P.S. If you’re interested, you can grab the code behind the app from my [GitHu
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[gai-simulation-work-habits|Does GenAI make me a better (more rational) thinker?]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
+- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 <!-- RELATED:END -->
 
 ---

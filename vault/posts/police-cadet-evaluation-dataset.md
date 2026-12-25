@@ -3,9 +3,9 @@ title: Police cadet evaluation dataset
 description: A "new" real-world dataset useful for training in people analytics.
 date: '2022-10-24'
 tags:
-- data-science
-- recruitment
-- learning-and-development
+- recruitment-and-selection
+- job-performance
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-10-24-police-cadet-evaluation-dataset/
 ---
 
@@ -121,8 +121,8 @@ If you want to download the dataset, you can do so here via the table above or v
 - [[beyond-the-correlation|What might we miss when assessment scores and job ratings are strongly correlated?]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
-- [[people-analytics-challenge-from-orgnostic|People Analytics Challenge from Orgnostic: Plan for high growth]]
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
+- [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
 <!-- RELATED:END -->
 
 ---

@@ -5,10 +5,9 @@ date: '2025-05-20'
 tags:
 - personality
 - big-five
-- machine-learning
-- python
-- r
 - computer-vision
+- machine-learning
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-05-20-detecting-personality-in-the-face/
 ---
 

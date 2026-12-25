@@ -3,9 +3,10 @@ title: 'AI implementation at work: worker preferences for task changes'
 description: How a choice experiment with 423 quality control operators can inform employee listening and AI-driven job redesign.
 date: '2026-11-18'
 tags:
-- employee-listening
-- human-ai-interaction
+- employee-survey
 - ai-at-work
+- human-ai-interaction
+- experiments
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-18-ai-at-work-worker-preferences/
 ---
 
@@ -35,9 +36,9 @@ P.S. I focused on the survey design here, but it struck me that the operators wh
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
+- [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
+- [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 <!-- RELATED:END -->
 
 ---

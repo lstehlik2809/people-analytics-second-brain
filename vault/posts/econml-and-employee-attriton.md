@@ -4,8 +4,10 @@ description: An interesting demonstration of causal inference in the People Anal
 date: '2025-03-18'
 tags:
 - causal-inference
-- python
+- double-machine-learning
+- machine-learning
 - employee-turnover
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2025-03-18-econml-and-employee-attriton/
 ---
 
@@ -38,8 +40,8 @@ IMO, pretty cool stuff. It seems we indeed live not only in an AI revolution but
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
 - [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
-- [[causal-identification-and-feature-selection|A way to make prediction models more precise and interpretable at the same time?]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
+- [[causal-identification-and-feature-selection|A way to make prediction models more precise and interpretable at the same time?]]
 <!-- RELATED:END -->
 
 ---

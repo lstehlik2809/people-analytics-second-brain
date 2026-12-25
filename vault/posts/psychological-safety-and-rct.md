@@ -4,8 +4,8 @@ description: Can a simple intervention such as an email campaign help with foste
 date: '2024-01-21'
 tags:
 - teams
+- leadership-and-management
 - experiments
-- evidence-based-management
 - causal-inference
 - impact-evaluation
 original: https://blog-about-people-analytics.netlify.app/posts/2024-01-21-psychological-safety-and-rct/
@@ -22,7 +22,7 @@ The research team compared two types of brief 6-week email campaigns, which enco
 1. The first group of managers was prompted to focus on addressing employees’ individual needs and aspirations.
 2. The second group was encouraged to help employees better execute tasks and eliminate obstacles impacting their performance.
 
-Below you can see the used meeting guidance corresponding to the two treatment conditions (individual needs vs. tasks focus). 
+Below you can see the used meeting guidance corresponding to the two treatment conditions (individual needs vs. tasks focus).
 
 <div style="text-align:center">
 
@@ -37,7 +37,7 @@ Below you can see the used meeting guidance corresponding to the two treatment c
 </div>
 
 
-Despite their simplicity, these interventions led to a noticeable increase in psychological safety, particularly in the group focusing on employees' individual needs. Additionally, they improved the relationships to and perceptions of the managers. 
+Despite their simplicity, these interventions led to a noticeable increase in psychological safety, particularly in the group focusing on employees' individual needs. Additionally, they improved the relationships to and perceptions of the managers.
 
 Other significant and instrumental findings included an increase in the frequency of 1:1 meetings, as evidenced by Microsoft Workplace Analytics and survey data, and the observation that junior managers benefited most from these interventions.
 
@@ -47,8 +47,8 @@ For more details, see the [original paper](https://papers.ssrn.com/sol3/papers.c
 ## Related notes
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
 - [[encouragement-design-and-ivs|Encouragement Design using instrumental variables]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 <!-- RELATED:END -->
 

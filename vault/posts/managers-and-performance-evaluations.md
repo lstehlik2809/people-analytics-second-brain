@@ -4,8 +4,7 @@ description: Does the saying above also apply to new managers and how they evalu
 date: '2024-12-12'
 tags:
 - performance-management
-- employee-survey
-- i-o-psychology
+- leadership-and-management
 original: https://blog-about-people-analytics.netlify.app/posts/2024-12-12-managers-and-performance-evaluations/
 ---
 
@@ -31,8 +30,8 @@ Curious if anyone has practical experiences with systematically studying the mec
 ## Related notes
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
 - [[managerial-quality|Unexpected protective effect of having a good manager?]]
-- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
+- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
 - [[start-stop-continue-feedback|Do we give more "Try This", "Knock It Off", or "Keep It Up" recommendations in 360-degree feedback?]]
 <!-- RELATED:END -->
 

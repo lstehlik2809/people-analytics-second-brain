@@ -4,9 +4,8 @@ description: A short book recommendation.
 date: '2026-05-31'
 tags:
 - cognitive-science
-- ai
-- machine-learning
 - generative-ai
+- knowledge-management
 original: https://blog-about-people-analytics.netlify.app/posts/2026-05-31-the-laws-of-thought/
 ---
 
@@ -36,11 +35,11 @@ Methodological note on the knowledge graph: The relationships were not inferred 
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[causal-inference-with-bayesian-networks|Causal Inference with Bayesian Networks]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
+- [[causal-inference-with-bayesian-networks|Causal Inference with Bayesian Networks]]
 - [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---

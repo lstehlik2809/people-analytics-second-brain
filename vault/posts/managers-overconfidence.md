@@ -3,8 +3,8 @@ title: Where do managers put on their rose-tinted glasses the most?
 description: In which areas are managers and leaders prone to overconfidence, and how can this overconfidence potentially impact team functioning? Let's check some data to address this question.
 date: '2023-04-11'
 tags:
-- people-management
-- personality
+- leadership-and-management
+- cognitive-biases
 - teams
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-managers-overconfidence/
 ---
@@ -31,9 +31,9 @@ Obviously, the size and demographics of the sample used are limited and conclusi
 ## Related notes
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
-- [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
-- [[manager-effect-lab|Good manager or lucky team?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[manager-effect-lab|Good manager or lucky team?]]
+- [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 <!-- RELATED:END -->
 
 ---

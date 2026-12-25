@@ -6,6 +6,7 @@ tags:
 - bayesian-statistics
 - regression-analysis
 - multilevel-modeling
+- teaching-tools
 - web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-27-bayes-in-your-browser/
 ---

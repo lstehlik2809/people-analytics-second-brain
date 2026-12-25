@@ -3,16 +3,12 @@ title: Good manager or lucky team?
 description: Lead three AI teammates through hidden-clue puzzles and see how you bring their knowledge together.
 date: '2026-10-26'
 tags:
-- web-apps
-- leadership
+- leadership-and-management
+- teams
 - human-ai-interaction
 - generative-ai
-- teams
-- decision-making
-- communication
 - psychometrics
-- causal-inference
-- learning-and-development
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-26-manager-effect-lab/
 ---
 

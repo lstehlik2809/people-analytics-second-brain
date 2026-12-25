@@ -3,15 +3,17 @@ title: Pay gap estimation for small worker categories
 description: 'A question for the People Analytics and Comp & Ben community:'
 date: '2026-03-01'
 tags:
-- gender-pay-gap
+- compensation-and-incentives
+- gender-equality
 - multilevel-modeling
 - bayesian-statistics
+- hr-metrics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-03-01-euptd-pay-gap-reporting/
 ---
 
 How are you planning to handle the statistical analysis for EUPTD pay gap reporting - especially for small worker categories?
 
-The directive requires reporting by category of workers. Some of those groups will inevitably be thin (5–30 people). A standard OLS regression 
+The directive requires reporting by category of workers. Some of those groups will inevitably be thin (5–30 people). A standard OLS regression
 $$log(pay) ~ gender + controls$$
 
 on a group that small gives you a gender coefficient you can barely trust.
@@ -40,10 +42,10 @@ June 2027 is closer than it looks 😉
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[interventions-reducing-gender-pay-gap|Evidence-based interventions that help reduce the gender pay gap]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[retention-break-even|How many fewer people would have to quit for a retention pilot to pay for itself?]]
 <!-- RELATED:END -->
 

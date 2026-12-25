@@ -4,8 +4,9 @@ description: How to align observations in organizational data with the results o
 date: '2024-10-02'
 tags:
 - employee-turnover
-- employee-satisfaction
+- engagement-and-satisfaction
 - simulation
+- longitudinal-data
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-10-02-tenure-vs-satisfaction/
 ---
@@ -20,9 +21,9 @@ In a [recent post on LinkedIn](https://www.linkedin.com/posts/ludekstehlik_emplo
 
 A reader of this post reached out to me and asked how this might relate to the U-shaped pattern they observe in their data: new hires tend to be the most satisfied, then there is a slight decline at "mid-company" age, and then satisfaction rises again.
 
-My general reply was that this pattern might be a kind of illusion caused by the fact that the more satisfied employees "survive" and are more likely to stay longer, and the more dissatisfied ones leave after a few years, so they couldn't lower the average satisfaction level of those who stayed longer and are, by definition, more satisfied. 
+My general reply was that this pattern might be a kind of illusion caused by the fact that the more satisfied employees "survive" and are more likely to stay longer, and the more dissatisfied ones leave after a few years, so they couldn't lower the average satisfaction level of those who stayed longer and are, by definition, more satisfied.
 
-In support of my point, I also created a simple simulation in R that takes a cohort of 2000 employees who joined the company at the same point in time, each of whom exhibits a more or less steep and noisy downward (or flat) slope of declining satisfaction levels over their years at the company, and a probability of leaving that is non-linearly (sigmoidally) related to their respective satisfaction levels. As can be seen in the attached chart, the resulting pattern closely resembles what might be observed in real data. 
+In support of my point, I also created a simple simulation in R that takes a cohort of 2000 employees who joined the company at the same point in time, each of whom exhibits a more or less steep and noisy downward (or flat) slope of declining satisfaction levels over their years at the company, and a probability of leaving that is non-linearly (sigmoidally) related to their respective satisfaction levels. As can be seen in the attached chart, the resulting pattern closely resembles what might be observed in real data.
 
 ```r
 # loading necessary libraries
@@ -176,10 +177,10 @@ Although this mechanism seems to provide a plausible answer to the reader's ques
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
+- [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
-- [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 <!-- RELATED:END -->
 
 ---

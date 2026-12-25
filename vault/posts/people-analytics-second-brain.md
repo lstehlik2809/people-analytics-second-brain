@@ -3,14 +3,12 @@ title: My second People Analytics brain - both for people and AI agents
 description: So I finally gave the “second brain” idea a try - to see how it works in practice and whether it’s actually useful.
 date: '2026-07-28'
 tags:
-- web-apps
-- people-analytics-practice
-- ai
-- agentic-ai
-- embeddings
-- nlp
 - knowledge-management
-- data-visualization
+- agentic-ai
+- generative-ai
+- embeddings
+- people-analytics-practice
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-07-28-people-analytics-second-brain/
 ---
 
@@ -52,10 +50,10 @@ GitHub repo
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[cv-job-match-career-site|Improving a company career site with AI]]
+- [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
 <!-- RELATED:END -->
 
 ---

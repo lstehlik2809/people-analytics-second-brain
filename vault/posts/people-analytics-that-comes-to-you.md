@@ -3,14 +3,13 @@ title: People Analytics that comes to you
 description: You’re managing a fictional team for a quarter. An AI agent sends you five briefs. Which ones would you act on?
 date: '2026-12-08'
 tags:
-- web-apps
-- people-analytics-practice
 - agentic-ai
-- people-management
-- employee-experience
-- evidence-based-management
-- human-ai-interaction
+- generative-ai
+- leadership-and-management
 - ai-ethics
+- people-analytics-practice
+- human-ai-interaction
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-08-people-analytics-that-comes-to-you/
 ---
 
@@ -50,7 +49,7 @@ P.S. Some company networks block new websites like this one. If signing up fails
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[night-shift|Night Shift: A People Analytics Escape Room]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 <!-- RELATED:END -->
 
 ---

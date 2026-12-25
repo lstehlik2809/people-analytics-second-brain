@@ -3,15 +3,12 @@ title: Women, men, and sixteen sinking ships
 description: A reproducible reanalysis of Elinder & Erixson (2012).
 date: '2026-08-06'
 tags:
-- statistics
-- causal-inference
 - research-methods
 - multilevel-modeling
 - regression-analysis
 - critical-thinking
+- causal-inference
 - r
-- replication
-- open-science
 original: https://blog-about-people-analytics.netlify.app/posts/2026-08-06-female-survival-in-marital-disasters/
 ---
 
@@ -89,8 +86,8 @@ The results overturned the Titanic-shaped prior. Across the other disasters, the
 
 While reading the paper, two broader thoughts and questions came to mind:
 
-1. The explanations proposed by the authors vary by ship, but the outcomes are recorded person by person. Anyone who has run a geo experiment, a market rollout, or a team-level intervention will recognise the problem. I was therefore curious to see which claims would survive once uncertainty was measured at the ship level - and how robust those claims might be given the small number of ships. 
-2. The authors’ summary seems to turn the Titanic’s story of chivalry on its head. But what does the observed female survival gap actually mean when sex appears to bundle together social treatment and physical capacity? 
+1. The explanations proposed by the authors vary by ship, but the outcomes are recorded person by person. Anyone who has run a geo experiment, a market rollout, or a team-level intervention will recognise the problem. I was therefore curious to see which claims would survive once uncertainty was measured at the ship level - and how robust those claims might be given the small number of ships.
+2. The authors’ summary seems to turn the Titanic’s story of chivalry on its head. But what does the observed female survival gap actually mean when sex appears to bundle together social treatment and physical capacity?
 
 Fortunately, the authors made their `r xfun::embed_file("data/sd01.xlsx", text = "data publicly available")`, so I did not have to stop at asking these questions - I could try to answer them. But before getting to that, let’s reproduce the paper’s original numbers and make sure we are playing on the same field.
 
@@ -1195,9 +1192,9 @@ sessionInfo()
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
-- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[hrm-value-chain-and-sem|HRM value chain and structural equation modeling - Moneyball case]]
+- [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 - [[impact-of-pets-on-life-satisfaction|Before you believe the £70,000 cat]]
 <!-- RELATED:END -->
 

@@ -5,6 +5,7 @@ date: '2025-03-10'
 tags:
 - employee-survey
 - causal-inference
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2025-03-10-psw-and-selection-bias-in-employee-surveys/
 ---
 
@@ -225,8 +226,8 @@ Have you tried similar methods in your employee survey analyses? What's your exp
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
 - [[importance-vs-satisfaction|Before weighting employee priorities, test what the rating actually means]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
 - [[rwa|RWA – A go-to tool for key drivers analysis of employee survey data?]]
+- [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
 <!-- RELATED:END -->
 
 ---

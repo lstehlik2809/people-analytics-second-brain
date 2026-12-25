@@ -6,11 +6,8 @@ tags:
 - cognitive-science
 - bayesian-statistics
 - critical-thinking
-- rationality
 - cognitive-biases
-- causal-reasoning
-- psychometrics
-- cognitive-psychometrics
+- teaching-tools
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-11-the-coincidence-audit/
 ---
 
@@ -36,7 +33,7 @@ Note on how this was made: I used Claude Code (Opus 5.5) to turn my dissertation
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[garden-of-forking-paths-redo|Refactoring the "Garden of Forking Paths"]]
-- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
+- [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 <!-- RELATED:END -->
 
 ---

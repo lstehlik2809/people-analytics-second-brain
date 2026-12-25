@@ -4,6 +4,8 @@ description: A short post about the practice of back-to-back meetings and how to
 date: '2022-09-17'
 tags:
 - meetings
+- time-management
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-back-to-back-meetings/
 ---
 
@@ -85,7 +87,7 @@ What is your approach to back-to-back meetings? Do you try to always have at lea
 - [[large-and-recurring-meetings|Where to look first when considering meeting reset?]]
 - [[meeting-matrix|Eisenhower matrix for meetings]]
 - [[timeboxing|Timeboxing. Does it really work?]]
-- [[slack-batching|Always messaging]]
+- [[makers-and-managers-schedule|Makers' schedule and managers' schedule in collaboration data]]
 <!-- RELATED:END -->
 
 ---

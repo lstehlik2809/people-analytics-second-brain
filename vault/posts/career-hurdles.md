@@ -4,8 +4,8 @@ description: Visualization of the results from a meta-analytic review of the hur
 date: '2025-02-05'
 tags:
 - career-development
-- i-o-psychology
 - meta-analysis
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-02-05-career-hurdles/
 ---
 
@@ -95,7 +95,7 @@ P.S. As is evident from the code snippet above, the attached chart isn't straigh
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[how-personality-risks-co-occur|How personality risks co-occur?]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
+- [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
 <!-- RELATED:END -->
 
 ---

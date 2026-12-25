@@ -3,9 +3,10 @@ title: Does agile pay off?
 description: During my career, I have been part of several teams that have organized their work using some of the existing agile methodologies. For the most part, agile principles made good sense to me and subjectively seemed to work, so I had no reason to question their supposed benefits.
 date: '2024-03-06'
 tags:
-- i-o-psychology
-- project-management
+- teams
 - meta-analysis
+- engagement-and-satisfaction
+- job-performance
 original: https://blog-about-people-analytics.netlify.app/posts/2024-03-06-agile-project-management/
 ---
 
@@ -34,9 +35,9 @@ So pretty good news for APM proponents, however, it's good to keep in mind that 
 ## Related notes
 - [[time-management|Consequences of time management in the workplace]]
 - [[timeboxing|Timeboxing. Does it really work?]]
-- [[self-leadership|Self-Leadership: A New Superpower?]]
 - [[job-insecurity-and-behavioral-outcomes|Does a stick work?]]
-- [[micro-breaks|Effectiveness of micro-breaks at work]]
+- [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
+- [[self-leadership|Self-Leadership: A New Superpower?]]
 <!-- RELATED:END -->
 
 ---

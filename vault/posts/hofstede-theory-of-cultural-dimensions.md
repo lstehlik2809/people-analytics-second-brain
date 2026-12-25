@@ -3,10 +3,9 @@ title: Hofstede's theory of cultural dimensions
 description: Cultural diversity brings both positive effects and some challenges. To deal with the latter, it is useful to have some kind of map to help people better navigate the cultural specificities of people from different societies. Hofstede's theory of cultural dimensions is useful for such a purpose. Let's check how dis/similar countries are on these cultural dimensions with a simple app that could help us better understand, manage and appreciate cultural differences a little better.
 date: '2022-01-03'
 tags:
-- web-apps
 - cross-cultural-differences
-- teams
-- data-visualization
+- diversity
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2022-01-03-hofstede-theory-of-cultural-dimensions/
 open_links_in_new_tab: true
 ---

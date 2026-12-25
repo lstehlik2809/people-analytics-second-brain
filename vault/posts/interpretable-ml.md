@@ -3,10 +3,9 @@ title: Interpretable machine learning with modelStudio
 description: There's a new kid on the block in the R ecosystem that can help analysts understand the behavior of their ML models.
 date: '2023-04-13'
 tags:
-- web-apps
-- interpretability
 - machine-learning
-- predictive-analytics
+- interpretability
+- employee-turnover
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-13-interpretable-ml/
 ---
@@ -213,11 +212,11 @@ modelStudio::modelStudio(
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[r-and-power-bi|Embedding R (or Python) ML models in Power BI dashboards]]
-- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[conditional-inference-tree|Divide and... understand]]
+- [[personas-based-on-ml-local-interpretation-algos|Personas based on ML local interpretation algorithms]]
+- [[r-and-power-bi|Embedding R (or Python) ML models in Power BI dashboards]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[conditional-inference-tree|Divide and... understand]]
 <!-- RELATED:END -->
 
 ---

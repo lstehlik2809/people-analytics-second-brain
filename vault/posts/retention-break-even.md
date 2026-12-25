@@ -5,8 +5,9 @@ date: '2026-11-13'
 tags:
 - bayesian-statistics
 - causal-inference
+- quasi-experiments
+- decision-making
 - impact-evaluation
-- decision-analysis
 - employee-turnover
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-12-retention-break-even/
 ---
@@ -29,8 +30,8 @@ P.S. If you’d like to try this with people data, Andrew Marritt’s free onlin
 ## Related notes
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[bayesian-shrinkage|Using Bayesian shrinkage in reporting employee turnover]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[randomized-trial-vs-observational-estimates|Can observational estimates get close to randomized trial results?]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 <!-- RELATED:END -->
 

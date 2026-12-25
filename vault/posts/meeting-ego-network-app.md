@@ -3,10 +3,10 @@ title: Turning Outlook calendar data into a collaboration map
 description: About another example of how generative AI is commoditizing previously specialized data products - this time, turning Outlook calendar data into a simple collaboration ego-network.
 date: '2026-08-11'
 tags:
-- web-apps
 - network-analysis
 - collaboration
 - meetings
+- web-apps
 - generative-ai
 original: https://blog-about-people-analytics.netlify.app/posts/2026-08-11-meeting-ego-network-app/
 ---
@@ -31,11 +31,11 @@ P.S. To get a better sense of how the app works, you can check it out [here](htt
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
+- [[siop-2026-recommender|SIOP 2026 Recommender]]
 <!-- RELATED:END -->
 
 ---

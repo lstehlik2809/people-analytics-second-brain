@@ -26,8 +26,8 @@ I suppose it's a **trade-off** that can't be completely solved in principle, but
 - [[slack-batching|Always messaging]]
 - [[timeboxing|Timeboxing. Does it really work?]]
 - [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
+- [[overloaded-employees|Warning system for overloaded employees]]
 - [[makers-and-managers-schedule|Makers' schedule and managers' schedule in collaboration data]]
-- [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 <!-- RELATED:END -->
 
 ---

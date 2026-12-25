@@ -3,11 +3,11 @@ title: Making abstract ideas digestible with knobs and sliders
 description: With the currently available GenAI tools, it’s really a golden age for teachers who like using interactive demonstrations of abstract ideas they’re trying to convey to their students.
 date: '2026-01-20'
 tags:
-- web-apps
-- learning-and-development
-- generative-ai
-- ai
+- teaching-tools
 - cognitive-biases
+- simulation
+- generative-ai
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-01-20-dunning-kruger-effect-simulation/
 ---
 
@@ -29,11 +29,11 @@ If you’ve come across or built simple simulators, demos, or visualizations tha
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[gai-simulation-work-habits|Does GenAI make me a better (more rational) thinker?]]
+- [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
-- [[ai-as-friction|AI as friction]]
+- [[netlogo|NetLogo: Don’t tell me, show me]]
+- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 <!-- RELATED:END -->
 
 ---

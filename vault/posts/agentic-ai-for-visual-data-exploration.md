@@ -3,12 +3,11 @@ title: Agentic AI for visual data exploration
 description: For those who might be interested, I'm sharing an output from my experimentation with agentic AI frameworks like LangChain and LangGraph in the context of data insights democratization.
 date: '2025-09-24'
 tags:
-- web-apps
 - agentic-ai
 - generative-ai
 - organizational-culture
-- employee-experience
 - glassdoor
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2025-09-24-agentic-ai-for-visual-data-exploration/
 ---
 
@@ -48,8 +47,8 @@ P.S. You can still find the code for the original Streamlit version [here](https
 ## Related notes
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[agentic-workflow-for-causal-inference|Agentic workflow for causal inference]]
 <!-- RELATED:END -->
 

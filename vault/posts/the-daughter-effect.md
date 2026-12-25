@@ -3,12 +3,12 @@ title: The daughter effect
 description: Can having a daughter make a manager more gender-equal?
 date: '2026-08-30'
 tags:
+- gender-equality
+- leadership-and-management
 - causal-inference
-- gender-bias
-- diversity
-- people-management
-- gender-pay-gap
-- recruitment
+- quasi-experiments
+- compensation-and-incentives
+- recruitment-and-selection
 original: https://blog-about-people-analytics.netlify.app/posts/2026-08-30-the-daughter-effect/
 ---
 
@@ -42,11 +42,11 @@ And fortunately, “have more daughters” is probably not the only intervention
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
+- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[managerial-quality|Unexpected protective effect of having a good manager?]]
 - [[interventions-reducing-gender-pay-gap|Evidence-based interventions that help reduce the gender pay gap]]
-- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
-- [[managers-and-performance-evaluations|"A new broom sweeps clean"]]
+- [[impact-of-leaders|Want to maximize your impact as a leader?]]
+- [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
 <!-- RELATED:END -->
 
 ---

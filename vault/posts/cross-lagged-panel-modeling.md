@@ -3,10 +3,12 @@ title: Getting (more) causal insights from employee survey data (without an RCT)
 description: While I was recently in the middle of processing our annual employee survey data, I started thinking about how to make the analysis results even more actionable and impactful.
 date: '2025-10-21'
 tags:
-- employee-experience
 - employee-survey
 - causal-inference
-- panel-data
+- longitudinal-data
+- structural-equation-modeling
+- engagement-and-satisfaction
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-10-21-cross-lagged-panel-modeling/
 ---
 

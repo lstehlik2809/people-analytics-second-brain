@@ -4,10 +4,9 @@ description: Recently, I dug into the well-known phenomenon of "contagious turno
 date: '2026-02-05'
 tags:
 - employee-turnover
-- people-management
-- panel-data
-- statistics
-- causal-inference
+- leadership-and-management
+- longitudinal-data
+- regression-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2026-02-05-contagious-turnover/
 ---
 
@@ -87,9 +86,9 @@ To strengthen the conclusions in future iterations, the gold standard would be a
 ## Related notes
 - [[managerial-quality|Unexpected protective effect of having a good manager?]]
 - [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
-- [[survey-participation-and-attrition-prediction|People may signal their exit intentions not only by their actions but also by their inactions]]
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
+- [[survey-participation-and-attrition-prediction|People may signal their exit intentions not only by their actions but also by their inactions]]
+- [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 <!-- RELATED:END -->
 
 ---

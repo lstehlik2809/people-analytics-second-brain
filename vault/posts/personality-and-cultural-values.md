@@ -5,9 +5,8 @@ date: '2025-01-17'
 tags:
 - personality
 - big-five
-- organizational-culture
-- multilevel-modeling
 - cross-cultural-differences
+- multilevel-modeling
 original: https://blog-about-people-analytics.netlify.app/posts/2025-01-17-personality-and-cultural-values/
 ---
 
@@ -36,9 +35,9 @@ All this suggests that the next time you feel an urge to guess someone’s perso
 ## Related notes
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
-- [[collaboration-and-personality|Collaboration and personality]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
-- [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
+- [[collaboration-and-personality|Collaboration and personality]]
+- [[big-five-vs-hexaco|Big Five vs. HEXACO]]
 <!-- RELATED:END -->
 
 ---

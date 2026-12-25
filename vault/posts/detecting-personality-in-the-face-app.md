@@ -5,15 +5,11 @@ date: '2026-11-11'
 tags:
 - personality
 - big-five
-- web-apps
-- machine-learning
-- embeddings
-- generative-ai
-- fun-with-data
-- agentic-ai
-- validity
 - computer-vision
+- validity
+- fun-with-data
 - ai-ethics
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-10-detecting-personality-in-the-face-app/
 ---
 
@@ -58,7 +54,7 @@ If you give it a shot, let me know how far off it was 😉
 - [[face-reader|What does my face do in meetings?]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
-- [[ona-and-face-similarity|When facial similarity meets Network Science]]
+- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 <!-- RELATED:END -->
 
 ---

@@ -3,13 +3,13 @@ title: Can there be too much cognitive diversity in teams?
 description: The answer might be "yes", at least in the case of team collective intelligence, defined as a general ability of a team to work together across a wide array of tasks.
 date: '2024-06-04'
 tags:
+- teams
 - diversity
 - cognitive-science
-- teams
 original: https://blog-about-people-analytics.netlify.app/posts/2024-06-04-cognitive-diversity/
 ---
 
-In a very interesting study, [Aggarwal et al. (2019)](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00112/full) investigated how the diversity of cognitive styles in teams (as measured by object-spatial imagery and OSIVQ verbal questionnaire) indirectly affects team learning through collective intelligence (as measured by a battery of various tasks, including the minimum-effort tacit coordination game to estimate team learning). 
+In a very interesting study, [Aggarwal et al. (2019)](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00112/full) investigated how the diversity of cognitive styles in teams (as measured by object-spatial imagery and OSIVQ verbal questionnaire) indirectly affects team learning through collective intelligence (as measured by a battery of various tasks, including the minimum-effort tacit coordination game to estimate team learning).
 
 They found that cognitive style diversity has a curvilinear, inverted U-shaped relationship with collective intelligence, which is further positively related to the rate at which teams learn and is a mechanism guiding the indirect relationship between cognitive style diversity and team learning.
 

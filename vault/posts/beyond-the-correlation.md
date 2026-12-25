@@ -3,10 +3,10 @@ title: What might we miss when assessment scores and job ratings are strongly co
 description: A police cadet dataset illustrates how a strong overall correlation can mask distinct patterns in job ratings and generate questions for further investigation.
 date: '2026-10-16'
 tags:
-- data-visualization
 - statistics
-- performance-management
-- causal-reasoning
+- data-visualization
+- critical-thinking
+- job-performance
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-16-beyond-the-correlation/
 ---
 
@@ -55,8 +55,8 @@ Have you seen similar patterns in your data? Where did the investigation lead, a
 - [[visual-diff-in-diff|Causal insights with no code?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
+- [[visual-inference-statistics|Visual statistical inference]]
+- [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
 <!-- RELATED:END -->
 
 ---

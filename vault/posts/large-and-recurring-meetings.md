@@ -4,10 +4,11 @@ description: Let's briefly discuss the potential benefits of focusing on optimiz
 date: '2023-02-26'
 tags:
 - meetings
+- time-management
 original: https://blog-about-people-analytics.netlify.app/posts/2023-02-26-large-and-recurring-meetings/
 ---
 
-When thinking about the meeting reset like they did in [Asana](https://hbr.org/2022/10/meeting-overload-is-a-fixable-problem), IMHO, it's not a bad idea to focus on one specific category of meetings first. 
+When thinking about the meeting reset like they did in [Asana](https://hbr.org/2022/10/meeting-overload-is-a-fixable-problem), IMHO, it's not a bad idea to focus on one specific category of meetings first.
 
 I am thinking of **large recurring meetings** that combine two big time wasters, and thus hide a greater opportunity for time savings:
 
@@ -24,8 +25,8 @@ As illustrated in the attached chart, large and recurring meetings can represent
 - [[meeting-planning|Fighting meeting overload]]
 - [[meeting-matrix|Eisenhower matrix for meetings]]
 - [[meetings-improvement|How to improve effectiveness of meetings?]]
-- [[ineffective-meetings|Why are meetings in/effective?]]
 - [[back-to-back-meetings|Are back-to-back meetings for good or bad?]]
+- [[ineffective-meetings|Why are meetings in/effective?]]
 <!-- RELATED:END -->
 
 ---

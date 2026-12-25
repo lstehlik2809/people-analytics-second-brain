@@ -6,6 +6,7 @@ tags:
 - network-analysis
 - employee-turnover
 - meta-analysis
+- collaboration
 original: https://blog-about-people-analytics.netlify.app/posts/2024-11-21-instrumental-and-expressive-networks/
 ---
 
@@ -31,8 +32,8 @@ While there are some limitations to consider - such as the relatively small numb
 - [[pay-for-prominence|What if your bonus depended on being the office go-to person?]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
-- [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
+- [[overview-of-predictors-of-voluntary-employee-turnover|Overview of predictors of voluntary employee turnover]]
+- [[collaboration-and-personality|Collaboration and personality]]
 <!-- RELATED:END -->
 
 ---

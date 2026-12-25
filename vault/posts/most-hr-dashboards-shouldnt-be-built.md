@@ -3,11 +3,11 @@ title: Most HR dashboards shouldn't be built.
 description: That's roughly where Andrew Marritt lands in his recent three-part series on dashboards in People Analytics, and he makes a convincing case.
 date: '2026-12-03'
 tags:
-- people-analytics
 - dashboards
 - data-visualization
-- workforce-planning
 - bayesian-statistics
+- time-series
+- people-analytics-practice
 - web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-03-most-hr-dashboards-shouldnt-be-built/
 ---
@@ -53,8 +53,8 @@ P.S. Thanks, Andrew, for writing (again) a great and very educative series. It c
 ## Related notes
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[change-detection|How to quickly navigate dashboard users to what they need to know?]]
+- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
 <!-- RELATED:END -->
 

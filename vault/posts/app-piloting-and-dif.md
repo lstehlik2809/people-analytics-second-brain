@@ -3,8 +3,8 @@ title: Estimating the impact of a new business app by piloting & method of diffe
 description: What is the benefit of using the difference-in-differences method in combination with piloting a new business app, and how can this help estimate the app's effectiveness on key outcomes like time spent with prospects or closed deals?
 date: '2023-04-11'
 tags:
-- experiments
-- difference-in-differences
+- causal-inference
+- quasi-experiments
 - impact-evaluation
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-app-piloting-and-dif/
 ---

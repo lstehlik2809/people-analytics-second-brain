@@ -3,11 +3,11 @@ title: Visualizing shifts in validity estimates for selection procedures
 description: Let's take a slopegraph perspective to assess changes in estimates of the validity of selection procedures.
 date: '2023-05-26'
 tags:
-- i-o-psychology
+- recruitment-and-selection
 - validity
-- employee-selection
 - meta-analysis
 - data-visualization
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-05-26-selection-procedures-validity-update/
 ---
 
@@ -103,10 +103,10 @@ Maybe the visualization will come in handy for you as well when trying to "rewir
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
-- [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
 - [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
+- [[big-five-vs-hexaco|Big Five vs. HEXACO]]
+- [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
 - [[career-hurdles|And what are your career hurdles?]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 <!-- RELATED:END -->
 
 ---

@@ -3,8 +3,9 @@ title: What does a typical people manager value chain look like?
 description: Sharing a working draft of a people manager value chain—mapping how specific manager actions drive people outcomes, team performance, and ultimately business results. Feedback and suggestions welcome 🙂
 date: '2025-07-09'
 tags:
-- people-management
+- leadership-and-management
 - hr-management
+- business-outcomes
 original: https://blog-about-people-analytics.netlify.app/posts/2025-07-09-people-manager-value-chain/
 ---
 
@@ -32,9 +33,9 @@ Would love to hear if you’ve come across any solid sources on this topic—or 
 ## Related notes
 - [[hrm-value-chain-and-sem|HRM value chain and structural equation modeling - Moneyball case]]
 - [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
+- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 - [[good-manager|Signals of a good manager]]
 - [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
-- [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
 <!-- RELATED:END -->
 
 ---

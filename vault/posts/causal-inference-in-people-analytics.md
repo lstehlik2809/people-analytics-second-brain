@@ -4,12 +4,12 @@ description: Sharing an article I co-authored with Cole Napper on causal inferen
 date: '2025-05-21'
 tags:
 - causal-inference
+- quasi-experiments
 - experiments
-- data-science
-- people-analytics-practice
-- python
-- r
 - impact-evaluation
+- people-analytics-practice
+- r
+- python
 original: https://blog-about-people-analytics.netlify.app/posts/2025-05-21-causal-inference-in-people-analytics/
 ---
 
@@ -306,8 +306,8 @@ A [GitHub repository](https://github.com/lstehlik2809/Beyond-Prediction-Exploiti
 ## Related notes
 - [[visual-diff-in-diff|Causal insights with no code?]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[encouragement-design-and-ivs|Encouragement Design using instrumental variables]]
 - [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
+- [[encouragement-design-and-ivs|Encouragement Design using instrumental variables]]
 - [[did-with-repeated-cross-sectional-data|What a European cigarette tax study taught me about employee listening]]
 <!-- RELATED:END -->
 

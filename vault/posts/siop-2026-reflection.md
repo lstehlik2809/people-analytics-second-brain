@@ -3,10 +3,9 @@ title: 'SIOP through the wisdom of crowds: What I may have missed'
 description: A brief “wisdom of crowds” reflection on which SIOP sessions and topics drew unusually high agenda interest - and what that suggests I may want to catch up on.
 date: '2026-05-06'
 tags:
-- web-apps
 - siop
-- topic-analysis
-- decision-making
+- text-analytics
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-05-06-siop-2026-reflection/
 ---
 

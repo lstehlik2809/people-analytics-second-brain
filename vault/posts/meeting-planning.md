@@ -4,6 +4,8 @@ description: One of the most effective ways to fight meeting overload is to bett
 date: '2022-01-30'
 tags:
 - meetings
+- time-management
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-01-30-meeting-planning/
 ---
 

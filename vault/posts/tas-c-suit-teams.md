@@ -5,6 +5,8 @@ date: '2024-08-29'
 tags:
 - teams
 - network-analysis
+- leadership-and-management
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-08-29-tas-c-suit-teams/
 ---
 
@@ -93,10 +95,10 @@ P.S. Kudos to ChatGPT for extracting the data from the screenshot of the data ta
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[how-personality-risks-co-occur|How personality risks co-occur?]]
-- [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
 - [[causal-impact-of-leadership-skills|Novel way to measure leadership skills via causal inference (and AI)?]]
+- [[managers-overconfidence|Where do managers put on their rose-tinted glasses the most?]]
+- [[team-design-creativity-innovation|How should teams be designed to be creative and innovative?]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
-- [[span-of-control-and-managerial-behavior|Can flatter orgs undermine people management?]]
 <!-- RELATED:END -->
 
 ---

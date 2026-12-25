@@ -4,8 +4,10 @@ description: A brief causal sanity check of the £70,000 cat claim - and a remin
 date: '2026-06-14'
 tags:
 - causal-inference
+- quasi-experiments
 - research-methods
 - critical-thinking
+- well-being
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-14-impact-of-pets-on-life-satisfaction/
 ---
 
@@ -41,7 +43,7 @@ P.S. For our household, the causal model is simpler: *Child wants cat → parent
 ## Related notes
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
-- [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
+- [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[happiness-and-income|Happy today, richer tomorrow?]]
 <!-- RELATED:END -->

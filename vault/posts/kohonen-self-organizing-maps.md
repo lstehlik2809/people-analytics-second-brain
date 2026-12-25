@@ -3,18 +3,18 @@ title: Kohonen's Self-Organizing Maps
 description: A brief demonstration of an awesome tool for exploring multidimensional data, using personality and work-life satisfaction data.
 date: '2024-08-21'
 tags:
-- data-visualization
-- data-science
 - machine-learning
+- data-visualization
 - personality
 - big-five
-- work-life-balance
+- well-being
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-08-21-kohonen-self-organizing-maps/
 ---
 
 Recently, I needed to explore the interactions of several variables in relation to a variable of interest, and I was wondering what tool could help me, until I remembered that in the distant past I had used [Kohonen's Self-Organizing Maps (SOMs)](https://en.wikipedia.org/wiki/Self-organizing_map) in such situations - an artificial neural network designed for unsupervised learning that relies on competitive learning mechanism to preserve topological properties of high-dimensional data and map them onto a lower-dimensional grid for visualization and clustering.
 
-To illustrate, I applied it to a piece of data collected by [Clearer Thinking](https://www.clearerthinking.org/), which used it to compare the [predictive performance of different popular personality test frameworks in relation to various life outcomes](https://www.clearerthinking.org/post/how-accurate-are-popular-personality-test-frameworks-at-predicting-life-outcomes-a-detailed-investi). Specifically, I tried to explore the relationship between [Big Five traits](https://en.wikipedia.org/wiki/Big_Five_personality_traits) and work-life satisfaction. 
+To illustrate, I applied it to a piece of data collected by [Clearer Thinking](https://www.clearerthinking.org/), which used it to compare the [predictive performance of different popular personality test frameworks in relation to various life outcomes](https://www.clearerthinking.org/post/how-accurate-are-popular-personality-test-frameworks-at-predicting-life-outcomes-a-detailed-investi). Specifically, I tried to explore the relationship between [Big Five traits](https://en.wikipedia.org/wiki/Big_Five_personality_traits) and work-life satisfaction.
 
 ```r
 # loading necessary libraries
@@ -169,7 +169,7 @@ If you find yourself in a similar situation, definitely give it a try. Happy exp
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[team-maps|Experiencing and seeing team similarities and differences]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
-- [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
+- [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
 <!-- RELATED:END -->
 
 ---

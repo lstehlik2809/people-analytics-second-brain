@@ -4,8 +4,8 @@ description: What happens when you embed common daily activities among corporate
 date: '2026-03-18'
 tags:
 - skills
-- time-management
 - embeddings
+- fun-with-data
 original: https://blog-about-people-analytics.netlify.app/posts/2026-03-18-daily-activities-among-business-skills/
 ---
 
@@ -29,10 +29,10 @@ Check out where these two landed in the attached pics. Does it resonate? 🙃 Fo
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[big-consultancies-in-the-skills-semantic-space|Big consultancies in the skills semantic space]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[people-graph-query-demo|Querying a people graph: where graphs add value]]
-- [[ona-skills-exploration|ONA as a tool for exploring the skill space in your company?]]
+- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[kohonen-self-organizing-maps|Kohonen's Self-Organizing Maps]]
+- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 <!-- RELATED:END -->
 
 ---

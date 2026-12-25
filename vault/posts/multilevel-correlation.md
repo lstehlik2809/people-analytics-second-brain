@@ -3,8 +3,8 @@ title: In need of multilevel correlations?
 description: A post about a great R package to reach for when you need to calculate correlations on nested data.
 date: '2023-04-18'
 tags:
-- statistics
 - multilevel-modeling
+- statistics
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-18-multilevel-correlation/
 ---

@@ -5,12 +5,14 @@ date: '2024-09-18'
 tags:
 - personality
 - big-five
+- psychometrics
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2024-09-18-extraversion-vs-neuroticism/
 ---
 
-In public discourse, one often encounters defenses of the strengths and advantages of introverts in a world that generally prefers and celebrates more extroverted behaviors. While this advocacy can have many positive effects, it seems to me that those defending introverts often (mistakenly?) describe them in terms of negative emotionality, such as shyness, anxiety, fear, insecurity, etc., i.e. in terms of qualities that fall under the umbrella of the trait of Neuroticism rather than Extraversion. 
+In public discourse, one often encounters defenses of the strengths and advantages of introverts in a world that generally prefers and celebrates more extroverted behaviors. While this advocacy can have many positive effects, it seems to me that those defending introverts often (mistakenly?) describe them in terms of negative emotionality, such as shyness, anxiety, fear, insecurity, etc., i.e. in terms of qualities that fall under the umbrella of the trait of Neuroticism rather than Extraversion.
 
-I was curious about why this is the case. One obvious explanation is the strong correlation between these two traits. When examining data from [Johnson's IPIP-NEO data repository](https://osf.io/tbmh5/), the data indeed appear to support this hypothesis. Compared to all other traits, Neuroticism much more strongly (negatively) correlates with Extraversion (see the pairplot below). 
+I was curious about why this is the case. One obvious explanation is the strong correlation between these two traits. When examining data from [Johnson's IPIP-NEO data repository](https://osf.io/tbmh5/), the data indeed appear to support this hypothesis. Compared to all other traits, Neuroticism much more strongly (negatively) correlates with Extraversion (see the pairplot below).
 
 ```r
 # libraries for data manipulation and dataviz
@@ -193,8 +195,8 @@ These patterns could indeed provide an answer to the question posed in the title
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[personality-and-work-engagement|Putting the "ideal" personality for high work engagement in a broader context]]
 - [[collaboration-and-personality|Collaboration and personality]]
+- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[big-five-personality-and-earnings|Link between the Big Five personality traits and earnings]]
-- [[how-personality-risks-co-occur|How personality risks co-occur?]]
 <!-- RELATED:END -->
 
 ---

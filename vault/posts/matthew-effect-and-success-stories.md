@@ -3,10 +3,9 @@ title: Luck, cutoffs, and the stories we tell about success
 description: On relative age effects, cumulative advantage, and the narratives we build around merit.
 date: '2026-01-23'
 tags:
-- meritocracy
-- cumulative-advantage
-- education
-- inequality
+- career-development
+- behavioral-science
+- critical-thinking
 original: https://blog-about-people-analytics.netlify.app/posts/2026-01-23-matthew-effect-and-success-stories/
 ---
 
@@ -30,8 +29,8 @@ And of course, school entry dates are just one example. We could start with bein
 ## Related notes
 - [[garden-of-forking-paths-redo|Refactoring the "Garden of Forking Paths"]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[trust-errors-learning-reflection|When to forgive, when to close the book]]
+- [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 

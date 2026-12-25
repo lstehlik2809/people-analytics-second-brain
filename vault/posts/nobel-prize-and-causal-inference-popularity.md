@@ -4,7 +4,7 @@ description: Applying Bayesian segmented regression analysis of interrupted time
 date: '2025-03-30'
 tags:
 - causal-inference
-- segmented-regression
+- quasi-experiments
 - time-series
 - bayesian-statistics
 - r
@@ -19,7 +19,7 @@ My go-to tool for questions like this is [Google Trends](https://trends.google.c
 
 Luckily, [segmented regression for interrupted time series](https://www.researchgate.net/publication/227681545_Segmented_Regression_Analysis_of_Interrupted_Time_Series_Studies_in_Medication_Use_Research)—a method I used to model shifts in interest levels and trends after the NP announcement—can easily account for such external shocks.
 
-So, what did the analysis of the search term "*causal inference*" (based on global data from the past 10 years) actually show? The evidence for immediate increase in interest was rather faint (especially compared to the spike due to Google's data collection update), but a steeper upward trend was quite clear in the months following the NP announcement. I also run a kind of refutation test, when looking at two related terms—"*causal analysis*" and "*data analysis*"—expecting only the first to show a similar, though probably weaker, pattern. And indeed, "*causal analysis*" behaved similarly to "*causal inference*", while "*data analysis*" showed only the method-change-related spike, adding credibility to the NP effect hypothesis. But it's still possible that there was an additional concurrent event, unknown to me, that could partially or fully explain the pattern. 🤔 
+So, what did the analysis of the search term "*causal inference*" (based on global data from the past 10 years) actually show? The evidence for immediate increase in interest was rather faint (especially compared to the spike due to Google's data collection update), but a steeper upward trend was quite clear in the months following the NP announcement. I also run a kind of refutation test, when looking at two related terms—"*causal analysis*" and "*data analysis*"—expecting only the first to show a similar, though probably weaker, pattern. And indeed, "*causal analysis*" behaved similarly to "*causal inference*", while "*data analysis*" showed only the method-change-related spike, adding credibility to the NP effect hypothesis. But it's still possible that there was an additional concurrent event, unknown to me, that could partially or fully explain the pattern. 🤔
 
 If you're interested, you can find the analysis details—along with the code and data—below.
 
@@ -158,7 +158,7 @@ acf(my_ts, lag.max = 40, main="ACF plot (with max lag 40)")
 
 ```
 
-As mentioned in the main text, to model Google search interest, we will use a segmented regression model with the following general structure: 
+As mentioned in the main text, to model Google search interest, we will use a segmented regression model with the following general structure:
 
 $$Y_{t} = β_{0} + β_{1}*time_{t} + β_{2}*intervention_{t} + β_{3}*time after intervention_{t} + e_{t}$$
 
@@ -430,7 +430,7 @@ posterior_plots(model=causal_inference_model, search_term_name = "causal_inferen
 
 ![](./nobel-prize-and-causal-inference-popularity/unnamed-chunk-8-1.png)
 
-To test the robustness of our conclusions regarding the NP hypothesis, let's perform a kind of refutation test by examining whether a similar pattern appears in the closely related term "*causal analysis*", but not in the less closely related term "*data analysis*". For brevity, we won’t run the full analysis pipeline here for these additional search terms; instead, we’ll only fit the model and check the posterior coefficient estimates—but rest assured that all the necessary steps were conducted in the original analysis (and you can always replicate it yourself using the code above to make sure I didn’t make any mistakes 😉). So, what are the results? As you can see in the charts below, "*causal analysis*" indeed behaves similarly to "*causal inference*", while "*data analysis*" shows only the spike related to the method change. This lends additional credibility to the NP effect hypothesis. However, it's still possible that an additional, unknown concurrent event could partially or fully explain the observed pattern. 🤔 
+To test the robustness of our conclusions regarding the NP hypothesis, let's perform a kind of refutation test by examining whether a similar pattern appears in the closely related term "*causal analysis*", but not in the less closely related term "*data analysis*". For brevity, we won’t run the full analysis pipeline here for these additional search terms; instead, we’ll only fit the model and check the posterior coefficient estimates—but rest assured that all the necessary steps were conducted in the original analysis (and you can always replicate it yourself using the code above to make sure I didn’t make any mistakes 😉). So, what are the results? As you can see in the charts below, "*causal analysis*" indeed behaves similarly to "*causal inference*", while "*data analysis*" shows only the spike related to the method change. This lends additional credibility to the NP effect hypothesis. However, it's still possible that an additional, unknown concurrent event could partially or fully explain the observed pattern. 🤔
 
 ```r
 # defining the statistical model for the 'causal analysis' search term
@@ -496,8 +496,8 @@ posterior_plots(model=data_analysis_model, search_term_name = "data_analysis")
 - [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[dag-and-double-ml|A plausible model of data-generating process eats ML algorithms for breakfast]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 <!-- RELATED:END -->
 
 ---

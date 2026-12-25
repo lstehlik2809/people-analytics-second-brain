@@ -3,13 +3,10 @@ title: How exposed are your job and other jobs to AI?
 description: I built a small app to explore that using data from the U.S. Bureau of Labor Statistics and O*NET.
 date: '2026-09-18'
 tags:
-- web-apps
-- ai
-- future-of-work
-- skills
-- labor-economics
-- data-visualization
 - ai-at-work
+- labor-economics
+- skills
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-18-job-ai-exposure/
 ---
 
@@ -54,8 +51,8 @@ If you want to play with it, go [here](https://lstehlik2809.github.io/work-and-a
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
-- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]
+- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 

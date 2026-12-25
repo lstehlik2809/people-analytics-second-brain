@@ -6,8 +6,8 @@ tags:
 - personality
 - big-five
 - meta-analysis
+- communication
 - web-apps
-- data-visualization
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-22-personality-and-body-language/
 ---
 

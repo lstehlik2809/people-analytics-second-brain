@@ -3,10 +3,11 @@ title: Evidence-based interventions that help reduce the gender pay gap
 description: Pay inequality between men and women is not only an ethical and legal issue for companies, but also a marketing issue - it can have a negative impact on their "employer brand" and attractiveness as an employer. This means that if companies want to attract and retain talented employees, they must be able to ensure that they treat men and women equally in this respect. Let's look at what the existing evidence tells us about what might help us with this.
 date: '2022-11-18'
 tags:
-- gender-pay-gap
-- gender-bias
+- gender-equality
+- compensation-and-incentives
 - evidence-based-management
 - impact-evaluation
+- recruitment-and-selection
 original: https://blog-about-people-analytics.netlify.app/posts/2022-11-18-interventions-reducing-gender-pay-gap/
 ---
 
@@ -55,7 +56,7 @@ A final note. As useful as it is to know which interventions have a decent chanc
 - [[euptd-pay-gap-reporting|Pay gap estimation for small worker categories]]
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
 - [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
-- [[the-daughter-effect|The daughter effect]]
+- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
 <!-- RELATED:END -->
 
 ---

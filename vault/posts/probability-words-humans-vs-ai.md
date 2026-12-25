@@ -4,9 +4,9 @@ description: Comparing how people and three LLMs translate probability words int
 date: '2026-11-03'
 tags:
 - generative-ai
-- statistics
 - cognitive-science
 - communication
+- statistics
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-03-probability-words-humans-vs-ai/
 ---
 

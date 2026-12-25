@@ -36,7 +36,7 @@ P.S. You can consider this a prequel to the People Analytics Network Census (PAN
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
-- [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
+- [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
 <!-- RELATED:END -->
 
 ---

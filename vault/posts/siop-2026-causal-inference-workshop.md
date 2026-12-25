@@ -4,8 +4,9 @@ description: My first SIOP. Saturday 8 AM workshop. Causal inference. I clearly 
 date: '2026-04-18'
 tags:
 - causal-inference
-- siop
 - impact-evaluation
+- siop
+- double-machine-learning
 original: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-causal-inference-workshop/
 ---
 

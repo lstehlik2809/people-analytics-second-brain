@@ -4,7 +4,6 @@ description: Is it satisfaction or dissatisfaction that drives comments? Or perh
 date: '2024-05-21'
 tags:
 - employee-survey
-- employee-experience
 - machine-learning
 - interpretability
 - python
@@ -29,7 +28,7 @@ What were the results? Well, as usual, it depends. However, across the sample of
 
 Does this match your expectations, or are you surprised? Would you expect different patterns for different items? Have you conducted a similar exercise with your own data? If so, what were the results? Perhaps you also know of some relevant research on this topic. Feel free to share.
 
-P.S. If you would like to replicate this analysis using your own data, you can use the following Python script as inspiration. 
+P.S. If you would like to replicate this analysis using your own data, you can use the following Python script as inspiration.
 
 
 ```python
@@ -202,8 +201,8 @@ for item in items:
 - [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
 - [[honesty-in-engagement-vs-exit-surveys|Are people during exit surveys more honest in their responses than in engagement surveys?]]
 - [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
-- [[survey-participation-and-attrition-prediction|People may signal their exit intentions not only by their actions but also by their inactions]]
+- [[psw-and-selection-bias-in-employee-surveys|How to analyze employee survey results with less (selection) bias?]]
+- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
 <!-- RELATED:END -->
 
 ---

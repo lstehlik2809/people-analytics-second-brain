@@ -3,10 +3,9 @@ title: Overview of predictors of voluntary employee turnover
 description: An interactive app for comparing 57 predictors of voluntary employee turnover across 316 studies.
 date: '2021-12-12'
 tags:
-- web-apps
 - employee-turnover
 - meta-analysis
-- data-visualization
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2021-12-12-overview-of-predictors-of-voluntary-employee-turnover/
 ---
 
@@ -34,10 +33,10 @@ And here is the original research paper on which the interactive app is based.
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[survey-participation-and-attrition-prediction|People may signal their exit intentions not only by their actions but also by their inactions]]
-- [[resources-on-retention-and-downsizing|Some resources on staff retention and downsizing]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
-- [[predictors-of-stay-intentions-vs-actual-resignations|Talk vs. Walk: Predictors of staying intentions vs. actual quitting behavior]]
+- [[resources-on-retention-and-downsizing|Some resources on staff retention and downsizing]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
+- [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
 <!-- RELATED:END -->
 
 ---

@@ -6,7 +6,7 @@ tags:
 - career-development
 - meta-analysis
 - validity
-- performance
+- job-performance
 original: https://blog-about-people-analytics.netlify.app/posts/2023-07-20-vocational-interests/
 ---
 
@@ -30,9 +30,9 @@ Note: The attached schemes are taken from another excellent resource on this top
 ## Related notes
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[selection-procedures-validity-update|Visualizing shifts in validity estimates for selection procedures]]
-- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 - [[big-five-vs-hexaco|Big Five vs. HEXACO]]
 - [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
+- [[job-personality-fit|Do people’s personalities vary across different jobs?]]
 <!-- RELATED:END -->
 
 ---

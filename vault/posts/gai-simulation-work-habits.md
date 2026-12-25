@@ -3,13 +3,11 @@ title: Does GenAI make me a better (more rational) thinker?
 description: A short reflection on one of the impacts of using GenAI on my work habits.
 date: '2023-12-13'
 tags:
-- time-management
 - generative-ai
-- critical-thinking
-- decision-making
-- rationality
 - human-ai-interaction
-- ai-at-work
+- decision-making
+- critical-thinking
+- simulation
 original: https://blog-about-people-analytics.netlify.app/posts/2023-12-13-gai-simulation-work-habits/
 ---
 
@@ -28,7 +26,7 @@ What about you? What work habits has GenAI changed in your case, if any?
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
 - [[dunning-kruger-effect-simulation|Making abstract ideas digestible with knobs and sliders]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 <!-- RELATED:END -->
 

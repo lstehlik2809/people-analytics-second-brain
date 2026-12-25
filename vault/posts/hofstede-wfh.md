@@ -3,11 +3,10 @@ title: What does national culture have to do with working from home?
 description: A small extension of a research paper on why working from home varies across countries and people.
 date: '2026-06-18'
 tags:
-- web-apps
 - remote-work
 - cross-cultural-differences
-- organizational-culture
-- open-science
+- bayesian-statistics
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-18-hofstede-wfh/
 ---
 

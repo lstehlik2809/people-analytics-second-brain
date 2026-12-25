@@ -3,16 +3,13 @@ title: What happens to collaboration when AI joins the team?
 description: Giving people an AI assistant might leave them talking to more colleagues 🤔
 date: '2026-10-29'
 tags:
-- ai
 - generative-ai
-- collaboration
-- meetings
-- network-analysis
-- human-ai-interaction
-- impact-evaluation
-- causal-inference
-- difference-in-differences
 - ai-at-work
+- collaboration
+- network-analysis
+- causal-inference
+- quasi-experiments
+- impact-evaluation
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-29-ai-and-collaboration-networks/
 ---
 
@@ -48,8 +45,8 @@ Has anyone checked what happened to their collaboration networks after an AI rol
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
-- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
+- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 <!-- RELATED:END -->

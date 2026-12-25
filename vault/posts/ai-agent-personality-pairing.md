@@ -4,10 +4,12 @@ description: A human–AI personality study, 29,925 ratings, and a one-off exper
 date: '2026-12-10'
 tags:
 - agentic-ai
+- generative-ai
 - human-ai-interaction
 - personality
+- big-five
 - bayesian-statistics
-- open-science
+- research-methods
 original: https://blog-about-people-analytics.netlify.app/posts/2026-12-10-ai-agent-personality-pairing/
 ---
 

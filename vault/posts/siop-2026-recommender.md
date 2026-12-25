@@ -3,9 +3,9 @@ title: SIOP 2026 Recommender
 description: How I used AI to plan my SIOP 2026 schedule, with screenshots of the now-retired app.
 date: '2026-04-18'
 tags:
-- web-apps
 - siop
-- machine-learning
+- embeddings
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-recommender/
 ---
 
@@ -68,8 +68,8 @@ Here’s what the app looked like in action. Select any screenshot to open the f
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[siop-2025-conference-events|What topics might you encounter at the SIOP 2025 conference?]]
+- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->

@@ -3,11 +3,11 @@ title: Can AI help us fight the bullshit asymmetry?
 description: The bullshit asymmetry principle says it takes an order of magnitude more energy to refute nonsense than to produce it. Could AI start to close that gap? 🤔
 date: '2026-05-22'
 tags:
-- causal-inference
 - critical-thinking
-- employee-experience
-- ai
+- causal-inference
+- generative-ai
 - human-ai-interaction
+- business-outcomes
 original: https://blog-about-people-analytics.netlify.app/posts/2026-05-22-ai-and-bullshit-asymmetry/
 ---
 

@@ -4,10 +4,9 @@ description: 'Replicating 1974 psychology with 2025 technology. I tested GPT-5.1
 date: '2025-12-07'
 tags:
 - generative-ai
-- behavioral-science
-- data-science
+- cognitive-biases
 - cognitive-science
-- human-ai-interaction
+- experiments
 original: https://blog-about-people-analytics.netlify.app/posts/2025-12-07-ai-suggestibility/
 ---
 
@@ -59,9 +58,9 @@ P.S. By coincidence, while working on this post I stumbled upon a much more rigo
 ## Related notes
 - [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[chatgpt-emails-and-causalpy|ChatGPT as a new email writing coach?]]
-- [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
+- [[openai-personality-interpretation|Ask your personality using GPT]]
+- [[change-org-ai-outputs-vs-outcomes|Change.org: AI outputs vs outcomes]]
 <!-- RELATED:END -->
 
 ---

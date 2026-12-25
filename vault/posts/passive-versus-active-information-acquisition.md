@@ -6,7 +6,8 @@ tags:
 - bayesian-statistics
 - psychometrics
 - simulation
-- adaptive-methods
+- teaching-tools
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2026-08-28-passive-versus-active-information-acquisition/
 ---
 
@@ -698,8 +699,8 @@ render_comparison_gif()
 ## Related notes
 - [[bayesian-belief-updating|A visual introduction to Bayesian belief updating]]
 - [[cat-and-irt-demo|An interactive demo of Computerized Adaptive Testing]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
+- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[bayes-in-your-browser|Bayes in your browser]]
 <!-- RELATED:END -->
 

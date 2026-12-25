@@ -4,10 +4,10 @@ description: 'Netflix’s "Freefall: A Reckoning for Boeing" documentary changed
 date: '2026-09-13'
 tags:
 - causal-inference
-- bayesian-statistics
+- quasi-experiments
 - time-series
+- bayesian-statistics
 - python
-- event-study
 original: https://blog-about-people-analytics.netlify.app/posts/2026-09-13-boeing-freefall-stock-market-event-study/
 ---
 

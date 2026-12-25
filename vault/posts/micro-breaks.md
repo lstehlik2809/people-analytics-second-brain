@@ -4,7 +4,7 @@ description: Quite satisfying news from a meta-analysis on the efficacy of micro
 date: '2023-03-05'
 tags:
 - well-being
-- performance
+- job-performance
 - meta-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2023-03-05-micro-breaks/
 ---
@@ -22,8 +22,8 @@ There is nothing like having a meta-analysis to back up your habits, or better y
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[time-management|Consequences of time management in the workplace]]
-- [[systematic-review-of-happiness-interventions|What actually makes us happier?]]
 - [[job-demands-job-control-wellbeing|Surprising finding on the impact of job demands and control on workers’ well-being]]
+- [[systematic-review-of-happiness-interventions|What actually makes us happier?]]
 - [[timeboxing|Timeboxing. Does it really work?]]
 - [[agile-project-management|Does agile pay off?]]
 <!-- RELATED:END -->

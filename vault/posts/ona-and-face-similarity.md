@@ -3,11 +3,10 @@ title: When facial similarity meets Network Science
 description: A playful look at political lookalikes.
 date: '2025-12-11'
 tags:
-- psychology
 - network-analysis
-- ai
-- fun-with-data
 - computer-vision
+- fun-with-data
+- behavioral-science
 original: https://blog-about-people-analytics.netlify.app/posts/2025-12-11-ona-and-face-similarity/
 ---
 

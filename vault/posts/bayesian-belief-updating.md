@@ -5,8 +5,8 @@ date: '2022-10-27'
 tags:
 - bayesian-statistics
 - simulation
+- teaching-tools
 - critical-thinking
-- rationality
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-10-27-bayesian-belief-updating/
 ---

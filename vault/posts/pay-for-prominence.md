@@ -4,12 +4,12 @@ description: A closer look at pay-for-prominence incentives, wider advice networ
 date: '2026-11-02'
 tags:
 - network-analysis
-- performance-management
+- compensation-and-incentives
 - collaboration
 - employee-turnover
 - causal-inference
-- evidence-based-management
-- incentives
+- quasi-experiments
+- performance-management
 original: https://blog-about-people-analytics.netlify.app/posts/2026-11-02-pay-for-prominence/
 ---
 

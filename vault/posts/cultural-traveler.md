@@ -3,10 +3,9 @@ title: A nerdy way to choose your next holiday destination
 description: How I sacrificed an hour of Netflix to build a weird travel app.
 date: '2026-06-21'
 tags:
-- web-apps
 - cross-cultural-differences
 - fun-with-data
-- data-visualization
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-06-21-cultural-traveler/
 ---
 
@@ -46,7 +45,7 @@ P.S. Hofstede’s country scores are broad national averages. They capture only 
 - [[hofstede-wfh|What does national culture have to do with working from home?]]
 - [[expressive-differences-around-the-world|Adjusting priors on your “emotional radar” for smoother cross-cultural encounters]]
 - [[ona-and-face-similarity|When facial similarity meets Network Science]]
-- [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
+- [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 <!-- RELATED:END -->
 
 ---

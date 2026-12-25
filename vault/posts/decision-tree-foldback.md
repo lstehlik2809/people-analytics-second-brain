@@ -3,11 +3,10 @@ title: What probability would change your mind about Sam?
 description: A practical look at decision analysis in People Analytics, and a simple tool for comparing options, propagating uncertainty, and finding the assumptions that would actually change a people decision.
 date: '2026-10-06'
 tags:
-- web-apps
-- decision-analysis
 - decision-making
 - simulation
 - performance-management
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2026-10-06-decision-tree-foldback/
 ---
 

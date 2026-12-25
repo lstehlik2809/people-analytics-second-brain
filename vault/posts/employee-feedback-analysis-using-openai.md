@@ -3,13 +3,12 @@ title: Employee feedback analysis using tools from OpenAI
 description: How to use GPT and embeddings from OpenAI for identifying topics and related sentiments in employee feedback.
 date: '2023-04-28'
 tags:
-- web-apps
+- text-analytics
 - generative-ai
 - embeddings
-- feedback
-- topic-analysis
+- employee-survey
 - glassdoor
-- dashboards
+- web-apps
 - python
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-28-employee-feedback-analysis-using-openai/
 ---
@@ -37,9 +36,9 @@ In my opinion, it works quite well and could represent a very time- and cost-eff
 ## Related notes
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[sentiment-analysis-validation|Sentiment analysis of employee survey comments using zero-shot classification]]
+- [[rebuilding-a-survey-with-the-help-of-nlp-tools|Rebuilding an employee survey with the help of NLP tools]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
+- [[cv-job-match-career-site|Improving a company career site with AI]]
 <!-- RELATED:END -->
 
 ---

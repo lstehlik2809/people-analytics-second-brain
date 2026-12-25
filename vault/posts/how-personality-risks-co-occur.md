@@ -3,10 +3,10 @@ title: How personality risks co-occur?
 description: Some highlights from exploring a larger sample of Hogan Development Survey data.
 date: '2025-07-15'
 tags:
-- leadership
 - personality
-- psychometrics
+- hogan-assessments
 - network-analysis
+- leadership-and-management
 original: https://blog-about-people-analytics.netlify.app/posts/2025-07-15-how-personality-risks-co-occur/
 ---
 
@@ -21,7 +21,7 @@ Some of you might be familiar with the psychometric tool [Hogan Development Surv
 <span style="font-size: 16px; font-style: italic;">HDS scale descriptions taken from a sample HoganLead (Challenge) report found online.</span>
 
 
-While working on a team report based on HDS results, I got curious about how higher-risk scores (70th percentile and above)—both individually and in combos—tend to show up across HDS profiles in the broader population. Luckily, I had access to a recent large HDS dataset (N = 33,078) from the CEE region, drawn predominantly, though not exclusively, from current or aspiring managers, which allowed me to dig into the data and run some descriptive stats. 
+While working on a team report based on HDS results, I got curious about how higher-risk scores (70th percentile and above)—both individually and in combos—tend to show up across HDS profiles in the broader population. Luckily, I had access to a recent large HDS dataset (N = 33,078) from the CEE region, drawn predominantly, though not exclusively, from current or aspiring managers, which allowed me to dig into the data and run some descriptive stats.
 
 Here are some quick highlights from the data:
 
@@ -44,8 +44,8 @@ Anything that surprised you or caught your attention?
 ## Related notes
 - [[self-awareness-and-personality|Does your personality interfere with your self-awareness?]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
+- [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[collaboration-and-personality|Collaboration and personality]]
-- [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
 - [[personality-and-cultural-values|We are probably more similar - and different - than expected]]
 <!-- RELATED:END -->
 

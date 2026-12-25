@@ -3,10 +3,10 @@ title: Moneyball v HR
 description: Přes popularitu tématu HR analytiky mezi HR profesionály je stále relativně málo společností, které HR analytiku reálně a systematicky využívají. Jednou z možných příčin je to, že tradiční HR mnohdy postrádá analytický mindset a některé z kompetencí, které jsou klíčové pro úspěšnou realizaci HR analytických projektů. V takové situaci může být užitečné podívat se ve větším detailu na celkovou logiku i na konkrétní analytické kroky nějakého úspěšného příkladu využití HR analytiky k optimalizaci některého z HR procesů s pozitivním dopadem na obchodní výsledky společnosti. V tomto článku se tímto způsobem podíváme na známý příběh oaklandského baseballového týmu "Áček", jehož management poměrně radikálně - a podle všeho i úspěšně - přehodnotil svůj dosavadní přístup k výběru nových hráčů na základě výstupů statistické analýzy sabermetrických dat o herním chování hráčů. Využijeme při tom volně dostupný statistický software R a veřejně dostupnou databázi historických údajů o výsledcích v americké baseballové lize.
 date: '2018-10-11'
 tags:
-- employee-selection
-- statistics
+- recruitment-and-selection
 - regression-analysis
 - structural-equation-modeling
+- people-analytics-practice
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2018-10-11-moneyball-v-hr-od-hr-analytiky-ke-sportovn-analytice-a-zpt/
 ---
@@ -389,8 +389,8 @@ Na příkladu oaklandského baseballového mužstva jsme takto mohli sledovat ob
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hr-analytika-a-odchodovost-zamstnanc|HR analytika a odchodovost zaměstnanců]]
-- [[hrm-value-chain-and-sem|HRM value chain and structural equation modeling - Moneyball case]]
 - [[paygap|Firemní audit rozdílu mezi platy mužů a žen]]
+- [[hrm-value-chain-and-sem|HRM value chain and structural equation modeling - Moneyball case]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 <!-- RELATED:END -->

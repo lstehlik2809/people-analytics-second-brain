@@ -3,10 +3,11 @@ title: How to quickly navigate dashboard users to what they need to know?
 description: Let's take a look at some tips and tricks to make dasboards more useful for their users.
 date: '2022-12-02'
 tags:
+- dashboards
 - data-visualization
 - time-series
+- collaboration
 - python
-- dashboards
 original: https://blog-about-people-analytics.netlify.app/posts/2022-12-02-change-detection/
 ---
 
@@ -30,7 +31,7 @@ What other methods do you find useful in identifying values or changes that migh
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[collaboration-overload-and-bottlenecks|Hot spots of collaboration overload and collaboration bottlenecks and how to find them]]
-- [[beyond-the-correlation|What might we miss when assessment scores and job ratings are strongly correlated?]]
+- [[org-chart-and-collaboration|Org chart and collaboration]]
 <!-- RELATED:END -->
 
 ---

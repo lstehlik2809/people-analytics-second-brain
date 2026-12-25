@@ -3,10 +3,11 @@ title: Impact of employee satisfaction at work on a company's bottom line
 description: While there is evidence supporting the connection between employee satisfaction and a company's bottom line, it's essential to determine whether higher satisfaction directly causes better performance. Is there some evidence for that? Let's check it out.
 date: '2023-04-11'
 tags:
-- performance
-- employee-satisfaction
+- engagement-and-satisfaction
+- business-outcomes
+- longitudinal-data
 - meta-analysis
-- i-o-psychology
+- causal-inference
 original: https://blog-about-people-analytics.netlify.app/posts/2023-04-11-employee-satisfaction-and-company-bottom-line/
 ---
 
@@ -29,8 +30,8 @@ Despite not being free of potential biases, these results add more weight to the
 - [[engagement-interventions|Effectiveness of interventions for encreasing employee engagement]]
 - [[job-attitudes-and-employee-outcomes|Employee outcomes & employees' job attitudes]]
 - [[performance-vs-motivation|Motivation vs. Performance: What causes what?]]
-- [[job-insecurity-and-behavioral-outcomes|Does a stick work?]]
 - [[glassdoor|When flawed statistical & causal reasoning leads to a valid conclusion anyway]]
+- [[you-said-we-did|‘You Said, We Did’ matters - maybe just not as distinctly as we assume]]
 <!-- RELATED:END -->
 
 ---

@@ -5,6 +5,7 @@ date: '2025-04-22'
 tags:
 - employee-survey
 - regression-analysis
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-22-rwa/
 ---
 
@@ -12,11 +13,11 @@ If you've been working with employee survey data for a while, you're probably fa
 
 RWA is a statistical technique used to assess the relative importance of predictor variables in multiple regression models, particularly when multicollinearity is present. When predictors are highly correlated—which is very common in employee survey data—traditional regression coefficients (beta weights) can become unstable and difficult to interpret, making it nearly impossible to gauge the true importance of any single predictor.
 
-RWA tackles this by transforming the correlated predictors into a set of orthogonal (uncorrelated) variables that are maximally related to the originals. From there, it partitions the model’s total explained variance ($R^2$), attributing a specific percentage to each predictor. 
+RWA tackles this by transforming the correlated predictors into a set of orthogonal (uncorrelated) variables that are maximally related to the originals. From there, it partitions the model’s total explained variance ($R^2$), attributing a specific percentage to each predictor.
 
-A key advantage is that these percentages—the relative weights—conveniently sum to 100% of the explained variance, providing a complete and intuitive breakdown of what drives the outcome. Crucially, each predictor's resulting weight represents its total share of the credit for explaining the outcome — a single number that fairly incorporates both the predictor's unique explanatory power and its proportional share of the variance it shares with correlated predictors. RWA does not separate these two components; instead, it blends them into one weight per predictor, which is why the weights sum cleanly to 100% of the explained variance. 
+A key advantage is that these percentages—the relative weights—conveniently sum to 100% of the explained variance, providing a complete and intuitive breakdown of what drives the outcome. Crucially, each predictor's resulting weight represents its total share of the credit for explaining the outcome — a single number that fairly incorporates both the predictor's unique explanatory power and its proportional share of the variance it shares with correlated predictors. RWA does not separate these two components; instead, it blends them into one weight per predictor, which is why the weights sum cleanly to 100% of the explained variance.
 
-As you can imagine, this makes RWA especially useful for key drivers analysis of employee survey data when we want to determine the relative importance of (typically highly intercorrelated) survey items or indices for prediction of overall scores or external outcomes. 
+As you can imagine, this makes RWA especially useful for key drivers analysis of employee survey data when we want to determine the relative importance of (typically highly intercorrelated) survey items or indices for prediction of overall scores or external outcomes.
 
 One just needs to remember that these weights still reflect only association, not causation. Moreover, determining the statistical significance of individual relative weights isn’t straightforward, as their sampling distribution isn’t well-defined. However, with bootstrapping, estimating the corresponding confidence intervals becomes quite easy.
 
@@ -59,7 +60,7 @@ DT::datatable(
 
 <div class="data-table-preview"><p>Showing 20 of 29 rows and all 3 columns. <a href="https://blog-about-people-analytics.netlify.app/posts/2025-04-22-rwa/">View the full interactive table in the original post</a>.</p><div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>Scale</th><th>Item</th><th>Text</th></tr></thead><tbody><tr><td>Managerial motivation</td><td>ManMot1</td><td>My manager motivates me.</td></tr><tr><td>Managerial motivation</td><td>ManMot2</td><td>My manager knows how to get the most out of me.</td></tr><tr><td>Managerial motivation</td><td>ManMot3</td><td>My manager encourages me to do my best.</td></tr><tr><td>Managerial motivation</td><td>ManMot4</td><td>My manager is great.</td></tr><tr><td>Organizational citizenship behavior</td><td>ocb1</td><td>I work harder than my job requires.</td></tr><tr><td>Organizational citizenship behavior</td><td>ocb2</td><td>I put a huge amount of effort into my job.</td></tr><tr><td>Organizational citizenship behavior</td><td>ocb3</td><td>I help out my teammates.</td></tr><tr><td>Organizational citizenship behavior</td><td>ocb4</td><td>I go the extra mile.</td></tr><tr><td>Autonomy</td><td>aut1</td><td>I have the freedom to choose how I work.</td></tr><tr><td>Autonomy</td><td>aut2</td><td>I can decide how to work during the day.</td></tr><tr><td>Autonomy</td><td>aut3</td><td>I am given enough leeway to get the job done.</td></tr><tr><td>Procedural justice</td><td>Justice1</td><td>Procedures are fair here.</td></tr><tr><td>Procedural justice</td><td>Justice2</td><td>Procedures are applied fairly.</td></tr><tr><td>Procedural justice</td><td>Justice3</td><td>Procedures are the same for all.</td></tr><tr><td>Job satisfaction</td><td>JobSat1</td><td>I am satisfied in my job.</td></tr><tr><td>Job satisfaction</td><td>JobSat2</td><td>My job is good.</td></tr><tr><td>Quitting intentions</td><td>Quit1</td><td>I am thinking of leaving.</td></tr><tr><td>Quitting intentions</td><td>Quit2</td><td>I am ready to look for other work.</td></tr><tr><td>Quitting intentions</td><td>Quit3</td><td>I have looked for employment elsewhere in the last week.</td></tr><tr><td>Management</td><td>Man1</td><td>Management help workers out when they experience difficulties.</td></tr></tbody></table></div></div>
 
-And here is a table with the survey responses we will analyse. 
+And here is a table with the survey responses we will analyse.
 
 ```r
 # uploading data
@@ -176,9 +177,9 @@ GGally::ggpairs(
 
 ![](./rwa/unnamed-chunk-4-1.png)
 
-In the top row of the pair plot, we can see that *Quitting Intentions* are moderately negatively correlated with the other scales—most strongly with *Perceived Organizational Support* (around *r*=-0.35), followed by *Management* and *Procedural Justice* (around *r*=-0.25), and finally with *Management Motivation* and *Autonomy* (around *r*=-0.20). Correlations between the predictor variables themselves are slightly higher but still fall within the moderate range. The highest correlation is around *r*=0.5 between *Procedural Justice* and *Management*. This suggests that multicollinearity should not be an issue, but still, the intercorrelations are big enough to have an impact on our efforts to estimate relative importance of individual predictors. Let’s see how it plays out. 
+In the top row of the pair plot, we can see that *Quitting Intentions* are moderately negatively correlated with the other scales—most strongly with *Perceived Organizational Support* (around *r*=-0.35), followed by *Management* and *Procedural Justice* (around *r*=-0.25), and finally with *Management Motivation* and *Autonomy* (around *r*=-0.20). Correlations between the predictor variables themselves are slightly higher but still fall within the moderate range. The highest correlation is around *r*=0.5 between *Procedural Justice* and *Management*. This suggests that multicollinearity should not be an issue, but still, the intercorrelations are big enough to have an impact on our efforts to estimate relative importance of individual predictors. Let’s see how it plays out.
 
-After running the RWA, we can see from the table below that the overall regression model explains about 16% of the variability in quitting intentions, and nearly 50% of this predictive power is attributable to *Perceived Organizational Support*, while the remaining predictors each contribute between 10% and 15%. 
+After running the RWA, we can see from the table below that the overall regression model explains about 16% of the variability in quitting intentions, and nearly 50% of this predictive power is attributable to *Perceived Organizational Support*, while the remaining predictors each contribute between 10% and 15%.
 
 ```r
 library(rwa)
@@ -265,7 +266,7 @@ broom::tidy(model_lm, conf.int = TRUE) %>%
 
 ```
 
-We may also want to quantify the uncertainty around our estimates of the relative weights. To do that, we’ll use a bootstrapping method, since the sampling distribution of relative weights isn’t well-defined. The resulting estimates, along with their 95% confidence intervals, are shown in the bar chart below. 
+We may also want to quantify the uncertainty around our estimates of the relative weights. To do that, we’ll use a bootstrapping method, since the sampling distribution of relative weights isn’t well-defined. The resulting estimates, along with their 95% confidence intervals, are shown in the bar chart below.
 
 ```r
 library(boot)

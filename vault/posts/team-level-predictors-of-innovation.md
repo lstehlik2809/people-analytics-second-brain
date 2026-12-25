@@ -3,9 +3,9 @@ title: Team-level predictors of innovation at work
 description: Team processes seem to beat team composition and structure when it comes to innovation at work.
 date: '2023-06-22'
 tags:
-- innovation
 - teams
 - meta-analysis
+- r
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-22-team-level-predictors-of-innovation/
 ---
 
@@ -83,8 +83,8 @@ If that's true, not sure whether it's good news or bad news for companies' innov
 ## Related notes
 - [[team-design-creativity-innovation|How should teams be designed to be creative and innovative?]]
 - [[reflective-and-intuitive-thinking-styles|Reflective and intuitive thinking styles]]
-- [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
 - [[tas-c-suit-teams|Insights from the Team Assessment Survey results of C-suite teams]]
+- [[cognitive-diversity|Can there be too much cognitive diversity in teams?]]
 - [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
 <!-- RELATED:END -->
 

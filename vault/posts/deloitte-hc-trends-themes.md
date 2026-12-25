@@ -3,14 +3,11 @@ title: Themes in Deloitte's Global Human Capital Trends between 2011 and 2023
 description: Reading the latest release of Deloitte Global HC Trends made me wonder what common themes this regular series has been covering throughout its 12 years long history.
 date: '2023-06-27'
 tags:
-- web-apps
-- future-of-work
-- generative-ai
+- text-analytics
 - embeddings
-- topic-analysis
-- dashboards
-- r
-- python
+- generative-ai
+- hr-management
+- web-apps
 original: https://blog-about-people-analytics.netlify.app/posts/2023-06-27-deloitte-hc-trends-themes/
 ---
 
@@ -43,10 +40,10 @@ If interested, explore [the interactive dashboard](https://lstehlik2809.github.i
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
+- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
+- [[big-consultancies-in-the-skills-semantic-space|Big consultancies in the skills semantic space]]
 <!-- RELATED:END -->
 
 ---

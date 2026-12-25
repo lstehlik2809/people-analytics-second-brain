@@ -6,7 +6,7 @@ tags:
 - multilevel-modeling
 - bayesian-statistics
 - collaboration
-- employee-engagement
+- engagement-and-satisfaction
 - r
 original: https://blog-about-people-analytics.netlify.app/posts/2022-09-17-multilevel-modeling/
 ---
@@ -206,8 +206,8 @@ For an accessible discussion of this topic in the context of people analytics, i
 - [[mixed-level-ml|Beyond the “flat Earth”]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
+- [[value-added-modeling|Goals saved above expected… for managers?]]
 <!-- RELATED:END -->
 
 ---

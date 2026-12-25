@@ -3,9 +3,8 @@ title: What topics might you encounter at the SIOP 2025 conference?
 description: A quick check of the topics covered at this year's SIOP conference.
 date: '2025-04-04'
 tags:
+- text-analytics
 - siop
-- i-o-psychology
-- topic-analysis
 original: https://blog-about-people-analytics.netlify.app/posts/2025-04-04-siop-2025-conference-events/
 ---
 
@@ -28,8 +27,8 @@ To everyone attending, enjoy the conference—and please share some summaries on
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
 - [[siop-2026-causal-inference-workshop|No Experiment, No Problem? Causal Inference in Applied Quasi-Experimental Settings (Session ID 830)]]
 - [[siop-2026-recommender|SIOP 2026 Recommender]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---
