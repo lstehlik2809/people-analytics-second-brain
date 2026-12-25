@@ -23,23 +23,23 @@ Among other things, the book shows how attempts to understand human cognition an
 
 **All in all, highly recommended!**
 
-P.S. The chart bellow represents a kind of knowledge graph generated from the book. It shows two layers at once: key figures, such as Chomsky, Boole, Turing, Skinner, Rumelhart, McClelland, Marr, and Tenenbaum; and major topics that organize the book, such as formal logic, symbolic AI, generative grammar, connectionism, and Bayesian cognition. Green edges mark supportive relationships, such as influence or collaboration; red edges mark critique; and gray dashed edges connect people to topics. The graph includes 48 people, 12 topics, 64 aggregated figure-to-figure edges, and 50 person-topic edges. You may need to click on the image and zoom in to see all the details 🕵️‍♂️
+P.S. Who influenced whom, who worked with whom and who disagreed with whom? I put together a little [interactive map](https://lstehlik2809.github.io/the-laws-of-thought/) of 48 people and 12 topics from the book.
 
-<div style="text-align:center;">
+Try clicking on Noam Chomsky and then on “Explore links”. Why are there two lines connecting him to Nelson Goodman, one green and the other rust-colored? Goodman taught Chomsky at the University of Pennsylvania and later published a critique of his ideas in the form of a dialogue (Chapter 5). 🕵️‍♂️
 
-  <a href="./the-laws-of-thought/network_the_laws_of_thought.png" target="_blank">![Network: The Laws of Thought](./the-laws-of-thought/network_the_laws_of_thought.png)</a>
+<a href="https://lstehlik2809.github.io/the-laws-of-thought/" target="_blank" rel="noopener">![Open the interactive map of 48 people and 12 topics in The Laws of Thought](./the-laws-of-thought/thought-map.png)</a>
 
-</div>
+You can zoom in and out, move the map around and double-click anywhere in the blank space to clear your selection without losing your place.
 
-Methodological note on the knowledge graph: The relationships were not inferred from simple co-occurrence. Every figure-to-figure edge had to be explicitly asserted in the text and backed by a verbatim quote. The pipeline extracted and cleaned the PDF, split it into chapters, induced a fixed 12-topic taxonomy, built an entity catalog, used an LLM to identify and classify evidence-backed relationships, and then ran code to verify that every evidence quote appeared in the source chapter. Mechanical steps were handled by code, semantic steps by the LLM, and evidence quotes were checked by deterministic code.
+A quick note on how I put the map together. I split the book into chapters and used an LLM to identify the people, topics and connections between them. For each of the 64 links between people, I asked the model to quote the passage describing the relationship. Having two names pop up in the same paragraph wasn’t enough. I then used a bit of code to check that each quote actually appeared in the chapter the model referred to. Whether the model interpreted it correctly is, of course, another question. I’ve marked two connections as tentative. The 50 dashed lines link people to topics.
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
-- [[causal-inference-with-bayesian-networks|Causal Inference with Bayesian Networks]]
-- [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
+- [[bayesian-thinking-for-people-analytics|Bayesian Thinking for People Analytics]]
+- [[causal-inference-with-bayesian-networks|Causal Inference with Bayesian Networks]]
 <!-- RELATED:END -->
 
 ---
