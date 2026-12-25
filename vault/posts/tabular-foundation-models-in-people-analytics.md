@@ -30,7 +30,7 @@ Of course, making the modeling part easier doesn’t remove the need for careful
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
-<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Comparing the top 20 predictions for employee turnover and rerunning the models without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
+<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Of 47 people who left, Kumo identifies 11 in its top 20, logistic regression 10 and Random Forest 12. The demo also compares results with and without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
 
 I started with employee turnover. All three models got 85% of the 294 test cases right. Sounds pretty good until you realize I could have gotten 84% right by predicting that everybody would stay. 😅
 
@@ -52,7 +52,7 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
+- [[decision-tree-foldback|What probability would change your mind about Sam?]]
 <!-- RELATED:END -->
 
 ---

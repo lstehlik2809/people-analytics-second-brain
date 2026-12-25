@@ -45,9 +45,9 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 ## Related notes
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[job-comparator|A bet on a new job]]
+- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
 - [[bayes-in-your-browser|Bayes in your browser]]
-- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 <!-- RELATED:END -->
 
 ---

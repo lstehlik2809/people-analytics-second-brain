@@ -624,7 +624,7 @@ Of course, making the modeling part easier doesn’t remove the need for careful
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
-<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Comparing the top 20 predictions for employee turnover and rerunning the models without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
+<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Of 47 people who left, Kumo identifies 11 in its top 20, logistic regression 10 and Random Forest 12. The demo also compares results with and without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
 
 I started with employee turnover. All three models got 85% of the 294 test cases right. Sounds pretty good until you realize I could have gotten 84% right by predicting that everybody would stay. 😅
 
@@ -1159,7 +1159,7 @@ Curious about [those 7 studies where things got worse](https://lstehlik2809.gith
 
 [Sharing it here](https://lstehlik2809.github.io/hr-evidence-atlas/) in case you find something interesting, or an approach worth trying in a project of your own.
 
-<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![HR practices and outcomes measured in the 68 studies in the evidence map.](./hr-causal-evidence-map/evidence-map2.png)</a>
+<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![Of 31 studies measuring business output, 16 reported improvement, 7 mixed results, 7 worse outcomes and 1 no detectable effect.](./hr-causal-evidence-map/evidence-map2.png)</a>
 
 
 ---
@@ -1742,7 +1742,7 @@ You can open that comparison with one click or use “Take a tour” to have a l
 
 <figure style="text-align:center;">
 
-  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![Projected employment change for HR specialists and payroll and timekeeping clerks, two occupations with very high AI exposure.](./job-ai-exposure/app_pic2.png)</a>
+  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![HR specialists and payroll clerks both have very high AI exposure. Projected employment change for 2025–2035 is +6.4% and −15.9%, respectively.](./job-ai-exposure/app_pic2.png)</a>
 
 </figure>
 
@@ -1754,7 +1754,7 @@ Just a few things that caught my eye so far:
 
 <figure style="text-align:center;">
 
-  ![](./job-ai-exposure/chart.png)
+  ![Projected growth varies widely across 831 U.S. occupations. Median growth is 1.9% for low AI exposure, 3.35% for moderate and high, and 2.7% for very high.](./job-ai-exposure/chart.png)
   <figcaption>Each point is one BLS occupation. Boxes show the middle half of occupations; diamonds mark empirical medians. The dashed line marks zero projected growth. Differences between growth percentages are percentage points (pp).</figcaption>
 
 </figure>

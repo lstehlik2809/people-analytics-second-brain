@@ -28,12 +28,12 @@ Curious about [those 7 studies where things got worse](https://lstehlik2809.gith
 
 [Sharing it here](https://lstehlik2809.github.io/hr-evidence-atlas/) in case you find something interesting, or an approach worth trying in a project of your own.
 
-<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![HR practices and outcomes measured in the 68 studies in the evidence map.](./hr-causal-evidence-map/evidence-map2.png)</a>
+<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![Of 31 studies measuring business output, 16 reported improvement, 7 mixed results, 7 worse outcomes and 1 no detectable effect.](./hr-causal-evidence-map/evidence-map2.png)</a>
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[evidence-based-hrm-knowledge-test|Evidence-based HRM knowledge test]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[evidence-based-hrm-knowledge-test|Evidence-based HRM knowledge test]]
 - [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
 - [[evidence-based-hrm-knowledge-test-results|Evaluation of the results of the evidence-based HRM knowledge test]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]

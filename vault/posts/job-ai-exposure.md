@@ -29,7 +29,7 @@ You can open that comparison with one click or use “Take a tour” to have a l
 
 <figure style="text-align:center;">
 
-  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![Projected employment change for HR specialists and payroll and timekeeping clerks, two occupations with very high AI exposure.](./job-ai-exposure/app_pic2.png)</a>
+  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![HR specialists and payroll clerks both have very high AI exposure. Projected employment change for 2025–2035 is +6.4% and −15.9%, respectively.](./job-ai-exposure/app_pic2.png)</a>
 
 </figure>
 
@@ -41,7 +41,7 @@ Just a few things that caught my eye so far:
 
 <figure style="text-align:center;">
 
-  ![](./job-ai-exposure/chart.png)
+  ![Projected growth varies widely across 831 U.S. occupations. Median growth is 1.9% for low AI exposure, 3.35% for moderate and high, and 2.7% for very high.](./job-ai-exposure/chart.png)
   <figcaption>Each point is one BLS occupation. Boxes show the middle half of occupations; diamonds mark empirical medians. The dashed line marks zero projected growth. Differences between growth percentages are percentage points (pp).</figcaption>
 
 </figure>

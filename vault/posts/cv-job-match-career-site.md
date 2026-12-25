@@ -35,8 +35,8 @@ Let me know in the comments what you think about the flow and/or how you would i
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
-- [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 - [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
+- [[people-graph-query-demo|Querying a people graph: where graphs add value]]
 <!-- RELATED:END -->
 
 ---

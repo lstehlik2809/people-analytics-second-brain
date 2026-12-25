@@ -39,7 +39,7 @@ P.S. The attached charts were created with [Xmrit, a free online tool](https://c
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
 - [[9-box-grid-dataviz-over-time|Tracking talent moves in the (in)famous 9-box grid over time]]
 - [[cross-lagged-panel-modeling|Getting (more) causal insights from employee survey data (without an RCT)]]
-- [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
+- [[visual-diff-in-diff|Causal insights with no code?]]
 <!-- RELATED:END -->
 
 ---
