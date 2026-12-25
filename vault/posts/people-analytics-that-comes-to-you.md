@@ -22,7 +22,7 @@ And it feels much more within reach now. Of course, only if the data behind it a
 
 To get a better feel for how this might work, I built a small simulator 🤓
 
-You become the manager of an 8-person analytics team at a fictional company for one quarter. A background agent reads 10 simulated data sources (calendar, email, chat, HRIS, engagement surveys, learning platform, delivery tracker, collaboration network and two more) and sends you five briefs, in Weeks 1, 3, 6, 9 and 12. Each one points out a pattern or two that well-established research links to how teams do (workload, onboarding, fair pay, who speaks up in meetings, conflicting goals...) and suggests one next step.
+You become the manager of an 8-person analytics team at a fictional company for one quarter. A background agent reads 10 simulated data sources (calendar, email, chat, HRIS, engagement surveys, learning platform, delivery tracker, collaboration network and two more) and sends you five briefs, in Weeks 1, 3, 6, 9 and 12. Each one points out a pattern or two that well-established research links to how teams do (workload, onboarding, fair pay, who speaks up, unclear goals...) and suggests one next step.
 
 You decide whether to approve, adapt, snooze or dismiss it. Your decisions have consequences over the following weeks, and a few missed opportunities can't be recovered later. Every new brief starts with what happened since the last one.
 

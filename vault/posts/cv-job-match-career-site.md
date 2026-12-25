@@ -36,7 +36,7 @@ Let me know in the comments what you think about the flow and/or how you would i
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
+- [[people-graph-query-demo|Querying a people graph: where graphs add value]]
 <!-- RELATED:END -->
 
 ---

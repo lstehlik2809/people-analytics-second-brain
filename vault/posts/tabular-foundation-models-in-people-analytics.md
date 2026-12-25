@@ -41,8 +41,8 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[bayes-in-your-browser|Bayes in your browser]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
