@@ -846,7 +846,7 @@ Still, I found a few things interesting. My “happy” faces tended to show up 
 
 If you want to run your own small “experiment”, you can try [Face Reader](https://lstehlik2809.github.io/face-emotion-reader/) for free.
 
-You can now try it with your webcam off, too. Click **Demo without camera** to play 20 seconds of simulated scores. See that gap halfway through the timeline? Drag the slider to the 11-second mark. That’s what it looks like when the app loses sight of your face.
+To try it with your webcam off, click **Demo without camera**. You’ll see 20 seconds of simulated scores. See that gap halfway through the timeline? Drag the slider to the 11-second mark. That’s what it looks like when the app loses sight of your face.
 
 Click **View results** to see how often each expression came out on top while the face was in view. You can also download the demo data as a CSV.
 
