@@ -35,7 +35,11 @@ MANIFEST = CACHE / "manifest.json"
 # target is parsed in img_sub, so filenames containing spaces still match
 IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)]*)\)")
 TITLE_RE = re.compile(r"\s+\"[^\"]*\"\s*$")
-HTML_IMG_RE = re.compile(r"<img\b([^>]*?)/?>", re.I)
+# Keep a linked image on a single line. Otherwise the standalone opening
+# anchor starts a raw HTML block and Quartz leaves the Markdown as text.
+HTML_IMG_RE = re.compile(
+    r"(?:(?P<link><a\b[^>]*>)[ \t]*\n\s*)?<img\b(?P<attrs>[^>]*?)/?>(?(link)\s*</a>)", re.I
+)
 HTML_OBJECT_RE = re.compile(r"<object\b([^>]*?)>", re.I)
 HTML_LINK_RE = re.compile(r"<a\b([^>]*?)>", re.I)
 HTML_MEDIA_RE = re.compile(r"<(?:source|video|audio|embed)\b([^>]*?)/?>", re.I)
@@ -199,14 +203,28 @@ def convert_body(body: str, post_dir: Path, asset_dir: Path, slug: str, warnings
     # posts also embed figures with raw <img src="..."> tags; rewrite them as
     # markdown so Quartz resolves their paths the same way it does elsewhere
     def html_img_sub(m):
-        attrs = dict((k.lower(), v) for k, _, v in ATTR_KV_RE.findall(m.group(1)))
+        link = m.group("link")
+        attrs = {k.lower(): v for k, _, v in ATTR_KV_RE.findall(m.group("attrs"))}
         src = attrs.get("src", "").strip()
         if (slug == "interpretable-ml" and src in {"charts.png", "./charts.png"}
                 and not (post_dir / "charts.png").exists()):
             warnings.append(f"{slug}: omitted missing raw image {src}")
             return ""
         new = copy_asset(src)
-        return f"![{attrs.get('alt', '')}]({new})" if new else m.group(0)
+        if not new:
+            return m.group(0)
+        image = f"![{attrs.get('alt', '')}]({new})"
+        if not link:
+            return image
+
+        # A zoom link to the same file must follow the copied asset.
+        def zoom_href(attr):
+            name, quote, value = attr.groups()
+            if name.lower() == "href" and value.removeprefix("./") == src.removeprefix("./"):
+                return f"{name}={quote}{new}{quote}"
+            return attr.group(0)
+
+        return f"{ATTR_KV_RE.sub(zoom_href, link)}{image}</a>"
 
     body = HTML_IMG_RE.sub(html_img_sub, body)
 
@@ -247,6 +265,9 @@ def convert_body(body: str, post_dir: Path, asset_dir: Path, slug: str, warnings
     parts = FENCE_SPLIT_RE.split(body)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r"(?m)(?<=\S)[ \t]$", "", parts[i])
+        # End the raw HTML block before the opening code fence.
+        if i + 1 < len(parts) and re.search(r"</h[1-6]>[ \t]*\n\Z", parts[i], re.I):
+            parts[i] += "\n"
     return "".join(parts).strip()
 
 

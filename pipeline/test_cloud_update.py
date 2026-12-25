@@ -171,6 +171,13 @@ class PublicationTests(unittest.TestCase):
 
 
 class VerificationTests(unittest.TestCase):
+    def test_table_preview_must_render_as_table_and_not_code(self):
+        preview = '<div class="data-table-preview"><table><tbody><tr><td>12</td></tr></tbody></table></div>'
+        verify.check_table_previews("example", 2, f"<article>{preview}{preview}</article>")
+        escaped = preview.replace("<", "&lt;")
+        with self.assertRaisesRegex(ValueError, "example.*expected 2.*found 1"):
+            verify.check_table_previews("example", 2, f"<article>{preview}<pre>{escaped}</pre></article>")
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

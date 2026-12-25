@@ -28,9 +28,7 @@ P.S. The chart bellow represents a kind of knowledge graph generated from the bo
 
 <div style="text-align:center;">
 
-  <a href="./network_the_laws_of_thought.png" target="_blank">
-    ![Network: The Laws of Thought](./the-laws-of-thought/network_the_laws_of_thought.png)
-  </a>
+  <a href="./the-laws-of-thought/network_the_laws_of_thought.png" target="_blank">![Network: The Laws of Thought](./the-laws-of-thought/network_the_laws_of_thought.png)</a>
 
 </div>
 

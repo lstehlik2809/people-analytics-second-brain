@@ -230,6 +230,7 @@ DT::datatable(
 
 
 <h3>Men's 100m Data</h3>
+
 ```r
 data_males <- readxl::read_xlsx('sprint_data.xlsx', sheet = 'male_100m')
 

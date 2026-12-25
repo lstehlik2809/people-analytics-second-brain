@@ -66,6 +66,21 @@ class AssetFilenameTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_html_heading_does_not_swallow_next_chunk(self):
+        body = "<h3>Women</h3>\n\n```{r}\nx\n```\n\n<h3>Men</h3>\n```{r}\ny\n```"
+        result = convert.convert_body(body, self.root, self.assets, "post", [])
+        self.assertEqual(result, "<h3>Women</h3>\n\n```r\nx\n```\n\n<h3>Men</h3>\n\n```r\ny\n```")
+
+    def test_multiline_linked_images_keep_links_and_use_the_copied_asset(self):
+        (self.root / "chart.png").write_bytes(b"chart")
+        for href, expected in (("./chart.png", "./post/chart.png"),
+                               ("https://example.com/demo/", "https://example.com/demo/")):
+            with self.subTest(href=href):
+                body = (f'<div>\n  <a href="{href}" target="_blank">\n'
+                        '    <img\n      src="chart.png" alt="Preview" />\n  </a>\n</div>')
+                result = convert.convert_body(body, self.root, self.assets, "post", [])
+                self.assertIn(f'<a href="{expected}" target="_blank">![Preview](./post/chart.png)</a>', result)
+
     def test_exact_filename_takes_precedence_over_casefold_matches(self):
         first = self.root / "Chart.PNG"
         second = self.root / "chart.png"

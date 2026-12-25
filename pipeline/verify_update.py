@@ -112,6 +112,12 @@ def asset_check_slugs(root, paths, changes):
     return selected
 
 
+def check_table_previews(slug, expected, html):
+    doc = BeautifulSoup(html, "html.parser")
+    found = len(doc.select("article div.data-table-preview table"))
+    require(found == expected, f"Table preview mismatch: {slug}: expected {expected}, found {found}")
+
+
 def verify(root, source, asset_slugs=None, built=None):
     expected = expected_notes(source)
     vault = root / "vault"
@@ -124,8 +130,11 @@ def verify(root, source, asset_slugs=None, built=None):
         # Relinking alone must not turn unrelated legacy asset warnings into
         # update failures. Check notes whose prose/markup or assets changed.
         asset_slugs = asset_check_slugs(root, paths, changed_files(root))
+    preview_counts = {}
     for slug, path in paths.items():
         meta, body = metadata(path)
+        if built is not None:
+            preview_counts[slug] = FENCES.sub("", body).count('<div class="data-table-preview">')
         for key, value in expected[slug].items():
             require(meta.get(key) == value, f"Source metadata mismatch: {slug}: {key}")
         require(body.count("<!-- RELATED:BEGIN -->") == 1 and
@@ -172,6 +181,8 @@ def verify(root, source, asset_slugs=None, built=None):
         for slug in paths:
             page = built / "posts" / f"{slug}.html"
             require(page.is_file() and page.stat().st_size > 0, f"Missing built page: {slug}")
+            if preview_counts[slug]:
+                check_table_previews(slug, preview_counts[slug], page.read_text(encoding="utf-8"))
         for name in ("llms.txt", "llms-full.txt", "semantic_index.json"):
             require((built / name).read_bytes() == (cache / name).read_bytes(), f"Built export mismatch: {name}")
         for name in ("semantic-search.html", "hybrid-search.mjs"):
