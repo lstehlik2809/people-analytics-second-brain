@@ -46,7 +46,7 @@ If interested, explore [the interactive dashboard](https://lstehlik2809.github.i
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[big-consultancies-in-the-skills-semantic-space|Big consultancies in the skills semantic space]]
+- [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
 <!-- RELATED:END -->
 
 ---

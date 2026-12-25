@@ -24,19 +24,19 @@ That turned into the [HR Causal Evidence Map, 2025–26](https://lstehlik2809.gi
 
 For anyone planning their own evaluation: only 6 of those 31 studies randomized who got the practice. 14 used natural or quasi-experiments, such as policy thresholds or staggered rollouts.
 
-On the site you can scroll through these findings on an evidence map, then filter the studies and read each one’s finding, design and main limitation, with a link to the original paper. The result labels are a first-pass coding drafted with AI, mostly from abstracts, so check the paper before relying on any of them. It’s a one-off scoping review with gaps, not a systematic review.
+Curious about [those 7 studies where things got worse](https://lstehlik2809.github.io/hr-evidence-atlas/?result=worsened#studies)? In the study finder, select “Business output” and click on “Worsened”. There’s a short summary of each study, including how the authors tested the practice, what they found and the main limitation, plus a link to the paper. You can also share the filtered list or download it as a CSV. The result labels are a first-pass coding drafted with AI, mostly from abstracts, so check the paper before relying on any of them. It’s a one-off scoping review with gaps, not a systematic review.
 
 [Sharing it here](https://lstehlik2809.github.io/hr-evidence-atlas/) in case you find something interesting, or an approach worth trying in a project of your own.
 
-![](./hr-causal-evidence-map/evidence-map2.png)
+<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![HR practices and outcomes measured in the 68 studies in the evidence map.](./hr-causal-evidence-map/evidence-map2.png)</a>
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[evidence-based-hrm-knowledge-test|Evidence-based HRM knowledge test]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
+- [[evidence-based-hrm-knowledge-test-results|Evaluation of the results of the evidence-based HRM knowledge test]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
-- [[encouragement-design-and-ivs|Encouragement Design using instrumental variables]]
 <!-- RELATED:END -->
 
 ---

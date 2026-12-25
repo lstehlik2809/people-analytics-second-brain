@@ -30,9 +30,17 @@ Of course, making the modeling part easier doesn’t remove the need for careful
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
-![Animated walkthrough of the browser app, showing how to choose predictors and compare models on the same test rows.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)
+<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Comparing the top 20 predictions for employee turnover and rerunning the models without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
 
-In the exploratory runs I tried, the TFM did about as well as the other models or better, depending on which predictors I used and how I scored the predictions.
+I started with employee turnover. All three models got 85% of the 294 test cases right. Sounds pretty good until you realize I could have gotten 84% right by predicting that everybody would stay. 😅
+
+So I tried a slightly different question. If I took the 20 employees each model thought were most likely to leave, how many of the 47 people who actually left would I find on each list?
+
+11 with Kumo, 10 with logistic regression and 12 with Random Forest. Picking 20 people at random, I’d expect to find about 3.
+
+Interestingly, Kumo came out on top when I used average precision (50.7%), which takes the whole ranking into account. Then I left overtime out of the predictors and reran the comparison on the same test cases. Kumo dropped to 31.1%, slightly behind logistic regression (32.1%).
+
+That’s just one split of a small, fictional dataset. You can play with the size of the list or set a cutoff for the scores right away. If you want to try your own combination of predictors or repeat the comparison on nine more splits, the models run in your browser. The first run downloads about 120 MB for the model.
 
 If you’re interested, give it a try here 👉 [People Analytics Model Lab](https://lstehlik2809.github.io/people-analytics-model-lab/)
 
@@ -43,8 +51,8 @@ I’m new to TFMs, so I’m curious what others have found. If you’ve tried th
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[xmr-charts-in-people-analytics|Do you use XmR charts for People Analytics use cases?]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
+- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 <!-- RELATED:END -->
 
 ---

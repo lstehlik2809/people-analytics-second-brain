@@ -624,9 +624,17 @@ Of course, making the modeling part easier doesn’t remove the need for careful
 
 To get a better feel for this, I built a small browser app using the familiar fictional IBM employee dataset. You choose what to predict and which columns to use, then compare a TFM (NVIDIA’s Kumo Tabular Small) with Random Forest and logistic or linear regression on the same test rows.
 
-![Animated walkthrough of the browser app, showing how to choose predictors and compare models on the same test rows.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)
+<a href="https://lstehlik2809.github.io/people-analytics-model-lab/" target="_blank" rel="noopener">![Comparing the top 20 predictions for employee turnover and rerunning the models without overtime.](./tabular-foundation-models-in-people-analytics/linkedin-post-demo.gif)</a>
 
-In the exploratory runs I tried, the TFM did about as well as the other models or better, depending on which predictors I used and how I scored the predictions.
+I started with employee turnover. All three models got 85% of the 294 test cases right. Sounds pretty good until you realize I could have gotten 84% right by predicting that everybody would stay. 😅
+
+So I tried a slightly different question. If I took the 20 employees each model thought were most likely to leave, how many of the 47 people who actually left would I find on each list?
+
+11 with Kumo, 10 with logistic regression and 12 with Random Forest. Picking 20 people at random, I’d expect to find about 3.
+
+Interestingly, Kumo came out on top when I used average precision (50.7%), which takes the whole ranking into account. Then I left overtime out of the predictors and reran the comparison on the same test cases. Kumo dropped to 31.1%, slightly behind logistic regression (32.1%).
+
+That’s just one split of a small, fictional dataset. You can play with the size of the list or set a cutoff for the scores right away. If you want to try your own combination of predictors or repeat the comparison on nine more splits, the models run in your browser. The first run downloads about 120 MB for the model.
 
 If you’re interested, give it a try here 👉 [People Analytics Model Lab](https://lstehlik2809.github.io/people-analytics-model-lab/)
 
@@ -1139,11 +1147,11 @@ That turned into the [HR Causal Evidence Map, 2025–26](https://lstehlik2809.gi
 
 For anyone planning their own evaluation: only 6 of those 31 studies randomized who got the practice. 14 used natural or quasi-experiments, such as policy thresholds or staggered rollouts.
 
-On the site you can scroll through these findings on an evidence map, then filter the studies and read each one’s finding, design and main limitation, with a link to the original paper. The result labels are a first-pass coding drafted with AI, mostly from abstracts, so check the paper before relying on any of them. It’s a one-off scoping review with gaps, not a systematic review.
+Curious about [those 7 studies where things got worse](https://lstehlik2809.github.io/hr-evidence-atlas/?result=worsened#studies)? In the study finder, select “Business output” and click on “Worsened”. There’s a short summary of each study, including how the authors tested the practice, what they found and the main limitation, plus a link to the paper. You can also share the filtered list or download it as a CSV. The result labels are a first-pass coding drafted with AI, mostly from abstracts, so check the paper before relying on any of them. It’s a one-off scoping review with gaps, not a systematic review.
 
 [Sharing it here](https://lstehlik2809.github.io/hr-evidence-atlas/) in case you find something interesting, or an approach worth trying in a project of your own.
 
-![](./hr-causal-evidence-map/evidence-map2.png)
+<a href="https://lstehlik2809.github.io/hr-evidence-atlas/" target="_blank" rel="noopener">![HR practices and outcomes measured in the 68 studies in the evidence map.](./hr-causal-evidence-map/evidence-map2.png)</a>
 
 
 ---
@@ -1720,11 +1728,13 @@ You can look up a job title, select skills you use, or describe what you actuall
 * In which occupational families and occupations with similar skill requirements is AI exposure concentrated?
 * Which skills are relatively more/less common in occupations with higher or lower AI exposure?
 
-The “Take a tour” button will show you around.
+Try comparing HR specialists with payroll and timekeeping clerks. Both are in the “very high” AI exposure category. Between 2025 and 2035, employment is projected to grow by 6.4% for the former and shrink by 15.9% for the latter.
+
+You can open that comparison with one click or use “Take a tour” to have a look around.
 
 <figure style="text-align:center;">
 
-  ![](./job-ai-exposure/app_pic2.png)
+  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![Projected employment change for HR specialists and payroll and timekeeping clerks, two occupations with very high AI exposure.](./job-ai-exposure/app_pic2.png)</a>
 
 </figure>
 

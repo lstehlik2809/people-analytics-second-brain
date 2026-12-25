@@ -23,11 +23,13 @@ You can look up a job title, select skills you use, or describe what you actuall
 * In which occupational families and occupations with similar skill requirements is AI exposure concentrated?
 * Which skills are relatively more/less common in occupations with higher or lower AI exposure?
 
-The “Take a tour” button will show you around.
+Try comparing HR specialists with payroll and timekeeping clerks. Both are in the “very high” AI exposure category. Between 2025 and 2035, employment is projected to grow by 6.4% for the former and shrink by 15.9% for the latter.
+
+You can open that comparison with one click or use “Take a tour” to have a look around.
 
 <figure style="text-align:center;">
 
-  ![](./job-ai-exposure/app_pic2.png)
+  <a href="https://lstehlik2809.github.io/work-and-ai/" target="_blank" rel="noopener">![Projected employment change for HR specialists and payroll and timekeeping clerks, two occupations with very high AI exposure.](./job-ai-exposure/app_pic2.png)</a>
 
 </figure>
 
@@ -54,7 +56,7 @@ If you want to play with it, go [here](https://lstehlik2809.github.io/work-and-a
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]
-- [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---
