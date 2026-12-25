@@ -1,6 +1,6 @@
 ---
 title: SIOP 2026 Recommender
-description: A practical AI assistant for finding the most relevant SIOP 2026 sessions and building a conflict-free personal schedule.
+description: How I used AI to plan my SIOP 2026 schedule, with screenshots of the now-retired app.
 date: '2026-04-18'
 tags:
 - web-apps
@@ -8,6 +8,8 @@ tags:
 - machine-learning
 original: https://blog-about-people-analytics.netlify.app/posts/2026-04-18-siop-2026-recommender/
 ---
+
+**Update** · I retired the SIOP 2026 Recommender after the conference. The app is no longer available, but you can still see how it worked in the four screenshots below.
 
 Attending SIOP for the first time this year confronted me with something that more seasoned attendees are probably already used to and may even have a few tricks for handling.
 
@@ -17,75 +19,61 @@ I’ll admit it freely: I was somewhat paralyzed by the sheer volume of options.
 
 I needed help narrowing things down. As you can probably guess, AI came to the rescue 🤖 During our last Friday afternoon dedicated to exploration and experimentation, and over part of the weekend, I managed to build and deploy an app designed to help with exactly that.
 
-What does it do?️
+How did it work?
 
-* In the Profile section, you describe what you want from the conference: your goals, keywords, what to avoid, and optionally your CV. You can also include skills you want to develop or acquire.️
-* You can adjust how strongly each of these inputs influences the search.️
-* You get a ranked list of sessions, with schedule conflicts clearly marked.️
-* You get an optimized personal agenda that avoids overlapping sessions.️
-* As a bonus, you can explore an interactive SNA-style map of session similarity, with your top recommendations highlighted.
+* In the Profile section, you described what you wanted from the conference: your goals, keywords, what to avoid, and optionally your CV. You could also include skills you wanted to develop or acquire.
+* You could adjust how strongly each of these inputs influenced the search.
+* You got a ranked list of sessions, with schedule conflicts clearly marked.
+* You got an optimized personal agenda that avoided overlapping sessions.
+* As a bonus, you could explore an interactive SNA-style map of session similarity, with your top recommendations highlighted.
 
-Give it a try and let me know whether it makes your SIOP planning at least a little bit easier. In my case, it helped a lot 🤓 You can access it [here](https://siop-recommender-48217563872.europe-west1.run.app/), or for now, just check the screenshots below (double-click any slide to zoom in).
+It made planning my first SIOP a lot easier 🤓
 
-⚠️ As is often the case with AI, treat its recommendations more as inspiration than as definitive guidance, and verify them against a reliable source such as the official SIOP schedule. The app works only with session titles, not abstracts; errors may have occurred during information extraction; and the embedding model used does not capture every semantic nuance. So there is plenty of room for mistakes.
+⚠️ As is often the case with AI, the recommendations were best treated as inspiration and checked against a reliable source such as the official SIOP schedule. The app worked only with session titles, not abstracts. Errors may have occurred during information extraction, and the embedding model didn’t capture every semantic nuance. So there was plenty of room for mistakes.
 
-**Update**: Now that SIOP 2026 has wrapped, the Recommender can officially retire. RIP, SIOP 2026 Recommender. You served us well 🫡 Thanks to everyone who tried it - it was fun building this.
+RIP, SIOP 2026 Recommender. You served us well 🫡 Thanks to everyone who tried it - it was fun building this.
 
-```r
-library(pdftools)
-library(swipeR)
-library(htmltools)
+Select any screenshot to open the full-size image in a new tab.
 
-pdf_file <- "siop_2026_recommender_screenshots.pdf"
-img_dir <- "slides_img"
+<figure style="margin:1.75rem 0;">
 
-if (!dir.exists(img_dir)) dir.create(img_dir)
+<figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>1. Profile</strong> · I told the app what I wanted to learn and which topics to avoid.</figcaption>
 
-n <- pdf_info(pdf_file)$pages
-files <- pdf_convert(
-  pdf_file,
-  format = "png",
-  dpi = 150,
-  filenames = sprintf("%s/page-%02d.png", img_dir, seq_len(n)),
-  verbose = FALSE
-)
+<a href="./siop-2026-recommender/page-01.png" target="_blank" rel="noopener" title="Open Profile at full size in a new tab">![A sample profile focused on auditing algorithmic hiring assessments for validity, fairness and adverse impact.](./siop-2026-recommender/page-01.png)</a>
 
-wrapper <- do.call(
-  swipeRwrapper,
-  lapply(files, function(x) {
-    htmltools::tags$div(
-      class = "swiper-zoom-container",
-      htmltools::tags$img(
-        src = x,
-        style = "width:100%; height:auto; display:block; margin:0 auto;"
-      )
-    )
-  })
-)
+</figure>
 
-htmltools::div(
-  style = "max-width: 700px; margin: 0 auto;",
-  swipeR(
-    wrapper = wrapper,
-    width = "100%",
-    height = "800px",
-    zoom = TRUE,
-    navigationColor = "black",
-    paginationColor = "black"
-  )
-)
+<figure style="margin:1.75rem 0;">
 
-```
+<figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>2. Recommendations</strong> · I could adjust the weights and see which sessions overlapped.</figcaption>
 
-<iframe src="./siop-2026-recommender/widget-swiper-01.htm" title="Interactive swipeR widget" loading="lazy" style="width:100%;height:800px;border:0"></iframe>
+<a href="./siop-2026-recommender/page-02.png" target="_blank" rel="noopener" title="Open Recommendations at full size in a new tab">![Ranked sessions with relevance scores, dates, times and a column showing schedule conflicts.](./siop-2026-recommender/page-02.png)</a>
+
+</figure>
+
+<figure style="margin:1.75rem 0;">
+
+<figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>3. My Agenda</strong> · The planner left time to get from one session to the next.</figcaption>
+
+<a href="./siop-2026-recommender/page-03.png" target="_blank" rel="noopener" title="Open My Agenda at full size in a new tab">![A suggested Thursday agenda with a ten-minute travel buffer between sessions.](./siop-2026-recommender/page-03.png)</a>
+
+</figure>
+
+<figure style="margin:1.75rem 0;">
+
+<figcaption style="font-size:1rem;line-height:1.5;margin:0 0 .6rem;"><strong>4. Explore Map</strong> · I could follow the links from a recommended session to others on similar topics.</figcaption>
+
+<a href="./siop-2026-recommender/page-04.png" target="_blank" rel="noopener" title="Open Explore Map at full size in a new tab">![Network of conference sessions with recommendations highlighted in green and related sessions connected by lines.](./siop-2026-recommender/page-04.png)</a>
+
+</figure>
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[siop-2025-conference-events|What topics might you encounter at the SIOP 2025 conference?]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
-- [[siop-2026-causal-inference-workshop|No Experiment, No Problem? Causal Inference in Applied Quasi-Experimental Settings (Session ID 830)]]
+- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
+- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---
