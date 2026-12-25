@@ -4398,11 +4398,11 @@ Among other things, the book shows how attempts to understand human cognition an
 
 **All in all, highly recommended!**
 
-P.S. Who influenced whom, who worked with whom and who disagreed with whom? I put together a little [interactive map](https://lstehlik2809.github.io/the-laws-of-thought/) of 48 people and 12 topics from the book.
+P.S. Who influenced whom, who worked with whom and who disagreed with whom? I put together a little <a href="https://lstehlik2809.github.io/the-laws-of-thought/" target="_blank" rel="noopener" data-router-ignore="true">interactive map</a> of 48 people and 12 topics from the book.
 
 Try clicking on Noam Chomsky and then on “Explore links”. Why are there two lines connecting him to Nelson Goodman, one green and the other rust-colored? Goodman taught Chomsky at the University of Pennsylvania and later published a critique of his ideas in the form of a dialogue (Chapter 5). 🕵️‍♂️
 
-<a href="https://lstehlik2809.github.io/the-laws-of-thought/" target="_blank" rel="noopener">![Open the interactive map of 48 people and 12 topics in The Laws of Thought](./the-laws-of-thought/thought-map.png)</a>
+<a href="https://lstehlik2809.github.io/the-laws-of-thought/" target="_blank" rel="noopener" data-router-ignore="true">![Open the interactive map of 48 people and 12 topics in The Laws of Thought](./the-laws-of-thought/thought-map.png)</a>
 
 You can zoom in and out, move the map around and double-click anywhere in the blank space to clear your selection without losing your place.
 
