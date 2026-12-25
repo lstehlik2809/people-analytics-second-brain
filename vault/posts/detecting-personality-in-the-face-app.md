@@ -1,7 +1,7 @@
 ---
 title: Reading personality from a face, now in your browser
 description: Please still don't take it seriously 😉
-date: '2026-11-10'
+date: '2026-11-11'
 tags:
 - personality
 - big-five
@@ -23,30 +23,21 @@ The catch was that trying it meant cloning a repo and installing deepface, which
 
 I wanted to give Fable 5.2, the new model from Anthropic, a try, and this looked like a nice test case: take my old script and turn it into an app anyone can open. It took two prompts in Claude Code. The first got me [a working app](https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/) hosted on GitHub Pages, and the second added cropping and a nicer design.
 
-<div id="face-app-screenshots" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start;">
+**Update (December 2026).** Apparently, I can make myself look more conscientious by cropping my photo a little tighter. 😉
 
-<div style="min-width: 0;">
+The app now opens with two crops of my photo. I kept the centre fixed and made the second crop 10% smaller in both dimensions. With the male composites, the gap in cosine similarity for conscientiousness went from +0.067 to +0.100. In all five pairs, the model picked the same composite both times. I wouldn’t read too much into those three decimal places.
 
-![Personality-from-a-face app, first screenshot](./detecting-personality-in-the-face-app/personality_in_face_app.png)
-
-</div>
-<div style="min-width: 0;">
-
-![Personality-from-a-face app, second screenshot](./detecting-personality-in-the-face-app/personality_in_face_app2.png)
-
-</div>
-
-</div>
+<a href="https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/" target="_blank" rel="noopener">![Two crops of my photo compared with five pairs of male composite faces. The biggest change is for conscientiousness, from +0.067 to +0.100.](./detecting-personality-in-the-face-app/faces-and-the-big-five.png)</a>
 
 What the app does:
 
-* You upload a photo or take one with your webcam, and crop it to your face if needed.
+* Choose “Try your own photo” to open a file or take a picture with your webcam. You can adjust the crop before running the comparison.
 * You pick the male or female set of composites.
-* FaceNet-512, the same model the original script used via deepface, turns your face and the composites into embeddings. For each trait, you see which composite of the pair your face is closer to, and by how much.
+* FaceNet-512, the same model the original script used via deepface, turns your face and the composites into embeddings. For each trait, you can see which composite is closer to each crop and by how much. Select “See all cosine similarities” for the numbers behind the chart.
 
-Everything runs in your browser, so the photo never leaves your device. The only thing that travels is the model itself (about 45 MB, downloaded on the first run).
+The example uses precomputed results. The first time you try your own photo, your browser downloads FaceNet (about 45 MB) and the software to run it. Your photo stays on your device.
 
-I compared the app with the original script using the same test photo, and all five verdicts matched, although the specific numbers differed slightly because the app uses a different face detector from the script.
+When I first compared the app with the original script using the same test photo, all five verdicts matched, although the specific numbers differed slightly because the app uses a different face detector from the script.
 
 ⚠️ Caveats from the original post still apply, and I'm adding a few new ones:
 
@@ -66,7 +57,7 @@ If you give it a shot, let me know how far off it was 😉
 - [[face-reader|What does my face do in meetings?]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[personality-and-body-language|Personality in motion: body language and the Big Five]]
-- [[ona-and-face-similarity|When facial similarity meets Network Science]]
+- [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 <!-- RELATED:END -->
 
 ---
