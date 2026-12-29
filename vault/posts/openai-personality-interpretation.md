@@ -39,13 +39,13 @@ All the original caveats still apply, including the one about the Barnum effect.
 
 <a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">Try the updated app</a>
 
-<a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![Ask Your Personality with a fictional profile and the Adjustment subscales expanded.](./openai-personality-interpretation/ask-your-personality-2026.png)</a>
+<a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![Ask Your Personality showing an illustrative answer for a fictional profile, with the scores behind each observation and a field for a follow-up question.](./openai-personality-interpretation/ask-your-personality-reader.png)</a>
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
-- [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
+- [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[chatgpt-and-employee-feedback|Using ChatGPT to summarize and explore employee feedback?]]
 <!-- RELATED:END -->

@@ -17373,7 +17373,7 @@ All the original caveats still apply, including the one about the Barnum effect.
 
 <a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">Try the updated app</a>
 
-<a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![Ask Your Personality with a fictional profile and the Adjustment subscales expanded.](./openai-personality-interpretation/ask-your-personality-2026.png)</a>
+<a href="https://ask-your-personality.ludek-stehlik.workers.dev/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">![Ask Your Personality showing an illustrative answer for a fictional profile, with the scores behind each observation and a field for a follow-up question.](./openai-personality-interpretation/ask-your-personality-reader.png)</a>
 
 
 ---
