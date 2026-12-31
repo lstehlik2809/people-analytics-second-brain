@@ -26,9 +26,9 @@ P.S. This rant-ish post was prompted by my recent reading on causal inference, w
 ## Related notes
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
+- [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[paying-to-peek-behind-a-paywall|Paying to peek behind a paywall]]
 - [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
-- [[probability-words-humans-vs-ai|Probability words: humans vs. AI]]
 <!-- RELATED:END -->
 
 ---

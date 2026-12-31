@@ -30,7 +30,7 @@ P.S. If you want to see how your own approach would shape the results, you can d
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[visual-diff-in-diff|Causal insights with no code?]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[beyond-the-correlation|What might we miss when assessment scores and job ratings are strongly correlated?]]
+- [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 <!-- RELATED:END -->
 
 ---

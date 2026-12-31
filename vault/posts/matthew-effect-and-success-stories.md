@@ -31,7 +31,7 @@ And of course, school entry dates are just one example. We could start with bein
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[trust-errors-learning-reflection|When to forgive, when to close the book]]
 - [[conspiracy-theories-and-overfitting|Conspiracy theories as a specific example of overfitting?]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 <!-- RELATED:END -->
 
 ---

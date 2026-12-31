@@ -46,7 +46,7 @@ Please keep in mind that the comparison presented here is not entirely an apples
 - [[gpt4-and-e-b-hrm-practices|GPT-4's performance in the knowledge test of evidence-based HRM practices]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
 - [[hr-causal-evidence-map|Some inspiration for your next HR impact evaluation]]
-- [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
+- [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 <!-- RELATED:END -->
 
 ---

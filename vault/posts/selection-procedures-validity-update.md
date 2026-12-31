@@ -104,9 +104,9 @@ Maybe the visualization will come in handy for you as well when trying to "rewir
 ## Related notes
 - [[vocational-interests|Vocational interests don't seem so uninteresting after all]]
 - [[gender-gap-in-hiring-decisions|Evidence on the presence of gender bias in selection settings]]
+- [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[big-five-vs-hexaco|Big Five vs. HEXACO]]
 - [[regression-to-the-mean|Employee commitment over time & regression to the mean]]
-- [[career-hurdles|And what are your career hurdles?]]
 <!-- RELATED:END -->
 
 ---
