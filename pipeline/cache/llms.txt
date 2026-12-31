@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 246 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 247 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [A bit of Christmas housekeeping on my People Analytics blog](https://lstehlik2809.github.io/people-analytics-second-brain/posts/christmas-housekeeping): If you’ve bookmarked any of the apps I’ve shared here over the years, you may want to check whether they’re still where you left them.
 - [Which of my blog posts aged like wine and which like milk?](https://lstehlik2809.github.io/people-analytics-second-brain/posts/how-well-did-my-posts-age): A little year-end audit of three years of People Analytics blogging. Five posts I’d happily share again and three I’d edit first.
 - [Night Shift: A People Analytics Escape Room](https://lstehlik2809.github.io/people-analytics-second-brain/posts/night-shift): Eight names are missing from the roster. You have £24,000 to spend and a train to catch. How many people actually quit?
 - [Paying to peek behind a paywall](https://lstehlik2809.github.io/people-analytics-second-brain/posts/paying-to-peek-behind-a-paywall): I asked GenAI to write a hypothetical continuation from a paywalled article’s free preview. Then I had second thoughts 🤔

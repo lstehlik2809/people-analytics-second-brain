@@ -57,10 +57,10 @@ And if you’re just curious to see how the *Companies* and *Positions* tabs wor
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 - [[people-graph-query-demo|Querying a people graph: where graphs add value]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---

@@ -39,7 +39,7 @@ Enjoy!
 - [[manager-effect-lab|Good manager or lucky team?]]
 - [[people-analytics-challenge-from-orgnostic|People Analytics Challenge from Orgnostic: Plan for high growth]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[people-graph-query-demo|Querying a people graph: where graphs add value]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 <!-- RELATED:END -->
 
 ---

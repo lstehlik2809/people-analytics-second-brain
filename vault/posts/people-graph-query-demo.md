@@ -30,8 +30,8 @@ If you’re thinking about where a graph could fit your own people analytics use
 - [[org-stats-and-graph-analysis|A graph approach to reporting structures: stop wrestling recursion]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
 - [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[doppelganger-for-career-pathing|Using Doppelgänger for career pathing?]]
 <!-- RELATED:END -->
 
 ---

@@ -35,7 +35,7 @@ Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testi
 - [[bayes-in-your-browser|Bayes in your browser]]
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
-- [[dunning-kruger-effect-simulation|Making abstract ideas digestible with knobs and sliders]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 <!-- RELATED:END -->
 
 ---

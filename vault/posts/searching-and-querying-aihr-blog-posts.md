@@ -35,11 +35,11 @@ GPT-6.1 Terra answers your question using my notes on individual sections of the
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
 - [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 <!-- RELATED:END -->
 
 ---

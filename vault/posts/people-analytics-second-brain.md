@@ -52,8 +52,8 @@ GitHub repo
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[people-analytics-news-feed|A daily AI briefer for People Analytics]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[nlp-llm-and-onboarding|Using NLP & LLM to combat 'tip-of-the-tongue' moments during onboarding]]
 <!-- RELATED:END -->
 
 ---

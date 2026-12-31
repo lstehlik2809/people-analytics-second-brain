@@ -114,11 +114,11 @@ If you remember a post of mine that deserves one of the two remaining spots on t
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
-- [[the-triple-filter-test|The Triple-Filter Test: How to prioritize HR interventions with panel data]]
 <!-- RELATED:END -->
 
 ---

@@ -51,9 +51,9 @@ If you want to play with it, go [here](https://lstehlik2809.github.io/work-and-a
 ## Related notes
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[cv-job-match-career-site|Improving a company career site with AI]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
-- [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 <!-- RELATED:END -->
 
 ---

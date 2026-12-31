@@ -34,9 +34,9 @@ And here is the original research paper on which the interactive app is based.
 ## Related notes
 - [[survey-participation-and-attrition-prediction|People may signal their exit intentions not only by their actions but also by their inactions]]
 - [[turnover-signal-and-noise|Nothing changed. The dashboard disagrees.]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[resources-on-retention-and-downsizing|Some resources on staff retention and downsizing]]
 - [[contagious-turnover|Is contagious turnover overrated? Probably only if you ignore the managers.]]
-- [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
 <!-- RELATED:END -->
 
 ---

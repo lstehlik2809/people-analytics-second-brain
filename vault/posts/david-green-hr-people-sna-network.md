@@ -39,8 +39,8 @@ While redesigning the app to make the network easier to explore, I added nine mo
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 - [[linkedin-connections-analysis|Exploring your LinkedIn connections]]
+- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
-- [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 <!-- RELATED:END -->
 
 ---
