@@ -340,7 +340,7 @@ networkD3::forceNetwork(
 - [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 - [[corporate-culture-trade-offs|The hidden trade-offs in corporate culture?]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
-- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
+- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 <!-- RELATED:END -->
 
 ---

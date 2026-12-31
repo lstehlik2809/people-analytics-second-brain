@@ -68,9 +68,9 @@ I’ve added 13 more episodes to the [explorer](https://lstehlik2809.github.io/d
 ## Related notes
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
 - [[people-analytics-second-brain|My second People Analytics brain - both for people and AI agents]]
+- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[agentic-ai-for-visual-data-exploration|Agentic AI for visual data exploration]]
-- [[employee-feedback-analysis-using-openai|Employee feedback analysis using tools from OpenAI]]
 <!-- RELATED:END -->
 
 ---

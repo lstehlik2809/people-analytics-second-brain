@@ -33,9 +33,9 @@ P.P.S. Big thanks to [Sebastian Vorac](https://www.linkedin.com/in/sebastian-vor
 ## Related notes
 - [[linkedin-contacts-job-positions|Analyzing LinkedIn connections' jobs using LLMs and the BERTopic package]]
 - [[people-graph-query-demo|Querying a people graph: where graphs add value]]
+- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 - [[searching-and-querying-aihr-blog-posts|Searching & querying AIHR blog posts on People Analytics topics]]
-- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 <!-- RELATED:END -->
 
 ---

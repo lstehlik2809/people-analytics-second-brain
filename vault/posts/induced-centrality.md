@@ -182,8 +182,8 @@ ggraph::ggraph(g, layout = "kk") + # other available layouts: 'star', 'circle', 
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
 - [[pay-for-prominence|What if your bonus depended on being the office go-to person?]]
 - [[instrumental-and-expressive-networks|Not all workplace relationships are created equal when it comes to retaining talent]]
-- [[david-green-hr-people-sna-network|Mapping the People Analytics universe]]
 - [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
+- [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 <!-- RELATED:END -->
 
 ---
