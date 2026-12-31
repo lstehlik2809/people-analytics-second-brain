@@ -186,7 +186,7 @@ That inspired me to put together a simple Python script that compares someone’
 
 </div>
 
-It worked surprisingly well given how simple the approach is—at least for me and a few friends—though I haven’t tested it more widely yet. I’m curious how it’ll work for you. If you feel like giving it a shot, you’ll find the script and all the supp files in this [GitHub repo](https://github.com/lstehlik2809/Estimating-personality-from-a-facial-photo.git). Let me know how it goes in the comments if you try it out.
+It worked surprisingly well given how simple the approach is—at least for me and a few friends—though I haven’t tested it more widely yet. I’m curious how it’ll work for you. If you feel like giving it a shot, you’ll find the script and all the supp files in this [GitHub repo](https://github.com/lstehlik2809/Estimating-personality-from-a-facial-photo.git). (**Update, November 2026:** I’ve since turned the script into a little <a href="https://lstehlik2809.github.io/estimating-personality-from-a-facial-photo-app/" target="_blank" rel="noopener noreferrer">web app</a>, so you can now give it a shot right in your browser, no installation needed.) Let me know how it goes in the comments if you try it out.
 
 ⚠️ Caveat: I’m definitely not claiming this is a valid and reliable way to measure anyone’s personality. Sure, there may be some signal in faces, and we might be able to pick up on it a bit, but it’s so weak and noisy that it’s not very practical. There are far better tools for that. MBTI, for example (just kidding 🙃). Still, if you’re curious, have some fun and see what subtle signals your face might be broadcasting to the world 😉
 

@@ -28,8 +28,8 @@ S
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
+- [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[life-success-personality-profiles|The Big Five and different ways of succeeding]]
 - [[collaboration-and-personality|Collaboration and personality]]
 - [[dimensional-traits-vs-personality-types|Dimensional Traits vs. Personality Types]]
