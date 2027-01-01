@@ -32,11 +32,11 @@ P.S. This was also a nice test of current agentic tools (Google [Antigravity](ht
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[hr-opportunities-2027|What would you add to David Green’s list of opportunities for HR in 2027?]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 - [[ai-powered-data-exploration-assistant|Testing my GenAI skepticism]]
-- [[meeting-ego-network-app|Turning Outlook calendar data into a collaboration map]]
 <!-- RELATED:END -->
 
 ---

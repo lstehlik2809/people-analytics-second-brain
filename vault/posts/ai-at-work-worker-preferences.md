@@ -34,11 +34,11 @@ P.S. I focused on the survey design here, but it struck me that the operators wh
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[hr-opportunities-2027|What would you add to David Green’s list of opportunities for HR in 2027?]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[job-ai-exposure|How exposed are your job and other jobs to AI?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 <!-- RELATED:END -->
 
 ---

@@ -29,8 +29,8 @@ Curious whether you’ve come across examples like this - or maybe you’re alre
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[ai-assistance-reduces-persistence|What happens to our own performance when the AI is suddenly gone?]]
 - [[ai-at-work-worker-preferences|AI implementation at work: worker preferences for task changes]]
+- [[hr-opportunities-2027|What would you add to David Green’s list of opportunities for HR in 2027?]]
 - [[ai-and-collaboration-networks|What happens to collaboration when AI joins the team?]]
-- [[ai-and-bullshit-asymmetry|Can AI help us fight the bullshit asymmetry?]]
 <!-- RELATED:END -->
 
 ---

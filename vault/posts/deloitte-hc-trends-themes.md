@@ -39,11 +39,11 @@ If interested, explore [the interactive dashboard](https://lstehlik2809.github.i
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[hr-opportunities-2027|What would you add to David Green’s list of opportunities for HR in 2027?]]
 - [[hr-tech-ai-shift|How AI is reshaping HR-tech]]
 - [[network-graph-employee-comments|Using network graph modeling to capture overarching thematic clusters in employee comments]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[siop-2026-reflection|SIOP through the wisdom of crowds: What I may have missed]]
-- [[big-consultancies-in-the-skills-semantic-space|Big consultancies in the skills semantic space]]
 <!-- RELATED:END -->
 
 ---

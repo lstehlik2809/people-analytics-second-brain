@@ -53,9 +53,9 @@ P.S. If interested, you can check out [this simple interactive dashboard](https:
 ## Related notes
 - [[siop-2026-recommender|SIOP 2026 Recommender]]
 - [[siop-2025-conference-events|What topics might you encounter at the SIOP 2025 conference?]]
+- [[hr-opportunities-2027|What would you add to David Green’s list of opportunities for HR in 2027?]]
 - [[siop-2026-causal-inference-workshop|No Experiment, No Problem? Causal Inference in Applied Quasi-Experimental Settings (Session ID 830)]]
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
-- [[directionally-correct-podcast-topic-explorer|Turning 165 Directionally Correct podcast episodes into an interactive topic explorer]]
 <!-- RELATED:END -->
 
 ---

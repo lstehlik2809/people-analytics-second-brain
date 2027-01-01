@@ -1,9 +1,10 @@
 # Ludek's People Analytics Second Brain
 
-> A public second brain of 247 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
+> A public second brain of 248 posts on people analytics, statistics, causal inference, psychometrics, machine learning, and AI by Ludek Stehlik. Browsable knowledge graph at https://lstehlik2809.github.io/people-analytics-second-brain. The complete corpus is in /llms-full.txt.
 
 ## Notes
 
+- [What would you add to David Green’s list of opportunities for HR in 2027?](https://lstehlik2809.github.io/people-analytics-second-brain/posts/hr-opportunities-2027): What 126 people had to say about HR’s priorities for 2027, with a little app to explore all 43 topics.
 - [A bit of Christmas housekeeping on my People Analytics blog](https://lstehlik2809.github.io/people-analytics-second-brain/posts/christmas-housekeeping): If you’ve bookmarked any of the apps I’ve shared here over the years, you may want to check whether they’re still where you left them.
 - [Which of my blog posts aged like wine and which like milk?](https://lstehlik2809.github.io/people-analytics-second-brain/posts/how-well-did-my-posts-age): A little year-end audit of three years of People Analytics blogging. Five posts I’d happily share again and three I’d edit first.
 - [Night Shift: A People Analytics Escape Room](https://lstehlik2809.github.io/people-analytics-second-brain/posts/night-shift): Eight names are missing from the roster. You have £24,000 to spend and a train to catch. How many people actually quit?
