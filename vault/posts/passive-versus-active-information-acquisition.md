@@ -700,8 +700,8 @@ render_comparison_gif()
 - [[bayesian-belief-updating|A visual introduction to Bayesian belief updating]]
 - [[cat-and-irt-demo|An interactive demo of Computerized Adaptive Testing]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
-- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[coincidence-or-evidence|When does a coincidence become evidence?]]
 <!-- RELATED:END -->
 
 ---

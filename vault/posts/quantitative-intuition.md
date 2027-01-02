@@ -48,7 +48,7 @@ And the number of employees scoring below 30?
 
 In the first case, the expected number of employees scoring below 30 drops from 228 to 139. In the second one, it also goes up by 58%, from 228 to 359.
 
-Incidentally, I could get the latter result without anybody’s data literacy changing one bit. I could simply make the second test less reliable.
+Incidentally, I could get the latter result without anybody’s data literacy changing one bit. I could make the second test less reliable. Mind you, if the reliability of the scores was .80 to start with, it would have to drop to about .65 in this example.
 
 How come?
 
@@ -92,8 +92,8 @@ And do check out <a href="https://putanumonit.com/2020/01/01/welcome/" target="_
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
+- [[night-shift|Night Shift: A People Analytics Escape Room]]
 - [[manager-effect-lab|Good manager or lucky team?]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

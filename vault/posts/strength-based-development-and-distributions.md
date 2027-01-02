@@ -114,8 +114,8 @@ Given these results, one should feel motivated to identify among the mix of fact
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[people-related-metrics-distribution|It's perfectly normal not to be normal]]
-- [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
 - [[insights-discovery-and-skills|Do Insights Discovery ‘colors’ relate to self-reported skills?]]
 - [[how-personality-risks-co-occur|How personality risks co-occur?]]
 <!-- RELATED:END -->

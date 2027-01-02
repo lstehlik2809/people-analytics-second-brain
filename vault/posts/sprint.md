@@ -263,7 +263,7 @@ DT::datatable(
 - [[female-survival-in-marital-disasters|Women, men, and sixteen sinking ships]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
 - [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
-- [[segmentedregression|Modeling impact of the COVID-19 pandemic on people’s interest in work-life balance and well-being]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 <!-- RELATED:END -->
 
 ---

@@ -402,9 +402,9 @@ P.S. If you ever need to check the shape distribution of any of your metrics, yo
 ## Related notes
 - [[strength-based-development-and-distributions|Strength-based development and power-law vs. normal distribution of performance]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 - [[psychometric-network-analysis|Psychometric network analysis & employee survey data]]
 - [[personality-and-non-linearities|Nonlinear relationships between personality traits and business outcomes seem to be the norm rather than the exception]]
-- [[latent-class-analysis|Latent Class Analysis of responses from employee surveys]]
 <!-- RELATED:END -->
 
 ---

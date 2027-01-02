@@ -190,7 +190,7 @@ And the number of employees scoring below 30?
 
 In the first case, the expected number of employees scoring below 30 drops from 228 to 139. In the second one, it also goes up by 58%, from 228 to 359.
 
-Incidentally, I could get the latter result without anybody’s data literacy changing one bit. I could simply make the second test less reliable.
+Incidentally, I could get the latter result without anybody’s data literacy changing one bit. I could make the second test less reliable. Mind you, if the reliability of the scores was .80 to start with, it would have to drop to about .65 in this example.
 
 How come?
 

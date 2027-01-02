@@ -33,8 +33,8 @@ Here’s the <a href="https://lstehlik2809.github.io/Computerized-Adaptive-Testi
 ## Related notes
 - [[passive-versus-active-information-acquisition|From passive to active information acquisition]]
 - [[bayes-in-your-browser|Bayes in your browser]]
-- [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 <!-- RELATED:END -->
 

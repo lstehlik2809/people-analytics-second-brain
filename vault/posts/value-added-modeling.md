@@ -37,8 +37,8 @@ Question for the PA folks here: Are you using "above expected" style models in P
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
 - [[impact-of-leaders|Want to maximize your impact as a leader?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---
