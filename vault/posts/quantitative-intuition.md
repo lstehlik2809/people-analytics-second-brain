@@ -1,6 +1,6 @@
 ---
 title: What does the Chinese national football team have to do with People Analytics?
-description: I’d be quite happy to tell you we’d scored 58% more goals this season. I’d rather you didn’t have a word with our goalkeeper, though.
+description: I was wondering if I could get 58% more people to score above 70 on a data literacy test without teaching anybody a thing.
 date: '2027-01-02'
 tags:
 - fun-with-data
@@ -70,11 +70,11 @@ And do check out <a href="https://putanumonit.com/2020/01/01/welcome/" target="_
 
 <!-- RELATED:BEGIN -->
 ## Related notes
-- [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
+- [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---

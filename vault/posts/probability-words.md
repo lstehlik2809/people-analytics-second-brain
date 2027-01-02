@@ -116,7 +116,7 @@ How about your perception of probability words? Is there anything in the graphs 
 - [[probability-of-comments-in-a-survey|What makes people more likely to comment on a question in an employee survey?]]
 - [[visual-inference-statistics|Visual statistical inference]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 <!-- RELATED:END -->
 
 ---

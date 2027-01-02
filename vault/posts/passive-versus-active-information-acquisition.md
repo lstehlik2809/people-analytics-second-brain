@@ -701,7 +701,7 @@ render_comparison_gif()
 - [[cat-and-irt-demo|An interactive demo of Computerized Adaptive Testing]]
 - [[bayesian-simulation|Harnessing Bayesian analysis for business process simulation]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
-- [[bayes-in-your-browser|Bayes in your browser]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 <!-- RELATED:END -->
 
 ---
