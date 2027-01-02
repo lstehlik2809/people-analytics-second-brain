@@ -38,8 +38,8 @@ Enjoy!
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
 - [[people-analytics-challenge-from-orgnostic|People Analytics Challenge from Orgnostic: Plan for high growth]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
-- [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 <!-- RELATED:END -->
 
 ---

@@ -143,11 +143,11 @@ P.S. Go Czechs! 🇨🇿🏒
 
 <!-- RELATED:BEGIN -->
 ## Related notes
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[coincidence-or-evidence|When does a coincidence become evidence?]]
 - [[cultural-traveler|A nerdy way to choose your next holiday destination]]
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
-- [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 <!-- RELATED:END -->
 
 ---

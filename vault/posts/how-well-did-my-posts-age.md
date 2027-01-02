@@ -118,7 +118,7 @@ If you remember a post of mine that deserves one of the two remaining spots on t
 - [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[beyond-belief|Evidence-Based Management: Boring basics and better questions]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 <!-- RELATED:END -->
 
 ---
