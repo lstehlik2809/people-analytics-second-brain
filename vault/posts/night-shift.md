@@ -36,8 +36,8 @@ Enjoy!
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
-- [[manager-effect-lab|Good manager or lucky team?]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[manager-effect-lab|Good manager or lucky team?]]
 - [[people-analytics-challenge-from-orgnostic|People Analytics Challenge from Orgnostic: Plan for high growth]]
 - [[decision-tree-foldback|What probability would change your mind about Sam?]]
 <!-- RELATED:END -->
