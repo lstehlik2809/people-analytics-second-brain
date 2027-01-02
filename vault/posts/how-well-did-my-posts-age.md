@@ -117,8 +117,8 @@ If you remember a post of mine that deserves one of the two remaining spots on t
 - [[christmas-housekeeping|A bit of Christmas housekeeping on my People Analytics blog]]
 - [[expected-remaining-time|Does your team belong among “light bulbs” or “wines”?]]
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
-- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
 <!-- RELATED:END -->
 
 ---

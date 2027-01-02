@@ -190,7 +190,17 @@ And the number of employees scoring below 30?
 
 In the first case, the expected number of employees scoring below 30 drops from 228 to 139. In the second one, it also goes up by 58%, from 228 to 359.
 
-Incidentally, I could get the latter result without anybody’s data literacy changing one bit. All I’d have to do is add some random noise to everybody’s score on the second test 🤓
+Incidentally, I could get the latter result without anybody’s data literacy changing one bit. I could simply make the second test less reliable.
+
+How come?
+
+Say you’d have scored 69 and I’d have scored 71. Two extra points would get you over the bar. Two points off my score would put me below it.
+
+The thing is, there are more of you than there are of me 🙂
+
+With our bell curve, I’d expect about 132 people to score between 68 and 70 and only 88 between 70 and 72. So, even if the <a href="https://github.com/lstehlik2809/quantitative-intuition/blob/main/quantitative-intuition/references/models.md#how-much-noise-would-it-take" target="_blank" rel="noopener noreferrer" data-router-ignore="true">extra measurement error</a> is just as likely to cost you a few points as it is to give you a few extra ones, I’d expect more people to cross the 70-point mark on their way up than on their way down.
+
+Unfortunately for my colleagues from L&D, the very same logic applies at the other end of the distribution. At 30, I’d expect more people to cross the line on their way down 🤓
 
 Suppose the whole idea behind the program was to help those struggling with the very basics. And let’s say you actually counted 228 employees scoring below 30 before the program and 139 afterwards. How many of the 139 were among the original 228?
 
