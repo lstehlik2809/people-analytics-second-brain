@@ -42,7 +42,7 @@ That consistency could be useful when translating fuzzy words into numbers, but 
 - [[ai-agent-personality-pairing|I asked AI if a paper was solid. Then I asked it to run the numbers.]]
 - [[ai-suggestibility|Loftus & Palmer 2.0: Replicating human bias in AI]]
 - [[genai-and-leadership-judgement|Can genAI help people managers lead better?]]
-- [[openai-personality-interpretation|Ask your personality using GPT]]
+- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
 <!-- RELATED:END -->
 
 ---

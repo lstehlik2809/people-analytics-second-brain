@@ -30,8 +30,8 @@ The inventory is in Czech, but the online translation in Chrome does a pretty go
 - [[cat-and-irt-demo|An interactive demo of Computerized Adaptive Testing]]
 - [[openai-personality-interpretation|Ask your personality using GPT]]
 - [[detecting-personality-in-the-face-app|Reading personality from a face, now in your browser]]
-- [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[detecting-personality-in-the-face|Can a simple algorithm read your personality from your face?]]
 <!-- RELATED:END -->
 
 ---
