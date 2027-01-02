@@ -208,7 +208,7 @@ If you feel like playing around with it, take a question you’ve recently dealt
 
 Here it is 👉 <a href="https://github.com/lstehlik2809/quantitative-intuition" target="_blank" rel="noopener noreferrer" data-router-ignore="true">https://github.com/lstehlik2809/quantitative-intuition</a>
 
-And do check out Jacob’s blog 👉 <a href="https://putanumonit.com/2020/01/01/welcome/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">https://putanumonit.com/2020/01/01/welcome/</a>
+And do check out <a href="https://putanumonit.com/2020/01/01/welcome/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">Jacob’s blog</a>. Just be warned that it’s quite a rabbit hole. I went in to read a post about football and came out with a ChatGPT skill 🤓
 
 
 ---

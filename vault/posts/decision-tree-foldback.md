@@ -46,7 +46,7 @@ Let me know what works, what's confusing, or what's missing. I'd especially like
 - [[job-comparator|A bet on a new job]]
 - [[tabular-foundation-models-in-people-analytics|Tabular Foundation Models in People Analytics?]]
 - [[most-hr-dashboards-shouldnt-be-built|Most HR dashboards shouldn't be built.]]
-- [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[bayes-in-your-browser|Bayes in your browser]]
 <!-- RELATED:END -->
 
 ---

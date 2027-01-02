@@ -66,14 +66,14 @@ If you feel like playing around with it, take a question you’ve recently dealt
 
 Here it is 👉 <a href="https://github.com/lstehlik2809/quantitative-intuition" target="_blank" rel="noopener noreferrer" data-router-ignore="true">https://github.com/lstehlik2809/quantitative-intuition</a>
 
-And do check out Jacob’s blog 👉 <a href="https://putanumonit.com/2020/01/01/welcome/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">https://putanumonit.com/2020/01/01/welcome/</a>
+And do check out <a href="https://putanumonit.com/2020/01/01/welcome/" target="_blank" rel="noopener noreferrer" data-router-ignore="true">Jacob’s blog</a>. Just be warned that it’s quite a rabbit hole. I went in to read a post about football and came out with a ChatGPT skill 🤓
 
 <!-- RELATED:BEGIN -->
 ## Related notes
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[decision-tree-foldback|What probability would change your mind about Sam?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
 <!-- RELATED:END -->
 
