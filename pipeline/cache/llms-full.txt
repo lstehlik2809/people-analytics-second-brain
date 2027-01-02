@@ -137,7 +137,7 @@ As for me, I’m going to have to find another reason to be optimistic the next 
 
 Fortunately, we’ve already established that I’m quite good at remembering the games in which we beat them 😉
 
-*For those of you who’d like to check my arithmetic, the <a href="https://github.com/lstehlik2809/hockey-rematches#how-to-reproduce-the-analysis" target="_blank" rel="noopener noreferrer" data-router-ignore="true">data, Python code and details of the Bayesian analysis</a> are on GitHub. I used Codex to help me compile and check the scores, run the analyses and build the app. I also got feedback from Claude Opus 5.5.*
+*For those of you who’d like to check my arithmetic, the <a href="https://github.com/lstehlik2809/hockey-rematches#how-to-reproduce-the-analysis" target="_blank" rel="noopener noreferrer" data-router-ignore="true">data, Python code and details of the Bayesian analysis</a> are on GitHub. I used Codex to help me compile and check the scores, run the analyses and build the app. I also got feedback from Claude Opus 5.6.*
 
 P.S. Go Czechs! 🇨🇿🏒
 
