@@ -262,8 +262,8 @@ DT::datatable(
 - [[hockey-rematches|You can’t lose to the same team twice. Can you?]]
 - [[female-survival-in-marital-disasters|Women, men, and sixteen sinking ships]]
 - [[nobel-prize-and-causal-inference-popularity|Did the Nobel Prize put causal inference on the public radar?]]
-- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[people-analytics-popularity-after-covid|The impact of the COVID pandemic on the popularity of people analytics]]
 <!-- RELATED:END -->
 
 ---

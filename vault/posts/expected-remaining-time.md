@@ -153,8 +153,8 @@ remaining_plot(data_wine, "Wines", last_start=10)
 ## Related notes
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[tenure-vs-satisfaction|Simulating the "survivorship" effect in employee satisfaction data over time]]
-- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[quantitative-intuition|What does the Chinese national football team have to do with People Analytics?]]
+- [[econml-and-employee-attriton|How to get causal interpretation for the Employee Attrition dataset?]]
 - [[multilevel-modeling|Multilevel modeling in people analytics]]
 <!-- RELATED:END -->
 

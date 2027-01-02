@@ -15,7 +15,7 @@ What would help the Chinese men’s national football team more? Doubling the po
 
 <figure>
 
-![A football coach tells reporters, “We scored 58% more goals this season.” Behind him, his goalkeeper stands waist-deep in footballs in his own net.](./quantitative-intuition/the-other-end.png)
+![A scout looks through binoculars at a lone footballer juggling a ball far to the right of a bell curve formed by players in red shirts.](./quantitative-intuition/one-in-a-billion.png)
 <figcaption>Illustration generated with AI.</figcaption>
 
 </figure>
@@ -56,7 +56,7 @@ For all we know, it could be all 139 or none of them. I’d have to match the tw
 
 And how many of the original 228 would have done better the second time around even without the program, simply because they’d had a bad day the first time? 🙂
 
-Anyway, if I proudly announced that my team scored 58% more goals this season, I’d quite like ChatGPT to ask me, “And how many did you concede?”
+Back to football. Say we now win by at least three goals twice as often as we used to. I’d quite like ChatGPT to ask me, “And how often do you lose by three or more?”
 
 So, with a bit of help from ChatGPT itself, I put together a skill called <a href="https://github.com/lstehlik2809/quantitative-intuition" target="_blank" rel="noopener noreferrer" data-router-ignore="true">Quantitative Intuition</a>. One of the things I ask it to do is to come up with different explanations for the same number and suggest what else to look at to tell them apart.
 
@@ -82,8 +82,8 @@ And do check out <a href="https://putanumonit.com/2020/01/01/welcome/" target="_
 - [[how-well-did-my-posts-age|Which of my blog posts aged like wine and which like milk?]]
 - [[value-added-modeling|Goals saved above expected… for managers?]]
 - [[causal-inference-in-people-analytics|Beyond prediction: Exploiting organizational events for causal inference in people analytics]]
-- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 - [[manager-effect-lab|Good manager or lucky team?]]
+- [[people-analytics-that-comes-to-you|People Analytics that comes to you]]
 <!-- RELATED:END -->
 
 ---
